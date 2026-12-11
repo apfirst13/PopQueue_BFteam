@@ -14,6 +14,7 @@ export function Layout({ children }: { children: React.ReactNode }): React.JSX.E
   const location = useLocation();
 
   const commitSha = (import.meta.env && import.meta.env.VITE_GIT_SHA) || 'dev';
+  const appVersion = (import.meta.env && import.meta.env.VITE_APP_VERSION) || 'v1.0.0-final';
 
   const handleLogout = async () => {
     await logout();
@@ -103,7 +104,7 @@ export function Layout({ children }: { children: React.ReactNode }): React.JSX.E
           color: '#64748B',
         }}
       >
-        <span>PopQueue v0.2.0-lab5</span>
+        <span>PopQueue {appVersion}</span>
         <span style={{ margin: '0 8px' }}>•</span>
         <span>
           Commit:{' '}

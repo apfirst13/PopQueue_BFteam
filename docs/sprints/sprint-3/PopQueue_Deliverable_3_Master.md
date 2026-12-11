@@ -1,4 +1,4 @@
-# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.2)
+# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.3)
 
 > **Complete Integrated and Verified Product Release (Sprints 1–3)**  
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026, KMUTT)  
@@ -6,11 +6,11 @@
 > **Team (`BFteam`):** `@Theerawat82` (นายธีรวัฒญ์ รุ่งสว่าง) & `@apfirst13` (นายอภิวัชร์ ปัณฐธนาพัฒน์)  
 > **Student IDs:** *(ใส่รหัสนักศึกษาทั้ง 2 คนเฉพาะหน้าปก PDF ฉบับส่ง LEB2 — ไม่เปิดเผยใน Public Git Repo หรือวิดีโอ YouTube)*  
 > **Repository URL:** `https://github.com/apfirst13/PopQueue_BFteam.git`  
-> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `d5df683`; `F-08` tested on `96e7a91` / merged `PR #89` `d5df683`; `S3-HARDEN` tested on `a99d46a` → `8040b16`)*  
+> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `4b61f7f`; `F-08` tested on `96e7a91` / merged `PR #89` `d5df683`; `S3-HARDEN` tested on `8040b16` / merged `4b61f7f`; `D3-I4` tested on `0a64210`)*  
 > **Deployed Cloud Run URL & Version:** `https://popqueue-5now4hkvsa-as.a.run.app` — `[TBD — Final Revision & Commit SHA on v1.0.0-final]`  
 > **Deliverable:** Final Project Delivery (Deliverable 3 | **100 Points** | 10% of Course Grade)  
 > **Submission Deadline:** **Sunday, 13 December 2026 at 23:59 ICT** (via LEB2, single self-contained PDF + YouTube link)  
-> **Contract / Spec Version:** `v1.2 (S3-HARDEN Login Rate Limiting & Proxy Trust Implemented & Tested — D3-I3 #86)`  
+> **Contract / Spec Version:** `v1.3 (Dynamic Footer Version Badge, README Overhaul & Part C Source Docs Freeze — D3-I4 #80)`  
 > **Last Updated:** `2026-12-11`
 
 ---
@@ -22,6 +22,7 @@
 | **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) — Merged via PR `#87` (`afdd2ff`) | `@Theerawat82` / `@apfirst13` |
 | **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-d3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
 | **v1.2** | 2026-12-11 | `D3-I3` (`#86`)<br>`feature/sprint3-i03-s3-harden` | พัฒนา `S3-HARDEN` Login Rate Limiting & Multi-Hop Proxy Trust ครบ Backend (`createLoginRateLimiter` ใน `server/src/middleware/rate-limit.ts`, `createAuthRouter` เฉพาะ `POST /api/auth/login`, `app.set('trust proxy', 1)`, Zod Env `RATE_LIMIT_WINDOW_MS`/`RATE_LIMIT_MAX`/`TRUST_PROXY_HOPS`), บังคับ Cloud Run `--max-instances 1` ใน `deploy/deploy.sh` & `deploy/release.sh` (+ stub assertions ใน `test_deploy_stub.sh` & `test_release_stub.sh` ตาม `DEC-07`), Test Isolation (`RATE_LIMIT_MAX='1000'` ใน `server/tests/setup.ts` & `e2e/playwright.config.ts`), และ Sync `server/package-lock.json` ด้วย TDD (`[RED]` `793ab58` → `[GREEN]` `a99d46a` → `8040b16`, `290/290` passed = Server `232`, Client `45`, E2E `13`, Deploy Stubs/Smoke `PASS`, R4 `0` skips) พร้อมอัปเดต Traceability & `AC-47.1..47.3` | `@apfirst13` / `@Theerawat82` |
+| **v1.3** | 2026-12-11 | `D3-I4` (`#80`)<br>`fix/sprint3-i04-version-readme-docs` | ปิด `LIM-02`/`TD-04` ด้วย Dynamic Footer Version Badge (`VITE_APP_VERSION`, default `v1.0.0-final`) ใน `Layout.tsx`, `Dockerfile` (`ARG APP_VERSION="v1.0.0-final"`), `.github/workflows/deploy.yml`, และ `client/.env.example` ด้วย TDD (`[RED]` `f176c30` → `[GREEN]` `0a64210`, `291/291` passed = Server `232`, Client `46`, E2E `13`, R4 `0` skips, `docker build` `PASS`); Overhaul `README.md` ครบทั้ง 3 Sprints; และ Sync/Freeze Part C Source Docs (แก้ไขช่องว่างเลข `A-05`→`A-06`→`A-07` ใน §1.2 และตรวจสอบชื่อ Secret จริงใน §6.2) | `@apfirst13` / `@Theerawat82` |
 
 ---
 
@@ -51,9 +52,9 @@
 
 ## 1. ตารางสรุปความสมบูรณ์ของผลิตภัณฑ์ครบทั้ง 3 Sprints (Complete Product & Feature Completion Table)
 
-> **คำชี้แจงสถานะ ณ `v1.2` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`) และ `S3-HARDEN` (`#86`, tested `a99d46a` → `8040b16`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
+> **คำชี้แจงสถานะ ณ `v1.3` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`), `S3-HARDEN` (`#86`, Merged `PR #90` → `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, tested `0a64210`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
 
-| Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.0` Baseline) | สถานะบน `v1.0.0-final` |
+| Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.3` Baseline) | สถานะบน `v1.0.0-final` |
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: |
 | **F-01** | Authentication & Role-Based Access | 1 + Lab 6 (`#47`) | `FR-01`, `FR-02`, `BR-04`, `NFR-01`, `NFR-02` | `server/src/services/auth.service.ts`, `middleware/auth.ts`, `LoginPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **F-02** | Queue Discovery & Safe Joining | 1 + Lab 7 (`#52`) | `FR-03`, `FR-04`, `BR-01`, `BR-02 v2`, `BR-09`, `NFR-03`, `NFR-04`, `NFR-06` | `server/src/services/ticket.service.ts`, `SeriesPage.tsx`, Migration `0003` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
@@ -129,7 +130,7 @@
 * **Issue:** `#86` (`D3-I3` — `S3-HARDEN` Login Rate Limiting, Multi-Hop Proxy Trust & Cloud Run `--max-instances 1`) *(หรือ `#83` `F-08` หากต้องการแสดงสายงานคู่กัน)*
 * **Branch:** `feature/sprint3-i03-s3-harden` (แตกจาก `sprint3-staging`)
 * **TDD Commits:** `[RED]` `793ab58` (`6 failed` in `rate-limit.test.ts` & `unit/env.test.ts`) → `[GREEN]` `a99d46a` → `8040b16` (`290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS)
-* **PR & Review:** **PR `#<TBD>`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`[TBD]`)
+* **PR & Review:** **PR `#90`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`4b61f7f`)
 * **Release Promotion:** Final Release **PR `#<TBD>`** (`sprint3-staging → main` @ `S_final_main`, Deploy `#<TBD>`, Tag **`v1.0.0-final`**)
 
 ---
@@ -147,7 +148,7 @@
 | Sprint 3 (`#68`) | `TEST-43I` Staff Countdown Race & Cancel-Rejoin E2E | `e951df5` (`1 failed | 42 passed` Client) | `5fbe683` → `088dea7` (`270/270` PASS) | Verified in PR `#76` |
 | **Sprint 3 (`#83`)** | **`F-08` Daily Service Analytics** | `36ed04b` (`Server 11 failed | 215 passed`, `Client 2 failed | 9 passed`) | `96e7a91` (`Server 226/226`, `Client 45/45`, `E2E 13/13` = `284/284`) | `10 files, +837/-4` |
 | **Sprint 3 (`#86`)** | **`S3-HARDEN` Login Rate Limiting & Proxy Trust** | `793ab58` (`Server 6 failed`: `rate-limit.test.ts` `4`, `unit/env.test.ts` `2`) | `a99d46a` → `8040b16` (`Server 232/232`, `Client 45/45`, `E2E 13/13` = `290/290` + Deploy Stubs PASS) | `15 files, +178/-12` |
-| **Sprint 3 (`#80`)** | **`LIM-02`/`TD-04` Dynamic Footer Version Badge** | `[TBD — D3-I4 RED]` | `[TBD — D3-I4 GREEN]` | `[TBD]` |
+| **Sprint 3 (`#80`)** | **`LIM-02`/`TD-04` Dynamic Footer Version Badge** | `f176c30` (`Client 2 failed \| 1 passed` in `App.test.tsx`) | `0a64210` (`Server 232/232`, `Client 46/46`, `E2E 13/13` = `291/291` + `docker build` PASS) | `6 files, +118/-60` |
 
 ### 3.2 การเปลี่ยนแปลง Contract ที่ได้รับการอนุมัติและมีเหตุผลรองรับ (Justified Contract Changes)
 * **`CHG-02` (Lab 7 Issue `#52`, TA-Approved 2026-11-23):** ปรับกฎ `BR-02` จาก 1 Active Ticket ทั้งระบบเป็น **1 Active Ticket ต่อซีรีส์ (`BR-02 v2`)** ด้วย Zero-Gap Migration `0003` (`unique_active_ticket_user_series`) และคง `data.ticket` alias คู่กับ `data.tickets` เพื่อ backward compatibility
@@ -166,8 +167,8 @@
 | **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
 | **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
 | **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger (`PR #89`) | Author (`36ed04b` → `96e7a91`) | `tested` *(Merged `PR #89` → `sprint3-staging` `d5df683`)* |
-| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
-| **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author | Substantive Reviewer & Merger | `planned` |
+| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(Merged `PR #90` → `sprint3-staging` `4b61f7f`)* |
+| **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author (`f176c30` → `0a64210`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
 | **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
 
 ### 4.2 AI-Use Declaration
@@ -191,9 +192,9 @@
 
 ## 2. ตารางสอบกลับความต้องการฉบับสมบูรณ์ (Final Requirement-to-Verification Traceability Matrix)
 
-> **กฎความซื่อสัตย์ (Rubric §3.3):** ไม่ลบ Requirement เงียบๆ ไม่ซ่อนช่องว่าง และไม่ระบุผลที่ยังไม่ได้รันบนเวอร์ชันสุดท้ายว่าเป็น `PASS` — สถานะด้านล่างสะท้อนความจริง ณ `v1.0` Baseline และจะอัปเดตเป็นผลรันจริงบน `v1.0.0-final` (`S_final_main`) ก่อน Export PDF
+> **กฎความซื่อสัตย์ (Rubric §3.3):** ไม่ลบ Requirement เงียบๆ ไม่ซ่อนช่องว่าง และไม่ระบุผลที่ยังไม่ได้รันบนเวอร์ชันสุดท้ายว่าเป็น `PASS` — สถานะด้านล่างสะท้อนความจริง ณ `v1.3` Baseline และจะอัปเดตเป็นผลรันจริงบน `v1.0.0-final` (`S_final_main`) ก่อน Export PDF
 
-| Requirement & Feature (Stable ID + Sprint) | AC or Measurable Target | Planned & Actual Verification (Test ID; File / Method) | Final Result & Version (`v1.0` Baseline → Final) |
+| Requirement & Feature (Stable ID + Sprint) | AC or Measurable Target | Planned & Actual Verification (Test ID; File / Method) | Final Result & Version (`v1.3` Baseline → Final) |
 | :--- | :--- | :--- | :--- |
 | **`FR-01`** · `F-01` Auth Login *(S1, Lab 6)* | `AC-01..03`, `AC-05`: Bcrypt ≥10, 400 validation, 401 uniform error | `TEST-01..03`, `05`: `server/tests/api/auth.test.ts`, `unit/login-schema.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`FR-02`** · `F-01` Logout & `/me` *(S1)* | `AC-05`, `AC-06`: `tokenVersion++` revocation + `assignedSeries` | `TEST-05`, `06`: `server/tests/api/auth.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
@@ -246,7 +247,7 @@
 ## 4. การเปิดเผยอย่างตรงไปตรงมา (Honest Disclosure & Scope Changes)
 * ทุก Requirement (`FR-01..15`, `BR-01..09`, `NFR-01..07`) ยังคงอยู่ครบ 100% ไม่มีการลบเงียบๆ
 * การเปลี่ยนแปลงที่ได้รับอนุมัติ (`CHG-02` Lab 7 `BR-02 v2` โดย TA และ `DEC-01..DEC-07`) ถูกบันทึกชัดเจนพร้อมประวัติ
-* ณ ฉบับ `v1.2` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`) และ `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` — `290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-15`) ซ้ำบน `v1.0.0-final`
+* ณ ฉบับ `v1.3` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`), `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` → Merged `PR #90` `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, `f176c30` → `0a64210` — `291/291` passed = Server `232`, Client `46`, E2E `13`, `docker build` PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge `#80` เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-01..15`) ซ้ำบน `v1.0.0-final`
 
 ---
 
@@ -261,8 +262,8 @@
   * `npm run typecheck`: `[TBD]`
   * `npm run lint`: `[TBD]`
   * `npm run build`: `[TBD]`
-  * Server Vitest (`npm test --workspace=server -- --reporter=verbose`): `[TBD — expected 225+ passed, 0 failed, 0 skipped]`
-  * Client Vitest (`npm test --workspace=client -- --reporter=verbose`): `[TBD — expected 45+ passed, 0 failed, 0 skipped]`
+  * Server Vitest (`npm test --workspace=server -- --reporter=verbose`): `[TBD — expected 232 passed, 0 failed, 0 skipped]`
+  * Client Vitest (`npm test --workspace=client -- --reporter=verbose`): `[TBD — expected 46 passed, 0 failed, 0 skipped]`
   * Playwright E2E (`npm run test:e2e`): `[TBD — expected 13+ passed, 0 failed, 0 skipped]`
   * Local Persistence (`npm run test:persistence`): `[TBD — expected PASS 3/3 + CRY-004]`
   * R4 Test Integrity Audit (`git grep --no-index` positive control from `$env:TEMP` + `git grep` on `server/tests/ client/src/ e2e/`): `[TBD — expected 0 skipped/only/disabled across all files incl. App.test.tsx]`
@@ -309,7 +310,7 @@
 | **`DEF-01`** | Lab 6 Prep (`#46`) | Major *(Prep)* | `FR-04` (`POST /api/tickets/join` validation) | Controlled exercise branch never merged to `main`; `#46` closed | `N/A` (never merged) | No |
 | **`DEF-02`** | Lab 6 Blind UAT — Team Omega-3 (`#47`) | Major *(Release-Blocking)* | `FR-01`, `AC-03` (missing password → 500 instead of 400) | TDD fix `[RED] 47e2824` → `[GREEN] 72e1bb5` → `main` `2aee62b` (`v0.3.0-lab7`) | Omega-3 Live Retest **PASS** (`2aee62b`) + Final Regression `[TBD]` | No |
 | **`LIM-01`** | Lab 6 Sign-off — Team Omega-3 (`#47`) | Minor | `FR-05`, `F-04` (`/my-ticket` countdown reset to `02:00` on refresh) | Fixed in `F-06` (`#65`, `PR #72` `59650a1` + `5fbe683` `serverNow` sync → `v0.5.0-d2-rc`) | `TEST-43J` PASS + Final UAT `UAT-11` `[TBD]` | No |
-| **`LIM-02`** (`TD-04`) | D2 Audit (`#80` / `D3-I4`) | Minor | UI Footer hardcoded `PopQueue v0.2.0-lab5` in `Layout.tsx:106` | Planned in `D3-I4` (`#80`): dynamic `VITE_APP_VERSION` (`v1.0.0-final`) | `[TBD on v1.0.0-final]` | No |
+| **`LIM-02`** (`TD-04`) | D2 Audit (`#80` / `D3-I4`) | Minor | UI Footer hardcoded `PopQueue v0.2.0-lab5` in `Layout.tsx:106` | Fixed in `D3-I4` (`#80`, `f176c30` → `0a64210`): dynamic `VITE_APP_VERSION` (`v1.0.0-final`) in `Layout.tsx`, `Dockerfile`, `deploy.yml`, `client/.env.example` | `App.test.tsx` (`46/46`) + `docker build` PASS + Final UAT `[TBD]` | No |
 | *(Final UAT)* | *(Any findings from `UAT-01..15`)* | `[TBD]` | `[TBD]` | `[TBD — none if all PASS]` | `[TBD]` | No |
 
 ---
@@ -346,7 +347,7 @@
 | **`TD-01`** | Technical Debt | `GET /api/tickets/my-ticket` ยังส่ง alias `data.ticket` (singular) คู่กับ `data.tickets` (array) | เพิ่มขนาด payload เล็กน้อยและต้องดูแล 2 ฟิลด์ใน DTO | ถอด `data.ticket` เมื่อปรับ legacy test mocks และไคลเอนต์ทั้งหมดมาอ่าน `data.tickets` อย่างเดียว |
 | **`TD-02`** | Technical Debt | `MyTicketPage.tsx` คง fallback `res.data?.tickets ?? (res.data?.ticket ? [res.data.ticket] : [])` | โค้ดอ่าน response ซับซ้อนขึ้นเล็กน้อยเพื่อรักษา backward compatibility ของ Sprint 1 component mocks | อัปเดต mock ใน `auth.test.tsx`/`series.test.tsx`/`ticket.test.tsx` แล้วลบ fallback ออก |
 | **`TD-03`** | Technical Debt | `SeriesPage.tsx` ไม่ได้แสดง Badge บนการ์ดซีรีส์ว่าลูกค้าถือตั๋วซีรีส์นั้นอยู่แล้ว (อาศัย Backend `409 DUPLICATE_ACTIVE_QUEUE` แจ้งเตือนเมื่อกดซ้ำ) | UX แสดงผลหลังคลิกแทนการเตือนล่วงหน้า (ไม่กระทบความปลอดภัยหรือความถูกต้องของข้อมูล) | ดึง `GET /api/tickets/my-ticket` มาไฮไลต์ปุ่ม `"มีบัตรคิวแล้ว"` บน `/series` ในเวอร์ชันถัดไป |
-| **`TD-04`** | Technical Debt *(Closing in `#80`)* | Hardcoded footer `PopQueue v0.2.0-lab5` ใน `Layout.tsx:106` | ป้ายเวอร์ชันไม่ขยับตาม Release Tag | **แก้ไขใน `D3-I4` (`#80`)** ด้วย `VITE_APP_VERSION` build-arg |
+| **`TD-04`** | Technical Debt *(Closed in `#80`)* | Hardcoded footer `PopQueue v0.2.0-lab5` ใน `Layout.tsx:106` | ป้ายเวอร์ชันไม่ขยับตาม Release Tag | **Closed (`D3-I4` `#80`, `0a64210`):** แทนที่ด้วย `VITE_APP_VERSION` (default `v1.0.0-final`) ผ่าน `Dockerfile` `ARG APP_VERSION` และ `deploy.yml` |
 | **`TD-05`** | Technical Debt / Limitation | `express-rate-limit` ใช้ In-Memory Store และคุม Cloud Run `--max-instances 1` (`DEC-07`) + ผู้ใช้หลัง NAT/Wi-Fi เดียวกันแชร์โควตา IP | จำกัดการ Horizontal Auto-Scaling เกิน 1 instance และอาจกระทบร้านที่ใช้ NAT สาธารณะร่วมกัน | ย้าย store ไปใช้ Redis / GCP Memorystore และพิจารณา key-by-IP+username หรือ `skipSuccessfulRequests` เมื่อขยายสเกลระดับ Production เต็มรูปแบบ |
 
 ---
@@ -384,7 +385,8 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 * **`A-02` (Payment-First Operational Flow):** ลูกค้าชำระเงินซื้อกล่องสุ่มที่แคชเชียร์หลักเรียบร้อยแล้วจึงมารับบัตรคิวแกะกล่อง กรณี `NO_SHOW` คือการเสียสิทธิ์คิวบริการรอบนั้น (สิทธิ์ในสินค้ายังอยู่และรับคิวใหม่ต่อท้ายแถวได้ตาม `DEC-02`)
 * **`A-03` (Counter Verification & Box Policy):** การกด `Verify & Start Unboxing` คือการยืนยันการปรากฏตัวจริงหน้าเคาน์เตอร์โดยดู `displayNumber` และ `userFullName` บนจอมือถือลูกค้า นโยบายหน้าร้านคือ **1 ตั๋ว = แกะ 1 กล่อง / 1 รอบบริการต่อซีรีส์**
 * **`A-04` (Seeded Accounts & Series):** ใช้บัญชี Seed 9 บัญชี (`collector1..6`, `staff_crybaby`, `staff_crybaby2`, `staff_labubu`) และซีรีส์ 3 รายการ (`CRY`, `LAB`, `SKP`) ไม่มีการสมัครสมาชิกเองหรือ Admin CRUD UI
-* **`A-05` (Short Polling & Stateless JWT):** การอัปเดต UI ทั้งหมดใช้ Short Polling ทุก 3 วินาที และ JWT (`HS256`, 8 ชั่วโมง) เก็บใน `localStorage` เพิกถอนข้ามอุปกรณ์ทันทีผ่าน `User.tokenVersion`
+* **`A-05` (Short Polling):** การอัปเดตสถานะบน UI ทั้งหมดใช้ Short Polling ทุก 3 วินาที (ไม่ใช้ WebSocket/SSE)
+* **`A-06` (Stateless JWT & Token Revocation):** ยืนยันตัวตนด้วย Stateless JWT (`HS256`, 8 ชั่วโมง) เก็บใน `localStorage` และเพิกถอนข้ามอุปกรณ์ทันทีผ่าน `User.tokenVersion`
 * **`A-07` (Single-Day Store Operation):** ร้านเปิดเป็นรอบรายวัน ไม่มีสคริปต์ Auto-Cancel ข้ามคืน (กรณีหลงค้างบันทึกเป็น Known Limitation `G-07`)
 
 ## 1.3 Explicit Exclusions
@@ -736,7 +738,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **`D3-I6`** | **`#85`** | `docs/sprint3-i06-final-delivery-report` *(not merged to `main`)* | Co-Authors | Co-Review | Joint Demo Video (≤ 4 min), Final Evidence Archive & Self-Contained 100-pt PDF |
 
 ## 5.2 Cross-Feature Checks (`CF-01` – `CF-08`)
-| Check ID | Interaction | Verified Invariant | Status (`v1.0` Baseline → Final) |
+| Check ID | Interaction | Verified Invariant | Status (`v1.3` Baseline → Final) |
 | :---: | :--- | :--- | :---: |
 | **`CF-01`** | `cancel` × `call-next` | Cancelled ticket excluded; concurrent race yields deterministic loser (`404`/`400`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-02`** | `no-show` × `call-next` | After `NO_SHOW`, staff exits `STAFF_BUSY` and calls next immediately | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
@@ -745,7 +747,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **`CF-05`** | `series-toggle` × `/board` | Closed series with active tickets displays `"ปิดรับคิวใหม่"`; empty closed hidden (`DEC-04`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-06`** | `cancel`/`no-show` × `/board` | Cancelled/No-Show tickets vanish on next 3s poll | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-07`** | Role Guard Consistency | All post-S1 endpoints (`F-05`, `F-06`, `F-08`, `F-09`) enforce `401`/`403 FORBIDDEN_ROLE` | `tested (96e7a91)` → `[TBD on v1.0.0-final]` |
-| **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `tested (8040b16 — 290/290)` → `[TBD on v1.0.0-final]` |
+| **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `tested (0a64210 — 291/291)` → `[TBD on v1.0.0-final]` |
 
 ## 5.3 Verbatim Final Execution Logs Archive (`v1.0.0-final`)
 *(Populated on `docs/sprint3-i06-final-delivery-report` directly from the frozen `v1.0.0-final` commit `S_final_main`: verbatim `typecheck`, `lint`, `build`, Server/Client Vitest counts, Playwright E2E, `test:persistence`, R4 positive-control + zero-skip check, Cloud Run deploy/smoke output, Cloud SQL Pre/Post-deploy `ticketId` JSON, and Demos 1–7 captures.)*
@@ -778,6 +780,7 @@ npm run db:migrate
 npm run db:seed
 $env:DATABASE_URL="postgresql://popqueue:<LOCAL_DB_PASSWORD>@localhost:5432/popqueue_test?schema=public"
 npx prisma migrate deploy --schema server/prisma/schema.prisma
+npm run db:seed
 Remove-Item Env:DATABASE_URL
 
 # 6. Run full quality & regression suites
@@ -796,7 +799,7 @@ npm run test:persistence
 
 ## 6.2 Cloud Run Deployment & Rollback Reference (`.github/workflows/deploy.yml`)
 * **GCP Resources:** Project `cpe334-bfteam` (`asia-southeast1`), Cloud Run Service `popqueue` (`--min-instances 0`, `--max-instances 1`), Cloud SQL `popqueue-pg`, Cloud Run Job `popqueue-migrate`.
-* **Secrets & Auth:** Keyless OIDC WIF (`github-actions` / `github-main`, zero static JSON keys); runtime secrets (`popqueue-database-url`, `popqueue-jwt-secret`) and seed secrets (`popqueue-seed-collector-pw`, `popqueue-seed-staff-pw`) stored exclusively in GCP Secret Manager.
+* **Secrets & Auth:** Keyless OIDC WIF (`github-actions` / `github-main`, zero static JSON keys); GCP Secret Manager secrets provisioned by `deploy/deploy.sh` (`popqueue-database-url`, `popqueue-jwt-secret`, `popqueue-admin-password`, `popqueue-demo-password`), plus GitHub Actions `secrets.SMOKE_PASSWORD` in `.github/workflows/deploy.yml`.
 * **Automated Deploy:** Triggered on Release PR merge into `main` → runs `ci-docker.yml` (`test-and-docker`) → builds multi-stage image (`GIT_SHA` + `APP_VERSION`) → `deploy/release.sh` (immutable `@sha256` digest → `popqueue-migrate --wait` → update service) → `deploy/smoke_test.py`.
 * **Rollback:** Trigger `deploy.yml` via `workflow_dispatch` with `image_tag=<previous-40-char-sha>` (skips rebuild/migration, restores exact `@sha256` digest) or shift traffic via `gcloud run services update-traffic popqueue --region=asia-southeast1 --project=cpe334-bfteam --to-revisions=<PREVIOUS_REVISION>=100`.
 
