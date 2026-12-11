@@ -3,7 +3,7 @@ export interface ProtectedRouteDef {
   path: string;
   description: string;
   body?: unknown;
-  addedInIssue: 'I-02' | 'I-03' | 'I-04' | 'I-05' | 'I-06' | 'D2-I2' | 'D2-I3' | 'D2-I5';
+  addedInIssue: 'I-02' | 'I-03' | 'I-04' | 'I-05' | 'I-06' | 'D2-I2' | 'D2-I3' | 'D2-I5' | 'D3-I2';
 }
 
 /**
@@ -75,5 +75,11 @@ export const protectedRoutes: ProtectedRouteDef[] = [
     description: 'Toggle assigned series availability status (F-09)',
     body: { isActive: false },
     addedInIssue: 'D2-I5',
+  },
+  {
+    method: 'GET',
+    path: '/api/staff/analytics',
+    description: 'Get daily service analytics for assigned series (F-08)',
+    addedInIssue: 'D3-I2',
   },
 ];

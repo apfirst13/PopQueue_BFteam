@@ -6,6 +6,7 @@ import {
   NoShowTicketResponse,
   CompleteTicketResponse,
   UpdateSeriesStatusResponse,
+  StaffAnalyticsResponse,
 } from '../types/index.js';
 
 export async function getStaffTickets(): Promise<StaffTicketsResponse> {
@@ -46,5 +47,23 @@ export async function updateSeriesStatus(
   return apiClient<UpdateSeriesStatusResponse>(`/api/staff/series/${seriesId}/status`, {
     method: 'PATCH',
     body: JSON.stringify({ isActive }),
+  });
+}
+
+export async function getStaffAnalytics(params?: {
+  date?: string;
+  seriesId?: string;
+}): Promise<StaffAnalyticsResponse> {
+  const search = new URLSearchParams();
+  if (params?.date) {
+    search.set('date', params.date);
+  }
+  if (params?.seriesId) {
+    search.set('seriesId', params.seriesId);
+  }
+  const qs = search.toString();
+  const path = qs ? `/api/staff/analytics?${qs}` : '/api/staff/analytics';
+  return apiClient<StaffAnalyticsResponse>(path, {
+    method: 'GET',
   });
 }
