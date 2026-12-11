@@ -47,3 +47,42 @@ export const updateSeriesStatusSchema = z.object({
 });
 
 export type UpdateSeriesStatusInput = z.infer<typeof updateSeriesStatusSchema>;
+
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidCalendarDate(value: string): boolean {
+  if (!DATE_REGEX.test(value)) {
+    return false;
+  }
+  const [yearStr, monthStr, dayStr] = value.split('-');
+  const year = Number(yearStr);
+  const month = Number(monthStr);
+  const day = Number(dayStr);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  );
+}
+
+export const analyticsQuerySchema = z.object({
+  date: z
+    .string({
+      invalid_type_error: 'date must be a YYYY-MM-DD string',
+    })
+    .refine(isValidCalendarDate, {
+      message: 'date must be a valid calendar date in YYYY-MM-DD format',
+    })
+    .optional(),
+  seriesId: z
+    .string({
+      invalid_type_error: 'seriesId must be a string',
+    })
+    .uuid({
+      message: 'seriesId must be a valid UUID',
+    })
+    .optional(),
+});
+
+export type AnalyticsQueryInput = z.infer<typeof analyticsQuerySchema>;

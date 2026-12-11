@@ -1,7 +1,7 @@
 import { Prisma, TicketStatus } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import { AppError } from '../middleware/error-handler.js';
-import { Clock, defaultClock } from '../utils/clock.js';
+import { Clock, defaultClock, getQueueDate } from '../utils/clock.js';
 import { canTransition } from '../utils/state-machine.js';
 
 export const NO_SHOW_SECONDS = 120;
@@ -65,6 +65,24 @@ export interface CompleteTicketResultDto {
   ticketId: string;
   status: TicketStatus;
   completedAt: string;
+}
+
+export interface SeriesDailyAnalyticsDto {
+  seriesCode: string;
+  seriesName: string;
+  totalTickets: number;
+  completedCount: number;
+  cancelledCount: number;
+  noShowCount: number;
+  waitingCount: number;
+  avgWaitTimeSeconds: number;
+  avgServiceTimeSeconds: number;
+  noShowRate: number;
+}
+
+export interface DailyAnalyticsResultDto {
+  date: string;
+  series: SeriesDailyAnalyticsDto[];
 }
 
 /**
@@ -576,6 +594,145 @@ export class StaffService {
     });
 
     return updated;
+  }
+
+  /**
+   * Computes daily service analytics partitioned strictly by QueueTicket.queueDate (Asia/Bangkok)
+   * for series assigned to the authenticated BOX_MASTER (F-08, AC-45.1..45.4).
+   */
+  async getDailyAnalytics(
+    staffId: string,
+    query: { date?: string; seriesId?: string },
+    clock: Clock = defaultClock,
+  ): Promise<DailyAnalyticsResultDto> {
+    const targetDateStr = query.date ?? getQueueDate(clock.now());
+    const targetQueueDate = new Date(`${targetDateStr}T00:00:00.000Z`);
+
+    const assignments = await prisma.staffSeriesAssignment.findMany({
+      where: { staffId },
+      include: {
+        series: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
+          },
+        },
+      },
+      orderBy: {
+        series: {
+          code: 'asc',
+        },
+      },
+    });
+
+    let targetSeries = assignments.map((a) => a.series);
+
+    if (query.seriesId) {
+      const assignedMatch = targetSeries.find((s) => s.id === query.seriesId);
+      if (!assignedMatch) {
+        throw new AppError(403, 'FORBIDDEN_SERIES', 'Staff is not assigned to this series');
+      }
+      targetSeries = [assignedMatch];
+    }
+
+    if (targetSeries.length === 0) {
+      return {
+        date: targetDateStr,
+        series: [],
+      };
+    }
+
+    const tickets = await prisma.queueTicket.findMany({
+      where: {
+        seriesId: { in: targetSeries.map((s) => s.id) },
+        queueDate: targetQueueDate,
+      },
+      select: {
+        seriesId: true,
+        status: true,
+        createdAt: true,
+        calledAt: true,
+        startedAt: true,
+        completedAt: true,
+      },
+    });
+
+    const ticketsBySeries = new Map<string, typeof tickets>();
+    for (const s of targetSeries) {
+      ticketsBySeries.set(s.id, []);
+    }
+    for (const t of tickets) {
+      ticketsBySeries.get(t.seriesId)?.push(t);
+    }
+
+    const series: SeriesDailyAnalyticsDto[] = targetSeries.map((s) => {
+      const seriesTickets = ticketsBySeries.get(s.id) ?? [];
+      const totalTickets = seriesTickets.length;
+
+      let completedCount = 0;
+      let cancelledCount = 0;
+      let noShowCount = 0;
+      let waitingCount = 0;
+
+      let waitTimeTotalMs = 0;
+      let calledCount = 0;
+
+      let serviceTimeTotalMs = 0;
+      let completedServiceCount = 0;
+
+      for (const ticket of seriesTickets) {
+        if (ticket.status === TicketStatus.COMPLETED) {
+          completedCount++;
+          if (ticket.startedAt && ticket.completedAt) {
+            serviceTimeTotalMs += Math.max(
+              0,
+              ticket.completedAt.getTime() - ticket.startedAt.getTime(),
+            );
+            completedServiceCount++;
+          }
+        } else if (ticket.status === TicketStatus.CANCELLED) {
+          cancelledCount++;
+        } else if (ticket.status === TicketStatus.NO_SHOW) {
+          noShowCount++;
+        } else if (ticket.status === TicketStatus.WAITING) {
+          waitingCount++;
+        }
+
+        if (ticket.calledAt) {
+          waitTimeTotalMs += Math.max(0, ticket.calledAt.getTime() - ticket.createdAt.getTime());
+          calledCount++;
+        }
+      }
+
+      const avgWaitTimeSeconds =
+        calledCount === 0 ? 0 : Math.round(waitTimeTotalMs / calledCount / 1000);
+      const avgServiceTimeSeconds =
+        completedServiceCount === 0
+          ? 0
+          : Math.round(serviceTimeTotalMs / completedServiceCount / 1000);
+      const noShowDenominator = completedCount + noShowCount;
+      const noShowRate =
+        noShowDenominator === 0 ? 0 : Number((noShowCount / noShowDenominator).toFixed(2));
+
+      return {
+        seriesCode: s.code,
+        seriesName: s.name,
+        totalTickets,
+        completedCount,
+        cancelledCount,
+        noShowCount,
+        waitingCount,
+        avgWaitTimeSeconds,
+        avgServiceTimeSeconds,
+        noShowRate,
+      };
+    });
+
+    return {
+      date: targetDateStr,
+      series,
+    };
   }
 }
 

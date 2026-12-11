@@ -52,3 +52,11 @@ staffRouter.patch(
   requireRole([Role.BOX_MASTER]),
   (req, res, next) => staffController.updateSeriesStatus(req, res, next),
 );
+
+// GET /api/staff/analytics - Daily Service Analytics (F-08, AC-45.1..45.4)
+staffRouter.get(
+  '/analytics',
+  authenticateToken,
+  requireRole([Role.BOX_MASTER]),
+  (req, res, next) => staffController.getDailyAnalytics(req, res, next),
+);

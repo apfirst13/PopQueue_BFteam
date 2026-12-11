@@ -1340,3 +1340,199 @@ body {
   border-top-color: var(--color-primary);
   animation: seriesSpin 0.7s linear infinite;
 }
+
+/* ============================================================================
+   F-08: Staff Console Tabs & Daily Service Analytics Panel
+   ============================================================================ */
+.staff-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+.staff-tab-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.staff-tab-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.staff-tab-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.analytics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.analytics-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+
+.analytics-date-control {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.analytics-date-input {
+  max-width: 240px;
+}
+
+.analytics-refresh-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  white-space: nowrap;
+}
+
+.analytics-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-muted);
+}
+
+.analytics-empty-state h3 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+.analytics-series-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analytics-series-card {
+  padding: 20px;
+}
+
+.analytics-series-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.analytics-series-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.analytics-kpi-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.analytics-kpi-wide {
+  grid-column: span 2;
+}
+
+.analytics-kpi-success {
+  background-color: #F0FDF4;
+  border-color: #BBF7D0;
+}
+
+.analytics-kpi-danger {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+}
+
+.analytics-kpi-highlight {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.analytics-kpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.analytics-kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+.analytics-kpi-time {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.alert-warning {
+  background-color: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
