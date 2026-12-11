@@ -17,3 +17,5 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 if (!process.env.JWT_EXPIRES_IN) {
   process.env.JWT_EXPIRES_IN = '8h';
 }
+
+process.env.RATE_LIMIT_MAX = '1000';
