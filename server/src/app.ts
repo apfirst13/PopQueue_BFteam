@@ -2,22 +2,27 @@ import express, { Express, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import fs from 'node:fs';
 import path from 'node:path';
-import { authRouter } from './routes/auth.routes.js';
+import { createAuthRouter } from './routes/auth.routes.js';
 import { seriesRouter } from './routes/series.routes.js';
 import { ticketRouter } from './routes/ticket.routes.js';
 import { staffRouter } from './routes/staff.routes.js';
 import { publicRouter } from './routes/public.routes.js';
 import { errorHandler } from './middleware/error-handler.js';
+import { LoginRateLimitOptions } from './middleware/rate-limit.js';
+import { config } from './config/env.js';
 import { Clock, defaultClock } from './utils/clock.js';
 import { prisma } from './config/db.js';
 
 export interface AppOptions {
   clock?: Clock;
+  rateLimit?: LoginRateLimitOptions;
+  trustProxyHops?: number;
 }
 
 export function createApp(options: AppOptions = {}): Express {
   const app = express();
   const clock = options.clock ?? defaultClock;
+  app.set('trust proxy', options.trustProxyHops ?? config.TRUST_PROXY_HOPS);
 
   // Attach clock to request or app locals for downstream handlers
   app.locals.clock = clock;
@@ -44,7 +49,7 @@ export function createApp(options: AppOptions = {}): Express {
   });
 
   // Authentication & Role Identity routes (F-01)
-  app.use('/api/auth', authRouter);
+  app.use('/api/auth', createAuthRouter(options.rateLimit));
 
   // Queue Discovery & Safe Joining routes (F-02)
   app.use('/api/series', seriesRouter);

@@ -1,4 +1,4 @@
-# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.1)
+# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.2)
 
 > **Complete Integrated and Verified Product Release (Sprints 1–3)**  
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026, KMUTT)  
@@ -6,11 +6,11 @@
 > **Team (`BFteam`):** `@Theerawat82` (นายธีรวัฒญ์ รุ่งสว่าง) & `@apfirst13` (นายอภิวัชร์ ปัณฐธนาพัฒน์)  
 > **Student IDs:** *(ใส่รหัสนักศึกษาทั้ง 2 คนเฉพาะหน้าปก PDF ฉบับส่ง LEB2 — ไม่เปิดเผยใน Public Git Repo หรือวิดีโอ YouTube)*  
 > **Repository URL:** `https://github.com/apfirst13/PopQueue_BFteam.git`  
-> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `afdd2ff`; `F-08` tested on `96e7a91`)*  
+> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `d5df683`; `F-08` tested on `96e7a91` / merged `PR #89` `d5df683`; `S3-HARDEN` tested on `a99d46a` → `8040b16`)*  
 > **Deployed Cloud Run URL & Version:** `https://popqueue-5now4hkvsa-as.a.run.app` — `[TBD — Final Revision & Commit SHA on v1.0.0-final]`  
 > **Deliverable:** Final Project Delivery (Deliverable 3 | **100 Points** | 10% of Course Grade)  
 > **Submission Deadline:** **Sunday, 13 December 2026 at 23:59 ICT** (via LEB2, single self-contained PDF + YouTube link)  
-> **Contract / Spec Version:** `v1.1 (F-08 Daily Service Analytics Implemented & Tested — D3-I2 #83)`  
+> **Contract / Spec Version:** `v1.2 (S3-HARDEN Login Rate Limiting & Proxy Trust Implemented & Tested — D3-I3 #86)`  
 > **Last Updated:** `2026-12-11`
 
 ---
@@ -21,6 +21,7 @@
 | :---: | :---: | :---: | :--- | :---: |
 | **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) — Merged via PR `#87` (`afdd2ff`) | `@Theerawat82` / `@apfirst13` |
 | **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-d3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
+| **v1.2** | 2026-12-11 | `D3-I3` (`#86`)<br>`feature/sprint3-i03-s3-harden` | พัฒนา `S3-HARDEN` Login Rate Limiting & Multi-Hop Proxy Trust ครบ Backend (`createLoginRateLimiter` ใน `server/src/middleware/rate-limit.ts`, `createAuthRouter` เฉพาะ `POST /api/auth/login`, `app.set('trust proxy', 1)`, Zod Env `RATE_LIMIT_WINDOW_MS`/`RATE_LIMIT_MAX`/`TRUST_PROXY_HOPS`), บังคับ Cloud Run `--max-instances 1` ใน `deploy/deploy.sh` & `deploy/release.sh` (+ stub assertions ใน `test_deploy_stub.sh` & `test_release_stub.sh` ตาม `DEC-07`), Test Isolation (`RATE_LIMIT_MAX='1000'` ใน `server/tests/setup.ts` & `e2e/playwright.config.ts`), และ Sync `server/package-lock.json` ด้วย TDD (`[RED]` `793ab58` → `[GREEN]` `a99d46a` → `8040b16`, `290/290` passed = Server `232`, Client `45`, E2E `13`, Deploy Stubs/Smoke `PASS`, R4 `0` skips) พร้อมอัปเดต Traceability & `AC-47.1..47.3` | `@apfirst13` / `@Theerawat82` |
 
 ---
 
@@ -50,7 +51,7 @@
 
 ## 1. ตารางสรุปความสมบูรณ์ของผลิตภัณฑ์ครบทั้ง 3 Sprints (Complete Product & Feature Completion Table)
 
-> **คำชี้แจงสถานะ ณ `v1.0` Contract Baseline (`2026-12-10`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`) และจะถูกรัน Regression ซ้ำบน `v1.0.0-final`; ส่วน `F-08` (`#83`) และ `S3-HARDEN` (`#86`) อยู่ในสถานะ `planned` รอการพัฒนาใน Sprint 3 และอัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
+> **คำชี้แจงสถานะ ณ `v1.2` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`) และ `S3-HARDEN` (`#86`, tested `a99d46a` → `8040b16`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
 
 | Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.0` Baseline) | สถานะบน `v1.0.0-final` |
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: |
@@ -63,7 +64,7 @@
 | **F-07** | Public Queue Display Board (Zero PII) | 2 (`#66`) | `FR-13`, `NFR-02`, `NFR-06` | `public.service.ts`, `public.controller.ts`, `public.routes.ts`, `BoardPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **F-08** | Daily Service Analytics | **3 (`#83`)** | `FR-14`, `BR-04`, `BR-05`, `NFR-02`, `NFR-06` | `staff.service.ts::getDailyAnalytics`, `staff.schema.ts`, `staff.routes.ts`, `StaffAnalyticsPanel.tsx`, `StaffCounterPage.tsx`, `e2e/analytics.spec.ts` | `tested` (`96e7a91` — `D3-I2` `#83`) | `[TBD on v1.0.0-final]` |
 | **F-09** | Series Availability Control (Open/Close Toggle) | 3 (`#67`, D2 Progress) | `FR-15`, `BR-04`, `BR-05`, `BR-09` | `staff.service.ts::updateSeriesStatus`, `SeriesSelector.tsx`, `StaffCounterPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **S3-HARDEN** | Login Rate Limiting & Multi-Hop Proxy Trust | **3 (`#86`)** | `NFR-07`, `NFR-02`, `FR-01` | `server/src/middleware/rate-limit.ts`, `app.ts`, `env.ts`, `deploy/deploy.sh` | `planned` *(D3-I3 `#86`)* | `[TBD on v1.0.0-final]` |
+| **S3-HARDEN** | Login Rate Limiting & Multi-Hop Proxy Trust | **3 (`#86`)** | `NFR-07`, `NFR-02`, `FR-01` | `server/src/middleware/rate-limit.ts`, `auth.routes.ts`, `app.ts`, `env.ts`, `deploy/deploy.sh`, `deploy/release.sh` | `tested` (`a99d46a` → `8040b16` — `D3-I3` `#86`) | `[TBD on v1.0.0-final]` |
 
 ---
 
@@ -127,7 +128,7 @@
 ### Chain #2 (Sprint 3 — Author: `@apfirst13`, Reviewer & Merger: `@Theerawat82`)
 * **Issue:** `#86` (`D3-I3` — `S3-HARDEN` Login Rate Limiting, Multi-Hop Proxy Trust & Cloud Run `--max-instances 1`) *(หรือ `#83` `F-08` หากต้องการแสดงสายงานคู่กัน)*
 * **Branch:** `feature/sprint3-i03-s3-harden` (แตกจาก `sprint3-staging`)
-* **TDD Commits:** `[RED]` `[TBD]` → `[GREEN]` `[TBD]`
+* **TDD Commits:** `[RED]` `793ab58` (`6 failed` in `rate-limit.test.ts` & `unit/env.test.ts`) → `[GREEN]` `a99d46a` → `8040b16` (`290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS)
 * **PR & Review:** **PR `#<TBD>`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`[TBD]`)
 * **Release Promotion:** Final Release **PR `#<TBD>`** (`sprint3-staging → main` @ `S_final_main`, Deploy `#<TBD>`, Tag **`v1.0.0-final`**)
 
@@ -145,13 +146,13 @@
 | Sprint 3 (`#67`) | `F-09` Series Availability Toggle | `8788cea` (`Server 14 failed`, `Client 2 failed`) | `d0c5085` (`Server 215/215`, `Client 43/43`) | `10 files, +416/-21` |
 | Sprint 3 (`#68`) | `TEST-43I` Staff Countdown Race & Cancel-Rejoin E2E | `e951df5` (`1 failed | 42 passed` Client) | `5fbe683` → `088dea7` (`270/270` PASS) | Verified in PR `#76` |
 | **Sprint 3 (`#83`)** | **`F-08` Daily Service Analytics** | `36ed04b` (`Server 11 failed | 215 passed`, `Client 2 failed | 9 passed`) | `96e7a91` (`Server 226/226`, `Client 45/45`, `E2E 13/13` = `284/284`) | `10 files, +837/-4` |
-| **Sprint 3 (`#86`)** | **`S3-HARDEN` Login Rate Limiting & Proxy Trust** | `[TBD — D3-I3 RED]` | `[TBD — D3-I3 GREEN]` | `[TBD]` |
+| **Sprint 3 (`#86`)** | **`S3-HARDEN` Login Rate Limiting & Proxy Trust** | `793ab58` (`Server 6 failed`: `rate-limit.test.ts` `4`, `unit/env.test.ts` `2`) | `a99d46a` → `8040b16` (`Server 232/232`, `Client 45/45`, `E2E 13/13` = `290/290` + Deploy Stubs PASS) | `15 files, +178/-12` |
 | **Sprint 3 (`#80`)** | **`LIM-02`/`TD-04` Dynamic Footer Version Badge** | `[TBD — D3-I4 RED]` | `[TBD — D3-I4 GREEN]` | `[TBD]` |
 
 ### 3.2 การเปลี่ยนแปลง Contract ที่ได้รับการอนุมัติและมีเหตุผลรองรับ (Justified Contract Changes)
 * **`CHG-02` (Lab 7 Issue `#52`, TA-Approved 2026-11-23):** ปรับกฎ `BR-02` จาก 1 Active Ticket ทั้งระบบเป็น **1 Active Ticket ต่อซีรีส์ (`BR-02 v2`)** ด้วย Zero-Gap Migration `0003` (`unique_active_ticket_user_series`) และคง `data.ticket` alias คู่กับ `data.tickets` เพื่อ backward compatibility
 * **`DEC-01..DEC-06` (Sprint 2 Master Contract):** กฎ Race-Condition loser (`DEC-01`), Re-join หลัง No-Show (`DEC-02`, Approved by Team), Start-Unboxing หลัง >120s (`DEC-03`), ซ่อนซีรีส์ปิดที่ไม่มีตั๋วค้างบน `/board` (`DEC-04`), เรียง Now Serving ตาม `calledAt ASC` (`DEC-05`), สลับลำดับ `F-09` มาเป็น D2 Progress ก่อน `F-08` (`DEC-06`)
-* **`DEC-07` (Sprint 3 Final Hardening — `D3-I3` `#86`):** ปรับ Cloud Run `--max-instances` จาก `3` เป็น `1` (ใน `deploy/deploy.sh` และ live service) เพื่อให้ In-Memory Login Rate Limiter ทำงาน deterministic 100% บน Production Cloud Run โดยบันทึกการย้ายไปใช้ Redis/Memorystore เป็น Technical Debt `TD-05`
+* **`DEC-07` (Sprint 3 Final Hardening — `D3-I3` `#86`):** ปรับ Cloud Run `--max-instances` จาก `3` เป็น `1` (ใน `deploy/deploy.sh`, `deploy/release.sh` และ live service) เพื่อให้ In-Memory Login Rate Limiter ทำงาน deterministic 100% บน Production Cloud Run โดยบันทึกการย้ายไปใช้ Redis/Memorystore เป็น Technical Debt `TD-05`
 
 ---
 
@@ -164,8 +165,8 @@
 | **Labs 5–7 (`v0.2.0`–`v0.3.0`):** Docker/GCP WIF CI/CD, Lab 6 Blind UAT Hotfix `#47`, Lab 7 `BR-02 v2` `#52` | Co-Author / Reviewer | Co-Author / Reviewer / GCP Owner (IAM Secrets) | `accepted` |
 | **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
 | **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
-| **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger | Author (`36ed04b` → `96e7a91`) | `tested` *(PR opened → `sprint3-staging`)* |
-| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author | Substantive Reviewer & Merger | `planned` |
+| **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger (`PR #89`) | Author (`36ed04b` → `96e7a91`) | `tested` *(Merged `PR #89` → `sprint3-staging` `d5df683`)* |
+| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
 | **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author | Substantive Reviewer & Merger | `planned` |
 | **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
 
@@ -224,7 +225,7 @@
 | **`NFR-04`** · 10 Duplicate Race Guard *(S1, Lab 7)* | `AC-16`: 10 same-series concurrent joins → 1 `201` + 9 `409` | `TEST-16`: `server/tests/concurrency/duplicate.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-05`** · Durable Persistence *(S1, Lab 5, S3)* | `AC-39`: Survives DB container restart & Cloud Run revision redeploy | `TEST-39`: `scripts/test-persistence.mjs` + Cloud SQL Pre/Post-deploy `ticketId` check | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-06`** · Responsive Layout *(S1–S3)* | `AC-20`, `44.7`: Zero overflow across `375×667`, `768×1024`, `1920×1080` | `TEST-20`, `44F`: `e2e/responsive.spec.ts` + UAT `UAT-09` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-07`** · Login Rate Limit *(S3 `#86`)* | `AC-47.1..47.3`: Max 10 req / 15m per IP (`429` + `Retry-After`), multi-hop safe, `/health` & `/board` exempt | `TEST-47A..47D`: `server/tests/security/rate-limit.test.ts` *(planned)* + UAT `UAT-15` | **`INCOMPLETE`** *(planned in `D3-I3` `#86`)* |
+| **`NFR-07`** · Login Rate Limit *(S3 `#86`)* | `AC-47.1..47.3`: Max 10 req / 15m per IP (`429` + `Retry-After`), multi-hop safe, `/health` & `/board` exempt | `TEST-47A..47D`, `TEST-ENV`: `server/tests/security/rate-limit.test.ts`, `server/tests/unit/env.test.ts`, `deploy/tests/test_deploy_stub.sh`, `test_release_stub.sh` + UAT `UAT-15` | `PASS` on `8040b16` *(pending `v1.0.0-final` re-run & Live `UAT-15`)* |
 
 ---
 
@@ -245,7 +246,7 @@
 ## 4. การเปิดเผยอย่างตรงไปตรงมา (Honest Disclosure & Scope Changes)
 * ทุก Requirement (`FR-01..15`, `BR-01..09`, `NFR-01..07`) ยังคงอยู่ครบ 100% ไม่มีการลบเงียบๆ
 * การเปลี่ยนแปลงที่ได้รับอนุมัติ (`CHG-02` Lab 7 `BR-02 v2` โดย TA และ `DEC-01..DEC-07`) ถูกบันทึกชัดเจนพร้อมประวัติ
-* ณ ฉบับ `v1.1` (`2026-12-11`), `FR-14` (`F-08` `#83`) พัฒนาและผ่านการทดสอบเต็มชุดแล้วบน `96e7a91` (`284/284` passed, รอ Merge & รันซ้ำบน `v1.0.0-final`); ส่วน `NFR-07` (`S3-HARDEN` `#86`) ยังคงระบุอย่างตรงไปตรงมาว่า **`INCOMPLETE / planned`** จนกว่า `D3-I3` (`#86`) จะพัฒนาและผ่านการทดสอบบน `v1.0.0-final`
+* ณ ฉบับ `v1.2` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`) และ `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` — `290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-15`) ซ้ำบน `v1.0.0-final`
 
 ---
 
@@ -463,9 +464,9 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **AC-45.3** | `F-08` Mathematical Precision (`avgWaitTimeSeconds`, `avgServiceTimeSeconds`, `noShowRate`; zero-div → `0`) | `tested` (`96e7a91` — `TEST-45A`, `45C`, `45D`) | `[TBD on v1.0.0-final]` |
 | **AC-45.4** | `F-08` Date & UUID Format Validation Rejection (`400 VALIDATION_ERROR`) | `tested` (`96e7a91` — `TEST-45E`) | `[TBD on v1.0.0-final]` |
 | **AC-46.1..AC-46.5** | `F-09` Authorized Toggle `200`, Closed Join `409`, Auth/Role/Validation/404/Series `403`, Existing Ticket Continuity, Idempotency & Re-open | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-47.1** | `S3-HARDEN` 11th Login from same IP → `429 RATE_LIMIT_EXCEEDED` (exact message) + `Retry-After` + resets after window | `planned` (`#86`) | `[TBD on v1.0.0-final]` |
-| **AC-47.2** | `S3-HARDEN` Multi-Hop `X-Forwarded-For` Anti-Spoofing & IP Isolation under `trust proxy = 1` | `planned` (`#86`) | `[TBD on v1.0.0-final]` |
-| **AC-47.3** | `S3-HARDEN` `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` Exempt from Login Rate Limiter | `planned` (`#86`) | `[TBD on v1.0.0-final]` |
+| **AC-47.1** | `S3-HARDEN` 11th Login from same IP → `429 RATE_LIMIT_EXCEEDED` (exact message) + `Retry-After` + resets after window | `tested` (`8040b16` — `TEST-47A`, `TEST-47B`, `TEST-ENV`) | `[TBD on v1.0.0-final]` |
+| **AC-47.2** | `S3-HARDEN` Multi-Hop `X-Forwarded-For` Anti-Spoofing & IP Isolation under `trust proxy = 1` | `tested` (`8040b16` — `TEST-47D`) | `[TBD on v1.0.0-final]` |
+| **AC-47.3** | `S3-HARDEN` `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` Exempt from Login Rate Limiter | `tested` (`8040b16` — `TEST-47C`) | `[TBD on v1.0.0-final]` |
 
 ---
 
@@ -716,7 +717,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
   | :---: | :---: | :---: | :--- | :--- | :--- |
   | **`TEST-47A`** | `AC-47.1` | Security | `server/tests/security/rate-limit.test.ts` | 11 calls to `POST /api/auth/login` from same IP (`max: 10, windowMs: 900_000`) | 1–10: `200`/`401`; 11th: `429 RATE_LIMIT_EXCEEDED` with exact contract message + `Retry-After > 0` |
   | **`TEST-47B`** | `AC-47.1` | Boundary | `server/tests/security/rate-limit.test.ts` | Deterministic window reset (`windowMs: 1500` with `{}` `400` payload bypassing bcrypt, or `windowMs: 3000` with login) → wait `windowMs + 200ms` → retry | 11th hits `429`; after window reset request succeeds (`400`/`401`/`200`, NOT `429`) |
-  | **`TEST-47C`** | `AC-47.3` | Exemption | `server/tests/security/rate-limit.test.ts` | 20 rapid calls each to `/api/health`, `/api/v1/health`, `/api/public/queue-board` | `200` on every call (`0` responses with `429`) |
+  | **`TEST-47C`** | `AC-47.3` | Exemption | `server/tests/security/rate-limit.test.ts` | 20 rapid calls each to `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` | `200` on every call (`0` responses with `429`) |
   | **`TEST-47D`** | `AC-47.2` | Security / Multi-Hop | `server/tests/security/rate-limit.test.ts` | `trustProxyHops: 1`: 10x `X-Forwarded-For: 198.51.100.1, 203.0.113.10` → 11th changes spoofed left IP to `198.51.100.99, 203.0.113.10` → then `198.51.100.1, 203.0.113.20` (Client B) | 11th on `203.0.113.10` STILL returns `429` (anti-spoofing proven); Client B `203.0.113.20` gets `200`/`401`/`400` unaffected |
   | **`TEST-ENV`** | Config | Unit | `server/tests/unit/env.test.ts` | `loadConfig({ DATABASE_URL, JWT_SECRET })` | Defaults `RATE_LIMIT_WINDOW_MS: 900000`, `RATE_LIMIT_MAX: 10`, `TRUST_PROXY_HOPS: 1` |
 
@@ -744,7 +745,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **`CF-05`** | `series-toggle` × `/board` | Closed series with active tickets displays `"ปิดรับคิวใหม่"`; empty closed hidden (`DEC-04`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-06`** | `cancel`/`no-show` × `/board` | Cancelled/No-Show tickets vanish on next 3s poll | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-07`** | Role Guard Consistency | All post-S1 endpoints (`F-05`, `F-06`, `F-08`, `F-09`) enforce `401`/`403 FORBIDDEN_ROLE` | `tested (96e7a91)` → `[TBD on v1.0.0-final]` |
-| **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `[TBD on v1.0.0-final]` |
+| **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `tested (8040b16 — 290/290)` → `[TBD on v1.0.0-final]` |
 
 ## 5.3 Verbatim Final Execution Logs Archive (`v1.0.0-final`)
 *(Populated on `docs/sprint3-i06-final-delivery-report` directly from the frozen `v1.0.0-final` commit `S_final_main`: verbatim `typecheck`, `lint`, `build`, Server/Client Vitest counts, Playwright E2E, `test:persistence`, R4 positive-control + zero-skip check, Cloud Run deploy/smoke output, Cloud SQL Pre/Post-deploy `ticketId` JSON, and Demos 1–7 captures.)*

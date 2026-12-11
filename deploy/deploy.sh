@@ -375,7 +375,7 @@ run_cmd gcloud run deploy "$SERVICE_NAME" \
   --set-secrets "DATABASE_URL=${SECRET_DB_URL}:latest,JWT_SECRET=${SECRET_JWT}:latest" \
   --set-env-vars "NODE_ENV=production,TZ=Asia/Bangkok" \
   --min-instances 0 \
-  --max-instances 3 \
+  --max-instances 1 \
   --memory 512Mi \
   --cpu 1 \
   --port 3000 \

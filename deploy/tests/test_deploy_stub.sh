@@ -117,6 +117,7 @@ for MODE in first_run rerun partial job-fail demo; do
     fi
   else
     grep -q '^run deploy ' "$GCLOUD_LOG"
+    grep -q '^run deploy .*--max-instances 1 ' "$GCLOUD_LOG"
   fi
   if grep -q '^projects add-iam-policy-binding .*roles/secretmanager.secretAccessor' "$GCLOUD_LOG"; then
     echo 'FAIL: runtime has project-wide secret access'; exit 1
