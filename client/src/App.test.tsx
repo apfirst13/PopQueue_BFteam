@@ -16,6 +16,7 @@ describe('App Component', () => {
   });
 
   it('renders the footer with default v1.0.0-final version and commit SHA badge (LIM-02/TD-04)', async () => {
+    vi.stubEnv('VITE_APP_VERSION', '');
     render(<App />);
     expect(screen.getByText(/PopQueue v1\.0\.0-final/i)).toBeInTheDocument();
     const badge = screen.getByTestId('git-sha-badge');

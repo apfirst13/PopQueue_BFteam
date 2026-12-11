@@ -52,7 +52,7 @@
 
 ## 1. ตารางสรุปความสมบูรณ์ของผลิตภัณฑ์ครบทั้ง 3 Sprints (Complete Product & Feature Completion Table)
 
-> **คำชี้แจงสถานะ ณ `v1.2` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`) และ `S3-HARDEN` (`#86`, tested `a99d46a` → `8040b16`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
+> **คำชี้แจงสถานะ ณ `v1.3` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`), `S3-HARDEN` (`#86`, Merged `PR #90` → `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, tested `0a64210`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
 
 | Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.0` Baseline) | สถานะบน `v1.0.0-final` |
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: |
@@ -130,7 +130,7 @@
 * **Issue:** `#86` (`D3-I3` — `S3-HARDEN` Login Rate Limiting, Multi-Hop Proxy Trust & Cloud Run `--max-instances 1`) *(หรือ `#83` `F-08` หากต้องการแสดงสายงานคู่กัน)*
 * **Branch:** `feature/sprint3-i03-s3-harden` (แตกจาก `sprint3-staging`)
 * **TDD Commits:** `[RED]` `793ab58` (`6 failed` in `rate-limit.test.ts` & `unit/env.test.ts`) → `[GREEN]` `a99d46a` → `8040b16` (`290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS)
-* **PR & Review:** **PR `#<TBD>`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`[TBD]`)
+* **PR & Review:** **PR `#90`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`4b61f7f`)
 * **Release Promotion:** Final Release **PR `#<TBD>`** (`sprint3-staging → main` @ `S_final_main`, Deploy `#<TBD>`, Tag **`v1.0.0-final`**)
 
 ---
@@ -167,7 +167,7 @@
 | **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
 | **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
 | **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger (`PR #89`) | Author (`36ed04b` → `96e7a91`) | `tested` *(Merged `PR #89` → `sprint3-staging` `d5df683`)* |
-| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
+| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `accepted` *(Merged `PR #90` → `sprint3-staging` `4b61f7f`)* |
 | **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author (`f176c30` → `0a64210`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
 | **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
 
@@ -247,7 +247,7 @@
 ## 4. การเปิดเผยอย่างตรงไปตรงมา (Honest Disclosure & Scope Changes)
 * ทุก Requirement (`FR-01..15`, `BR-01..09`, `NFR-01..07`) ยังคงอยู่ครบ 100% ไม่มีการลบเงียบๆ
 * การเปลี่ยนแปลงที่ได้รับอนุมัติ (`CHG-02` Lab 7 `BR-02 v2` โดย TA และ `DEC-01..DEC-07`) ถูกบันทึกชัดเจนพร้อมประวัติ
-* ณ ฉบับ `v1.2` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`) และ `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` — `290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-15`) ซ้ำบน `v1.0.0-final`
+* ณ ฉบับ `v1.3` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`), `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` → Merged `PR #90` `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, `f176c30` → `0a64210` — `291/291` passed = Server `232`, Client `46`, E2E `13`, `docker build` PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge `#80` เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-01..15`) ซ้ำบน `v1.0.0-final`
 
 ---
 

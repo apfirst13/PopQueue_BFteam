@@ -19,7 +19,7 @@ PopQueue is an on-site virtual waiting queue management system designed for art 
   * `F-07` Public Queue Display Board (`/board`, unauthenticated, 3-second polling)
   * `F-09` Series Availability Toggle (`isActive` open/close control by assigned Box Master)
 * **Sprint 3 (`F-08`, `S3-HARDEN`, Hygiene):**
-  * `F-08` Daily Service Analytics (`/staff` Analytics tab partitioned by `queueDate` in `Asia/Bangkok`)
+  * `F-08` Daily Service Analytics (`/staff/counter` Analytics tab partitioned by `queueDate` in `Asia/Bangkok`)
   * `S3-HARDEN` Login Rate Limiting (`express-rate-limit`) & Multi-Hop Reverse Proxy Trust (`TRUST_PROXY_HOPS`)
   * Dynamic Footer Version Badge (`VITE_APP_VERSION`, default `v1.0.0-final`)
 
@@ -58,7 +58,7 @@ Copy-Item server/.env.example server/.env
 Copy-Item client/.env.example client/.env
 
 # 3. Start the local PostgreSQL database container
-docker compose up -d
+docker compose up -d db
 
 # 4. Install dependencies across all workspaces from clean state
 npm ci
@@ -66,6 +66,12 @@ npm ci
 # 5. Run database migrations and seed data
 npm run db:migrate
 npm run db:seed
+
+# Optional: create isolated test database before running test suites
+docker compose exec db psql -U popqueue -d postgres -c "CREATE DATABASE popqueue_test;"
+$env:DATABASE_URL="postgresql://popqueue:popqueue_dev_password@localhost:5432/popqueue_test"
+npx --workspace=server prisma migrate deploy
+Remove-Item Env:DATABASE_URL
 
 # Alternatively: reset cleanly and re-seed anytime
 npm run db:reset-demo
@@ -133,11 +139,11 @@ docker build `
 ### Automated Cloud Run Pipeline (`.github/workflows/deploy.yml`)
 
 Pushing a Release PR to `main` triggers:
-1. `ci-docker.yml` (`test-and-docker`) — Typecheck, lint, server/client tests, Playwright E2E, and Docker build check
+1. `ci-docker.yml` (`test-and-docker`) — Deploy script syntax & offline stub/smoke tests (`bash -n`, `test_deploy_stub.sh`, `test_release_stub.sh`, `test_smoke.py`), Backend (`prisma generate/migrate deploy/seed` + Vitest), Frontend (Vitest + `npm run build`), and unified Docker image build (`docker build -t popqueue:latest .`)
 2. Keyless Google Cloud authentication via Workload Identity Federation (WIF)
 3. Multi-stage Docker build (`GIT_SHA` + `APP_VERSION="v1.0.0-final"`) pushed to Artifact Registry
 4. `deploy/release.sh` — Verifies immutable `@sha256` digest, runs `popqueue-migrate` Cloud Run Job, and updates Cloud Run service `popqueue` (`--max-instances 1`)
-5. `deploy/smoke_test.py` — Verifies `/health`, `/ready`, SPA HTML, `/api/series`, and optional login smoke check
+5. `deploy/smoke_test.py` — Verifies `/api/health`, `/api/ready`, SPA HTML, `/api/series`, and optional login smoke check
 
 ---
 
