@@ -20,7 +20,7 @@
 | เวอร์ชัน | วันที่ | Issue / Branch | สรุปการเปลี่ยนแปลง | ผู้จัดทำ / ผู้ตรวจ |
 | :---: | :---: | :---: | :--- | :---: |
 | **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) — Merged via PR `#87` (`afdd2ff`) | `@Theerawat82` / `@apfirst13` |
-| **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
+| **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-d3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
 
 ---
 
@@ -728,7 +728,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | Key | GitHub Issue | Branch | Author | Reviewer | Scope Summary |
 | :---: | :---: | :--- | :---: | :---: | :--- |
 | **`D3-I1`** | **`#82`** | `docs/sprint3-i01-governance-contract` | `@Theerawat82` | `@apfirst13` | `AGENTS.md` sync + Deliverable 3 Master Contract & Source Spec Baseline (`v1.0`) |
-| **`D3-I2`** | **`#83`** | `feature/sprint3-i02-f08-analytics` | `@Theerawat82` | `@apfirst13` | `F-08` Daily Service Analytics Backend, Staff Console Tab, TDD & E2E |
+| **`D3-I2`** | **`#83`** | `feature/sprint3-d3-i02-f08-analytics` | `@Theerawat82` | `@apfirst13` | `F-08` Daily Service Analytics Backend, Staff Console Tab, TDD & E2E |
 | **`D3-I3`** | **`#86`** | `feature/sprint3-i03-s3-harden` | `@apfirst13` | `@Theerawat82` | `S3-HARDEN` Login Rate Limit, Multi-Hop Proxy Trust, Lockfile Sync & `--max-instances 1` |
 | **`D3-I4`** | **`#80`** | `fix/sprint3-i04-version-readme-docs` | `@apfirst13` | `@Theerawat82` | Footer Version Badge (`v1.0.0-final`), `README.md` Overhaul & Final Source Docs Freeze |
 | **`D3-I5`** | **`#84`** | Release PR `sprint3-staging → main` | `@Theerawat82` | `@apfirst13` | Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`), Cloud SQL Persistence & Independent UAT (`UAT-01..15`) |
