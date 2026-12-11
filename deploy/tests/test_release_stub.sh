@@ -37,6 +37,7 @@ export ROLLBACK=false
 bash "$ROOT/deploy/release.sh"
 grep -q 'run jobs execute .*--wait' "$CALL_LOG"
 grep -q 'run services update .*@sha256:abcdef' "$CALL_LOG"
+grep -q 'run services update .*--max-instances=1' "$CALL_LOG"
 grep -q 'SERVICE_URL=https://demo.example.test' "$GITHUB_ENV"
 echo 'PASS normal release uses digest and waits for migration'
 
@@ -44,7 +45,7 @@ echo 'PASS normal release uses digest and waits for migration'
 export ROLLBACK=true
 bash "$ROOT/deploy/release.sh"
 if grep -q 'run jobs' "$CALL_LOG"; then echo 'Rollback ran migration' >&2; exit 1; fi
-grep -q 'run services update ' "$CALL_LOG"
+grep -q 'run services update .*--max-instances=1' "$CALL_LOG"
 echo 'PASS rollback reuses image without touching migration job'
 
 for failure in image migration; do

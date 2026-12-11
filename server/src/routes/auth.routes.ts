@@ -22,5 +22,3 @@ export function createAuthRouter(rateLimitOptions?: LoginRateLimitOptions): Rout
 
   return router;
 }
-
-export const authRouter = createAuthRouter();
