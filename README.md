@@ -71,6 +71,7 @@ npm run db:seed
 docker compose exec db psql -U popqueue -d postgres -c "CREATE DATABASE popqueue_test;"
 $env:DATABASE_URL="postgresql://popqueue:popqueue_dev_password@localhost:5432/popqueue_test"
 npx --workspace=server prisma migrate deploy
+npm run db:seed
 Remove-Item Env:DATABASE_URL
 
 # Alternatively: reset cleanly and re-seed anytime

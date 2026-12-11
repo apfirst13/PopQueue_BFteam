@@ -54,7 +54,7 @@
 
 > **คำชี้แจงสถานะ ณ `v1.3` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`), `S3-HARDEN` (`#86`, Merged `PR #90` → `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, tested `0a64210`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
 
-| Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.0` Baseline) | สถานะบน `v1.0.0-final` |
+| Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.3` Baseline) | สถานะบน `v1.0.0-final` |
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: |
 | **F-01** | Authentication & Role-Based Access | 1 + Lab 6 (`#47`) | `FR-01`, `FR-02`, `BR-04`, `NFR-01`, `NFR-02` | `server/src/services/auth.service.ts`, `middleware/auth.ts`, `LoginPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **F-02** | Queue Discovery & Safe Joining | 1 + Lab 7 (`#52`) | `FR-03`, `FR-04`, `BR-01`, `BR-02 v2`, `BR-09`, `NFR-03`, `NFR-04`, `NFR-06` | `server/src/services/ticket.service.ts`, `SeriesPage.tsx`, Migration `0003` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
@@ -167,7 +167,7 @@
 | **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
 | **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
 | **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger (`PR #89`) | Author (`36ed04b` → `96e7a91`) | `tested` *(Merged `PR #89` → `sprint3-staging` `d5df683`)* |
-| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `accepted` *(Merged `PR #90` → `sprint3-staging` `4b61f7f`)* |
+| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(Merged `PR #90` → `sprint3-staging` `4b61f7f`)* |
 | **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author (`f176c30` → `0a64210`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
 | **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
 
@@ -192,9 +192,9 @@
 
 ## 2. ตารางสอบกลับความต้องการฉบับสมบูรณ์ (Final Requirement-to-Verification Traceability Matrix)
 
-> **กฎความซื่อสัตย์ (Rubric §3.3):** ไม่ลบ Requirement เงียบๆ ไม่ซ่อนช่องว่าง และไม่ระบุผลที่ยังไม่ได้รันบนเวอร์ชันสุดท้ายว่าเป็น `PASS` — สถานะด้านล่างสะท้อนความจริง ณ `v1.0` Baseline และจะอัปเดตเป็นผลรันจริงบน `v1.0.0-final` (`S_final_main`) ก่อน Export PDF
+> **กฎความซื่อสัตย์ (Rubric §3.3):** ไม่ลบ Requirement เงียบๆ ไม่ซ่อนช่องว่าง และไม่ระบุผลที่ยังไม่ได้รันบนเวอร์ชันสุดท้ายว่าเป็น `PASS` — สถานะด้านล่างสะท้อนความจริง ณ `v1.3` Baseline และจะอัปเดตเป็นผลรันจริงบน `v1.0.0-final` (`S_final_main`) ก่อน Export PDF
 
-| Requirement & Feature (Stable ID + Sprint) | AC or Measurable Target | Planned & Actual Verification (Test ID; File / Method) | Final Result & Version (`v1.0` Baseline → Final) |
+| Requirement & Feature (Stable ID + Sprint) | AC or Measurable Target | Planned & Actual Verification (Test ID; File / Method) | Final Result & Version (`v1.3` Baseline → Final) |
 | :--- | :--- | :--- | :--- |
 | **`FR-01`** · `F-01` Auth Login *(S1, Lab 6)* | `AC-01..03`, `AC-05`: Bcrypt ≥10, 400 validation, 401 uniform error | `TEST-01..03`, `05`: `server/tests/api/auth.test.ts`, `unit/login-schema.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`FR-02`** · `F-01` Logout & `/me` *(S1)* | `AC-05`, `AC-06`: `tokenVersion++` revocation + `assignedSeries` | `TEST-05`, `06`: `server/tests/api/auth.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
@@ -262,8 +262,8 @@
   * `npm run typecheck`: `[TBD]`
   * `npm run lint`: `[TBD]`
   * `npm run build`: `[TBD]`
-  * Server Vitest (`npm test --workspace=server -- --reporter=verbose`): `[TBD — expected 225+ passed, 0 failed, 0 skipped]`
-  * Client Vitest (`npm test --workspace=client -- --reporter=verbose`): `[TBD — expected 45+ passed, 0 failed, 0 skipped]`
+  * Server Vitest (`npm test --workspace=server -- --reporter=verbose`): `[TBD — expected 232 passed, 0 failed, 0 skipped]`
+  * Client Vitest (`npm test --workspace=client -- --reporter=verbose`): `[TBD — expected 46 passed, 0 failed, 0 skipped]`
   * Playwright E2E (`npm run test:e2e`): `[TBD — expected 13+ passed, 0 failed, 0 skipped]`
   * Local Persistence (`npm run test:persistence`): `[TBD — expected PASS 3/3 + CRY-004]`
   * R4 Test Integrity Audit (`git grep --no-index` positive control from `$env:TEMP` + `git grep` on `server/tests/ client/src/ e2e/`): `[TBD — expected 0 skipped/only/disabled across all files incl. App.test.tsx]`
@@ -738,7 +738,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **`D3-I6`** | **`#85`** | `docs/sprint3-i06-final-delivery-report` *(not merged to `main`)* | Co-Authors | Co-Review | Joint Demo Video (≤ 4 min), Final Evidence Archive & Self-Contained 100-pt PDF |
 
 ## 5.2 Cross-Feature Checks (`CF-01` – `CF-08`)
-| Check ID | Interaction | Verified Invariant | Status (`v1.0` Baseline → Final) |
+| Check ID | Interaction | Verified Invariant | Status (`v1.3` Baseline → Final) |
 | :---: | :--- | :--- | :---: |
 | **`CF-01`** | `cancel` × `call-next` | Cancelled ticket excluded; concurrent race yields deterministic loser (`404`/`400`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-02`** | `no-show` × `call-next` | After `NO_SHOW`, staff exits `STAFF_BUSY` and calls next immediately | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
@@ -780,6 +780,7 @@ npm run db:migrate
 npm run db:seed
 $env:DATABASE_URL="postgresql://popqueue:<LOCAL_DB_PASSWORD>@localhost:5432/popqueue_test?schema=public"
 npx prisma migrate deploy --schema server/prisma/schema.prisma
+npm run db:seed
 Remove-Item Env:DATABASE_URL
 
 # 6. Run full quality & regression suites
