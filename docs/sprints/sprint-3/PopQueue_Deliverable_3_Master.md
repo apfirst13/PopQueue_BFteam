@@ -1,4 +1,4 @@
-# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.0)
+# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.1)
 
 > **Complete Integrated and Verified Product Release (Sprints 1–3)**  
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026, KMUTT)  
@@ -6,12 +6,12 @@
 > **Team (`BFteam`):** `@Theerawat82` (นายธีรวัฒญ์ รุ่งสว่าง) & `@apfirst13` (นายอภิวัชร์ ปัณฐธนาพัฒน์)  
 > **Student IDs:** *(ใส่รหัสนักศึกษาทั้ง 2 คนเฉพาะหน้าปก PDF ฉบับส่ง LEB2 — ไม่เปิดเผยใน Public Git Repo หรือวิดีโอ YouTube)*  
 > **Repository URL:** `https://github.com/apfirst13/PopQueue_BFteam.git`  
-> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline at v1.0 contract scaffold: `v0.5.0-d2-rc` / `088dea7`, `main` `06664e5`, `sprint3-staging` `d45c7be`)*  
+> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `afdd2ff`; `F-08` tested on `96e7a91`)*  
 > **Deployed Cloud Run URL & Version:** `https://popqueue-5now4hkvsa-as.a.run.app` — `[TBD — Final Revision & Commit SHA on v1.0.0-final]`  
 > **Deliverable:** Final Project Delivery (Deliverable 3 | **100 Points** | 10% of Course Grade)  
 > **Submission Deadline:** **Sunday, 13 December 2026 at 23:59 ICT** (via LEB2, single self-contained PDF + YouTube link)  
-> **Contract / Spec Version:** `v1.0 (Sprint 3 Contract & Final Source Spec Baseline — D3-I1 #82)`  
-> **Last Updated:** `2026-12-10`
+> **Contract / Spec Version:** `v1.1 (F-08 Daily Service Analytics Implemented & Tested — D3-I2 #83)`  
+> **Last Updated:** `2026-12-11`
 
 ---
 
@@ -19,7 +19,8 @@
 
 | เวอร์ชัน | วันที่ | Issue / Branch | สรุปการเปลี่ยนแปลง | ผู้จัดทำ / ผู้ตรวจ |
 | :---: | :---: | :---: | :--- | :---: |
-| **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) | `@Theerawat82` / `@apfirst13` |
+| **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) — Merged via PR `#87` (`afdd2ff`) | `@Theerawat82` / `@apfirst13` |
+| **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
 
 ---
 
@@ -60,7 +61,7 @@
 | **F-05** | Queue Cancellation | 2 (`#64`) | `FR-11`, `BR-01`, `BR-02 v2`, `BR-03`, `BR-04` | `ticket.service.ts::cancelTicket`, `ticket.routes.ts`, `MyTicketPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **F-06** | Server-Enforced 120s No-Show & `serverNow` Sync | 2 (`#65`, `#68`) | `FR-12`, `BR-03`, `BR-05`–`BR-08` | `staff.service.ts::noShow`, `countdown.ts`, `CountdownTimer.tsx`, `StaffCounterPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **F-07** | Public Queue Display Board (Zero PII) | 2 (`#66`) | `FR-13`, `NFR-02`, `NFR-06` | `public.service.ts`, `public.controller.ts`, `public.routes.ts`, `BoardPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-08** | Daily Service Analytics | **3 (`#83`)** | `FR-14`, `BR-04`, `BR-05`, `NFR-02`, `NFR-06` | `staff.service.ts::getDailyAnalytics`, `staff.routes.ts`, Staff Console Analytics Tab | `planned` *(D3-I2 `#83`)* | `[TBD on v1.0.0-final]` |
+| **F-08** | Daily Service Analytics | **3 (`#83`)** | `FR-14`, `BR-04`, `BR-05`, `NFR-02`, `NFR-06` | `staff.service.ts::getDailyAnalytics`, `staff.schema.ts`, `staff.routes.ts`, `StaffAnalyticsPanel.tsx`, `StaffCounterPage.tsx`, `e2e/analytics.spec.ts` | `tested` (`96e7a91` — `D3-I2` `#83`) | `[TBD on v1.0.0-final]` |
 | **F-09** | Series Availability Control (Open/Close Toggle) | 3 (`#67`, D2 Progress) | `FR-15`, `BR-04`, `BR-05`, `BR-09` | `staff.service.ts::updateSeriesStatus`, `SeriesSelector.tsx`, `StaffCounterPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
 | **S3-HARDEN** | Login Rate Limiting & Multi-Hop Proxy Trust | **3 (`#86`)** | `NFR-07`, `NFR-02`, `FR-01` | `server/src/middleware/rate-limit.ts`, `app.ts`, `env.ts`, `deploy/deploy.sh` | `planned` *(D3-I3 `#86`)* | `[TBD on v1.0.0-final]` |
 
@@ -143,7 +144,7 @@
 | Sprint 2 (`#66`) | `F-07` Public Queue Board | `51287ac` (failing board API/UI tests) | `75a1b82` (`Server 202/202`, `Client 41/41`, `E2E 11/11`) | Verified in PR `#73` |
 | Sprint 3 (`#67`) | `F-09` Series Availability Toggle | `8788cea` (`Server 14 failed`, `Client 2 failed`) | `d0c5085` (`Server 215/215`, `Client 43/43`) | `10 files, +416/-21` |
 | Sprint 3 (`#68`) | `TEST-43I` Staff Countdown Race & Cancel-Rejoin E2E | `e951df5` (`1 failed | 42 passed` Client) | `5fbe683` → `088dea7` (`270/270` PASS) | Verified in PR `#76` |
-| **Sprint 3 (`#83`)** | **`F-08` Daily Service Analytics** | `[TBD — D3-I2 RED]` | `[TBD — D3-I2 GREEN]` | `[TBD]` |
+| **Sprint 3 (`#83`)** | **`F-08` Daily Service Analytics** | `36ed04b` (`Server 11 failed | 215 passed`, `Client 2 failed | 9 passed`) | `96e7a91` (`Server 226/226`, `Client 45/45`, `E2E 13/13` = `284/284`) | `10 files, +837/-4` |
 | **Sprint 3 (`#86`)** | **`S3-HARDEN` Login Rate Limiting & Proxy Trust** | `[TBD — D3-I3 RED]` | `[TBD — D3-I3 GREEN]` | `[TBD]` |
 | **Sprint 3 (`#80`)** | **`LIM-02`/`TD-04` Dynamic Footer Version Badge** | `[TBD — D3-I4 RED]` | `[TBD — D3-I4 GREEN]` | `[TBD]` |
 
@@ -162,8 +163,8 @@
 | **Sprint 1 (`v0.1.0-sprint1`):** Baseline SRS/SDS/Contracts & `F-01..F-04` | Co-Author / Reviewer | Co-Author / Reviewer | `accepted` |
 | **Labs 5–7 (`v0.2.0`–`v0.3.0`):** Docker/GCP WIF CI/CD, Lab 6 Blind UAT Hotfix `#47`, Lab 7 `BR-02 v2` `#52` | Co-Author / Reviewer | Co-Author / Reviewer / GCP Owner (IAM Secrets) | `accepted` |
 | **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
-| **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger | Author | `in progress` |
-| **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger | Author | `planned` |
+| **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
+| **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger | Author (`36ed04b` → `96e7a91`) | `tested` *(PR opened → `sprint3-staging`)* |
 | **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author | Substantive Reviewer & Merger | `planned` |
 | **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author | Substantive Reviewer & Merger | `planned` |
 | **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
@@ -206,19 +207,19 @@
 | **`FR-11`** · `F-05` Queue Cancellation *(S2)* | `AC-41.1..41.11`: Cancel `WAITING`, atomic race guard, immediate re-join | `TEST-41A..41L`: `api/cancel.test.ts`, `concurrency/cancel-race.test.ts`, `ticket.test.tsx`, `e2e/cancel-rejoin.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`FR-12`** · `F-06` 120s Server No-Show *(S2)* | `AC-42.1..42.3`, `AC-43.1..43.10`: `Δt >= 120s`, `serverNow` sync, release `STAFF_BUSY` | `TEST-42A..D`, `43A..K/U`: `api/no-show.test.ts`, `concurrency/no-show-race.test.ts`, `staff.test.tsx`, `ticket.test.tsx` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`FR-13`** · `F-07` Public Queue Board *(S2)* | `AC-44.1..44.8`: Unauthenticated, Zero PII, UpNext max 5, 3s polling | `TEST-44A..44G`: `api/public-board.test.ts`, `board.test.tsx`, `e2e/public-board.spec.ts`, `e2e/responsive.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-14`** · `F-08` Daily Service Analytics *(S3 `#83`)* | `AC-45.1..45.4`: Daily KPI by `queueDate`, exact formulas, `401`/`403`/`400` | `TEST-45A..45E`: `server/tests/api/analytics.test.ts`, `staff.test.tsx`, `e2e/analytics.spec.ts` *(planned)* | **`INCOMPLETE`** *(planned in `D3-I2` `#83`)* |
+| **`FR-14`** · `F-08` Daily Service Analytics *(S3 `#83`)* | `AC-45.1..45.4`: Daily KPI by `queueDate`, exact formulas, `401`/`403`/`400` | `TEST-45A..45E`: `server/tests/api/analytics.test.ts`, `client/src/tests/staff.test.tsx`, `e2e/analytics.spec.ts` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
 | **`FR-15`** · `F-09` Series Open/Close Toggle *(S3 `#67`)* | `AC-46.1..46.5`: `PATCH /status`, `409` on new joins, existing ticket continuity | `TEST-46A..46F`: `server/tests/api/series-toggle.test.ts`, `staff.test.tsx` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-01`** · `F-02`, `F-05` Monotonic Numbering *(S1–S2)* | `AC-10`, `17`, `18`, `41.3`: Daily reset `Asia/Bangkok`, never reused | `TEST-10`, `17`, `18`, `41B`: `concurrency/numbering.test.ts`, `unit/queue-date.test.ts`, `api/cancel.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-02 v2`** · `F-02` 1 Active Ticket / Series *(S1, Lab 7)* | `AC-11`, `16`, `19`: Partial unique index `(userId, seriesId)` | `TEST-11`, `16`, `19`: `concurrency/duplicate.test.ts`, `api/join.test.ts`, `e2e/join-queue.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-03`** · `F-03`, `F-05`, `F-06` State Lifecycle *(S1–S2)* | `AC-22`, `26..28`, `41.5`, `43.10`: Strictly unidirectional transitions | `TEST-28/28U`, `41D/E`, `43D/U`: `unit/state-machine.test.ts`, `api/cancel.test.ts`, `api/no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-04`** · All Role Guards *(S1–S3)* | `AC-08`, `14`, `31`, `41.9`, `43.7`, `45.2`, `46.3`: `403 FORBIDDEN_ROLE` | `TEST-08U`, `14`, `31`, `41I`, `43G`, `45B` *(planned)*, `46F` | `PASS (S1–S2, F-09)` / **`INCOMPLETE` (`F-08`)** |
-| **`BR-05`** · Staff Assigned Series Scope *(S1–S3)* | `AC-25`, `29`, `43.10`, `45.2`, `46.3`: `403 FORBIDDEN_SERIES` | `TEST-25`, `29`, `43K`, `45B` *(planned)*, `46C` | `PASS (S1–S2, F-09)` / **`INCOMPLETE` (`F-08`)** |
+| **`BR-04`** · All Role Guards *(S1–S3)* | `AC-08`, `14`, `31`, `41.9`, `43.7`, `45.2`, `46.3`: `403 FORBIDDEN_ROLE` | `TEST-08U`, `14`, `31`, `41I`, `43G`, `45B`, `46F` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
+| **`BR-05`** · Staff Assigned Series Scope *(S1–S3)* | `AC-25`, `29`, `43.10`, `45.2`, `46.3`: `403 FORBIDDEN_SERIES` | `TEST-25`, `29`, `43K`, `45B`, `46C` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
 | **`BR-06`** · Single Active Staff Serving *(S1–S2)* | `AC-24`, `32`, `43.2`: `unique_active_staff_ticket` (`409 STAFF_BUSY`) | `TEST-24`, `32a/b`, `43B`: `call-next.test.ts`, `call-next-concurrency.test.ts`, `no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-07`** · Handler Exclusive Actions *(S1–S2)* | `AC-26`, `30`, `43.3`: `403 FORBIDDEN_NOT_HANDLER` | `TEST-26`, `30`, `43C`: `staff-transition.test.ts`, `no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-08`** · Server 120s No-Show Timeout *(S2)* | `AC-42.1..42.3`, `43.1`: `clock.now() - calledAt >= 120s` | `TEST-42A..D`, `43A`: `server/tests/api/no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`BR-09`** · Closed Series Join Block *(S1, S3)* | `AC-12`, `46.2`: `409 SERIES_CLOSED` | `TEST-12`, `46B`: `api/join.test.ts`, `api/series-toggle.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-01`** · Password Hashing *(S1)* | `AC-07`: Bcrypt cost `>= 10` on all seeded users | `TEST-07`: `server/tests/security/password-hash.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-02`** · Backend Access & Zero PII *(S1–S3)* | `AC-04`, `14`, `31`, `37`, `44.2`, `45.2`: 401/403 non-leak + Zero PII `/board` | `TEST-04`, `37`, `44A`, `45B` *(planned)*: `security/unauthenticated.test.ts`, `ticket-security.test.ts`, `public-board.test.ts` | `PASS (12 routes)` / **`INCOMPLETE` (`F-08` route)** |
+| **`NFR-02`** · Backend Access & Zero PII *(S1–S3)* | `AC-04`, `14`, `31`, `37`, `44.2`, `45.2`: 401/403 non-leak + Zero PII `/board` | `TEST-04`, `37`, `44A`, `45B`: `security/unauthenticated.test.ts` (13 routes), `ticket-security.test.ts`, `public-board.test.ts`, `analytics.test.ts` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-03`** · 50 Concurrent Joins *(S1)* | `AC-15`: 50 simultaneous distinct joins → `1..50` contiguous, 0 dup | `TEST-15`: `server/tests/concurrency/numbering.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-04`** · 10 Duplicate Race Guard *(S1, Lab 7)* | `AC-16`: 10 same-series concurrent joins → 1 `201` + 9 `409` | `TEST-16`: `server/tests/concurrency/duplicate.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
 | **`NFR-05`** · Durable Persistence *(S1, Lab 5, S3)* | `AC-39`: Survives DB container restart & Cloud Run revision redeploy | `TEST-39`: `scripts/test-persistence.mjs` + Cloud SQL Pre/Post-deploy `ticketId` check | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
@@ -244,7 +245,7 @@
 ## 4. การเปิดเผยอย่างตรงไปตรงมา (Honest Disclosure & Scope Changes)
 * ทุก Requirement (`FR-01..15`, `BR-01..09`, `NFR-01..07`) ยังคงอยู่ครบ 100% ไม่มีการลบเงียบๆ
 * การเปลี่ยนแปลงที่ได้รับอนุมัติ (`CHG-02` Lab 7 `BR-02 v2` โดย TA และ `DEC-01..DEC-07`) ถูกบันทึกชัดเจนพร้อมประวัติ
-* ณ ฉบับตั้งต้น `v1.0` (`2026-12-10`), `FR-14` (`F-08`) และ `NFR-07` (`S3-HARDEN`) ถูกระบุอย่างตรงไปตรงมาว่า **`INCOMPLETE / planned`** จนกว่า `D3-I2` (`#83`) และ `D3-I3` (`#86`) จะพัฒนาและผ่านการทดสอบบน `v1.0.0-final`
+* ณ ฉบับ `v1.1` (`2026-12-11`), `FR-14` (`F-08` `#83`) พัฒนาและผ่านการทดสอบเต็มชุดแล้วบน `96e7a91` (`284/284` passed, รอ Merge & รันซ้ำบน `v1.0.0-final`); ส่วน `NFR-07` (`S3-HARDEN` `#86`) ยังคงระบุอย่างตรงไปตรงมาว่า **`INCOMPLETE / planned`** จนกว่า `D3-I3` (`#86`) จะพัฒนาและผ่านการทดสอบบน `v1.0.0-final`
 
 ---
 
@@ -457,10 +458,10 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **AC-42.1..AC-42.3** | `F-06` Premature No-Show `<120s`, 119s/120s/121s Boundary, `serverNow` ISO Sync | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
 | **AC-43.1..AC-43.10** | `F-06` No-Show Transition, Exit `STAFF_BUSY`, Handler `403`, Waiting Null-Guard `400`, No-Show Race, Re-join, Auth/Role, Staff Countdown UI, Collector `/my-ticket` Sync (`LIM-01` fix), Cross-Series `403`/`DEC-03`/Unit | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
 | **AC-44.1..AC-44.8** | `F-07` Public Access `200`, Zero PII, UpNext Max 5 (5/6/8), Integer Sorting, Closed Series Badge, Inactive Status Excluded, Responsive `1920/768/375`, 3s Polling/Degraded Banner/`DEC-04` | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-45.1** | `F-08` Accurate Daily Aggregation partitioned strictly by `queueDate` | `planned` (`#83`) | `[TBD on v1.0.0-final]` |
-| **AC-45.2** | `F-08` Auth `401`, Collector `403 FORBIDDEN_ROLE`, Unassigned `seriesId` `403 FORBIDDEN_SERIES` | `planned` (`#83`) | `[TBD on v1.0.0-final]` |
-| **AC-45.3** | `F-08` Mathematical Precision (`avgWaitTimeSeconds`, `avgServiceTimeSeconds`, `noShowRate`; zero-div → `0`) | `planned` (`#83`) | `[TBD on v1.0.0-final]` |
-| **AC-45.4** | `F-08` Date & UUID Format Validation Rejection (`400 VALIDATION_ERROR`) | `planned` (`#83`) | `[TBD on v1.0.0-final]` |
+| **AC-45.1** | `F-08` Accurate Daily Aggregation partitioned strictly by `queueDate` | `tested` (`96e7a91` — `TEST-45A`, `45D`) | `[TBD on v1.0.0-final]` |
+| **AC-45.2** | `F-08` Auth `401`, Collector `403 FORBIDDEN_ROLE`, Unassigned `seriesId` `403 FORBIDDEN_SERIES` | `tested` (`96e7a91` — `TEST-45B`, `TEST-04`) | `[TBD on v1.0.0-final]` |
+| **AC-45.3** | `F-08` Mathematical Precision (`avgWaitTimeSeconds`, `avgServiceTimeSeconds`, `noShowRate`; zero-div → `0`) | `tested` (`96e7a91` — `TEST-45A`, `45C`, `45D`) | `[TBD on v1.0.0-final]` |
+| **AC-45.4** | `F-08` Date & UUID Format Validation Rejection (`400 VALIDATION_ERROR`) | `tested` (`96e7a91` — `TEST-45E`) | `[TBD on v1.0.0-final]` |
 | **AC-46.1..AC-46.5** | `F-09` Authorized Toggle `200`, Closed Join `409`, Auth/Role/Validation/404/Series `403`, Existing Ticket Continuity, Idempotency & Re-open | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
 | **AC-47.1** | `S3-HARDEN` 11th Login from same IP → `429 RATE_LIMIT_EXCEEDED` (exact message) + `Retry-After` + resets after window | `planned` (`#86`) | `[TBD on v1.0.0-final]` |
 | **AC-47.2** | `S3-HARDEN` Multi-Hop `X-Forwarded-For` Anti-Spoofing & IP Isolation under `trust proxy = 1` | `planned` (`#86`) | `[TBD on v1.0.0-final]` |
@@ -742,7 +743,7 @@ PopQueue เป็นระบบบริหารจัดการคิว�
 | **`CF-04`** | `series-toggle` × `join` | Closed series rejects new joins with `409 SERIES_CLOSED` | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-05`** | `series-toggle` × `/board` | Closed series with active tickets displays `"ปิดรับคิวใหม่"`; empty closed hidden (`DEC-04`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
 | **`CF-06`** | `cancel`/`no-show` × `/board` | Cancelled/No-Show tickets vanish on next 3s poll | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-07`** | Role Guard Consistency | All post-S1 endpoints (`F-05`, `F-06`, `F-08`, `F-09`) enforce `401`/`403 FORBIDDEN_ROLE` | `F-05/06/09 accepted` / `F-08 planned` |
+| **`CF-07`** | Role Guard Consistency | All post-S1 endpoints (`F-05`, `F-06`, `F-08`, `F-09`) enforce `401`/`403 FORBIDDEN_ROLE` | `tested (96e7a91)` → `[TBD on v1.0.0-final]` |
 | **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `[TBD on v1.0.0-final]` |
 
 ## 5.3 Verbatim Final Execution Logs Archive (`v1.0.0-final`)
