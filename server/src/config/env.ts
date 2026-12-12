@@ -15,6 +15,9 @@ const envSchema = z.object({
   SEED_COLLECTOR_PASSWORD: z.string().default('collector_dev_password123'),
   SEED_STAFF_PASSWORD: z.string().default('staff_dev_password123'),
   CLIENT_DIST_DIR: z.string().optional(),
+  RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(900000),
+  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
 });
 
 export type Config = z.infer<typeof envSchema>;

@@ -144,6 +144,27 @@ export interface UpdateSeriesStatusResponse {
   };
 }
 
+// GET /api/staff/analytics -> 200 (F-08)
+export interface SeriesAnalyticsDto {
+  seriesCode: string;
+  seriesName: string;
+  totalTickets: number;
+  completedCount: number;
+  cancelledCount: number;
+  noShowCount: number;
+  waitingCount: number;
+  avgWaitTimeSeconds: number;
+  avgServiceTimeSeconds: number;
+  noShowRate: number;
+}
+
+export interface StaffAnalyticsResponse {
+  data: {
+    date: string;
+    series: SeriesAnalyticsDto[];
+  };
+}
+
 // POST /api/staff/call-next -> 200
 export interface CallNextResponse {
   data: {

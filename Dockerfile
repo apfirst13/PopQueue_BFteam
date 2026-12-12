@@ -18,11 +18,13 @@
 # ============================================================================
 FROM node:24-alpine AS client-builder
 ARG GIT_SHA="development"
+ARG APP_VERSION="v1.0.0-final"
 WORKDIR /app/client
 COPY client/package*.json ./
 RUN npm ci
 COPY client/ ./
 ENV VITE_GIT_SHA=$GIT_SHA
+ENV VITE_APP_VERSION=$APP_VERSION
 ENV VITE_API_URL=""
 RUN npm run build
 

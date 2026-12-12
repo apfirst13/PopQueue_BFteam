@@ -579,4 +579,152 @@ describe('StaffCounterPage Component Tests (Master §3.6)', () => {
       expect(screen.getByText('เปิดรับคิว')).toBeInTheDocument();
     });
   });
+
+  describe('F-08 (AC-45.1..45.4): Staff Console Daily Service Analytics Tab', () => {
+    it('switches to Analytics tab, displays daily KPI metrics, and refetches on date change', async () => {
+      const user = userEvent.setup();
+
+      const analyticsDay1 = {
+        data: {
+          date: '2026-12-11',
+          series: [
+            {
+              seriesCode: 'CRY',
+              seriesName: 'Crybaby Sunset Concert',
+              totalTickets: 25,
+              completedCount: 18,
+              cancelledCount: 3,
+              noShowCount: 2,
+              waitingCount: 2,
+              avgWaitTimeSeconds: 342,
+              avgServiceTimeSeconds: 185,
+              noShowRate: 0.1,
+            },
+          ],
+        },
+      };
+
+      const analyticsDay2 = {
+        data: {
+          date: '2026-12-10',
+          series: [
+            {
+              seriesCode: 'CRY',
+              seriesName: 'Crybaby Sunset Concert',
+              totalTickets: 10,
+              completedCount: 8,
+              cancelledCount: 1,
+              noShowCount: 1,
+              waitingCount: 0,
+              avgWaitTimeSeconds: 120,
+              avgServiceTimeSeconds: 95,
+              noShowRate: 0.11,
+            },
+          ],
+        },
+      };
+
+      vi.mocked(fetch)
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => mockStaffData,
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => analyticsDay1,
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => analyticsDay2,
+        } as Response);
+
+      renderStaff();
+
+      const analyticsTab = await screen.findByRole('tab', { name: /สถิติประจำวัน|Analytics/i });
+      await user.click(analyticsTab);
+
+      expect(await screen.findByTestId('analytics-series-CRY')).toBeInTheDocument();
+      expect(screen.getByTestId('analytics-total-CRY')).toHaveTextContent('25');
+      expect(screen.getByTestId('analytics-completed-CRY')).toHaveTextContent('18');
+      expect(screen.getByTestId('analytics-cancelled-CRY')).toHaveTextContent('3');
+      expect(screen.getByTestId('analytics-noshow-CRY')).toHaveTextContent('2');
+      expect(screen.getByTestId('analytics-noshow-rate-CRY')).toHaveTextContent('10.0%');
+      expect(screen.getByTestId('analytics-avg-wait-CRY')).toHaveTextContent(/342|5 นาที 42/);
+      expect(screen.getByTestId('analytics-avg-service-CRY')).toHaveTextContent(/185|3 นาที 5/);
+
+      const dateInput = screen.getByLabelText(/เลือกวันที่|วันที่รายงาน/i);
+      await user.clear(dateInput);
+      await user.type(dateInput, '2026-12-10');
+
+      await waitFor(() => {
+        expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+          expect.stringMatching(/\/api\/staff\/analytics\?date=2026-12-10/),
+          expect.objectContaining({ method: 'GET' }),
+        );
+      });
+      expect(await screen.findByTestId('analytics-total-CRY')).toHaveTextContent('10');
+    });
+
+    it('shows empty state when selected date has zero tickets and error alert when API fails', async () => {
+      const user = userEvent.setup();
+
+      const emptyAnalytics = {
+        data: {
+          date: '2026-01-01',
+          series: [
+            {
+              seriesCode: 'CRY',
+              seriesName: 'Crybaby Sunset Concert',
+              totalTickets: 0,
+              completedCount: 0,
+              cancelledCount: 0,
+              noShowCount: 0,
+              waitingCount: 0,
+              avgWaitTimeSeconds: 0,
+              avgServiceTimeSeconds: 0,
+              noShowRate: 0,
+            },
+          ],
+        },
+      };
+
+      vi.mocked(fetch)
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => mockStaffData,
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => emptyAnalytics,
+        } as Response)
+        .mockResolvedValueOnce({
+          ok: false,
+          status: 400,
+          json: async () => ({
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Invalid date parameter',
+              statusCode: 400,
+            },
+          }),
+        } as Response);
+
+      renderStaff();
+
+      const analyticsTab = await screen.findByRole('tab', { name: /สถิติประจำวัน|Analytics/i });
+      await user.click(analyticsTab);
+
+      expect(await screen.findByText(/ยังไม่มีข้อมูลตั๋วคิวในวันที่เลือก/i)).toBeInTheDocument();
+
+      const refreshBtn = screen.getByRole('button', { name: /รีเฟรช|โหลดใหม่/i });
+      await user.click(refreshBtn);
+
+      expect(await screen.findByText(/VALIDATION_ERROR/i)).toBeInTheDocument();
+    });
+  });
 });

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import * as staffApi from '../api/staff.api.js';
 import { ActiveServingTicketDto, StaffSeriesQueueDto } from '../types/index.js';
 import { SeriesSelector } from '../components/SeriesSelector.js';
+import { StaffAnalyticsPanel } from '../components/StaffAnalyticsPanel.js';
 import { ErrorAlert } from '../components/ErrorAlert.js';
 import { LoadingSkeleton } from '../components/LoadingSkeleton.js';
 import { usePolling } from '../hooks/usePolling.js';
@@ -35,6 +36,7 @@ export function StaffCounterPage(): React.JSX.Element {
     message: string;
   } | null>(null);
   const [togglingSeriesId, setTogglingSeriesId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'counter' | 'analytics'>('counter');
 
   const loadTickets = useCallback(async (isSilent = false) => {
     if (!isSilent) {
@@ -76,10 +78,10 @@ export function StaffCounterPage(): React.JSX.Element {
     return () => clearTimeout(timer);
   }, [toastState]);
 
-  // 3-second Polling for Staff Counter
+  // 3-second Polling for Staff Counter (paused when viewing Analytics tab)
   usePolling(() => {
     loadTickets(true);
-  }, 3000, !isLoading);
+  }, 3000, !isLoading && activeTab === 'counter');
 
   const currentSeries = seriesList.find((s) => s.seriesId === selectedSeriesId) || seriesList[0];
   const activeServing = currentSeries?.activeServing ?? null;
@@ -271,7 +273,7 @@ export function StaffCounterPage(): React.JSX.Element {
       )}
 
       {/* Header */}
-      <div style={{ marginBottom: '20px' }}>
+      <div style={{ marginBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
           <div style={{ color: 'var(--color-primary)' }} aria-hidden="true">
             <ToyBoxIcon size={24} />
@@ -285,6 +287,38 @@ export function StaffCounterPage(): React.JSX.Element {
         </p>
       </div>
 
+      {/* Staff Console Mode Tabs (Counter vs Daily Analytics F-08) */}
+      <div className="staff-tabs" role="tablist" aria-label="โหมดการทำงานของพนักงาน">
+        <button
+          type="button"
+          role="tab"
+          id="staff-tab-counter"
+          aria-selected={activeTab === 'counter'}
+          aria-controls="staff-panel-counter"
+          className={`staff-tab-btn ${activeTab === 'counter' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('counter')}
+        >
+          จัดการคิว (Queue Counter)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="staff-tab-analytics"
+          aria-selected={activeTab === 'analytics'}
+          aria-controls="staff-panel-analytics"
+          className={`staff-tab-btn ${activeTab === 'analytics' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('analytics')}
+        >
+          สถิติประจำวัน (Analytics)
+        </button>
+      </div>
+
+      {activeTab === 'analytics' ? (
+        <div id="staff-panel-analytics" role="tabpanel" aria-labelledby="staff-tab-analytics">
+          <StaffAnalyticsPanel />
+        </div>
+      ) : (
+        <div id="staff-panel-counter" role="tabpanel" aria-labelledby="staff-tab-counter">
       {actionError && (
         <div style={{ marginBottom: '18px' }}>
           <ErrorAlert code={actionError.code} message={actionError.message} />
@@ -572,6 +606,8 @@ export function StaffCounterPage(): React.JSX.Element {
               </div>
             )}
           </div>
+        </div>
+      )}
         </div>
       )}
 

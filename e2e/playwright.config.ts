@@ -38,6 +38,7 @@ export default defineConfig({
         PORT: '4000',
         DATABASE_URL: testDatabaseUrl,
         CORS_ORIGIN: 'http://localhost:3000',
+        RATE_LIMIT_MAX: '1000',
       },
     },
     {
