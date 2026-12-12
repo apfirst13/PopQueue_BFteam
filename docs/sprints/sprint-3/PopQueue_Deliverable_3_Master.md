@@ -1,781 +1,1384 @@
-# PopQueue — CPE 334 Final Project Delivery Master Specification & Engineering Handoff (v1.3)
+# รายงานส่งมอบโปรเจกต์ฉบับสมบูรณ์ PopQueue — CPE 334 Deliverable 3
 
-> **Complete Integrated and Verified Product Release (Sprints 1–3)**  
-> **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026, KMUTT)  
-> **Project / Theme:** **PopQueue** — Theme 9: Queue and Service Management System (*Art Toy Live Unboxing Station*)  
-> **Team (`BFteam`):** `@Theerawat82` (นายธีรวัฒญ์ รุ่งสว่าง) & `@apfirst13` (นายอภิวัชร์ ปัณฐธนาพัฒน์)  
-> **Student IDs:** *(ใส่รหัสนักศึกษาทั้ง 2 คนเฉพาะหน้าปก PDF ฉบับส่ง LEB2 — ไม่เปิดเผยใน Public Git Repo หรือวิดีโอ YouTube)*  
-> **Repository URL:** `https://github.com/apfirst13/PopQueue_BFteam.git`  
-> **Immutable Submitted Tag / Commit SHA:** `[TBD — v1.0.0-final on main after Full Regression & Independent UAT]` *(Baseline: `v0.5.0-d2-rc` / `088dea7`, `sprint3-staging` `4b61f7f`; `F-08` tested on `96e7a91` / merged `PR #89` `d5df683`; `S3-HARDEN` tested on `8040b16` / merged `4b61f7f`; `D3-I4` tested on `0a64210`)*  
-> **Deployed Cloud Run URL & Version:** `https://popqueue-5now4hkvsa-as.a.run.app` — `[TBD — Final Revision & Commit SHA on v1.0.0-final]`  
-> **Deliverable:** Final Project Delivery (Deliverable 3 | **100 Points** | 10% of Course Grade)  
-> **Submission Deadline:** **Sunday, 13 December 2026 at 23:59 ICT** (via LEB2, single self-contained PDF + YouTube link)  
-> **Contract / Spec Version:** `v1.3 (Dynamic Footer Version Badge, README Overhaul & Part C Source Docs Freeze — D3-I4 #80)`  
-> **Last Updated:** `2026-12-11`
+**ระบบบริหารจัดการคิวเสมือนหน้าร้านสำหรับสถานีแกะกล่องสุ่ม Art Toy ครบทั้ง 3 รอบการพัฒนา**
 
----
+## ข้อมูลทั่วไปของโปรเจกต์และการส่งมอบ
 
-## 0. ประวัติการแก้ไขเอกสาร (Document Changelog)
+* **รายวิชา:** CPE 334 Introduction to Software Engineering in the Age of AI Agents ภาคการศึกษาที่ 1 ปีการศึกษา 2569 มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี ตอนเรียนที่ 1
+* **ชื่อระบบและหัวข้อ:** PopQueue — หัวข้อที่ 9 ระบบบริหารจัดการคิวและบริการ สำหรับสถานีแกะกล่องสุ่ม Art Toy หน้าร้าน
+* **สมาชิกทีม BFteam:**
+  1. นายธีรวัฒญ์ รุ่งสว่าง — รหัสนักศึกษา [ระบุเฉพาะหน้าปก PDF ฉบับส่ง LEB2] บัญชี GitHub `@Theerawat82`
+  2. นายอภิวัชร์ ปัณฐธนาพัฒน์ — รหัสนักศึกษา [ระบุเฉพาะหน้าปก PDF ฉบับส่ง LEB2] บัญชี GitHub `@apfirst13`
+* **คลังโค้ดสาธารณะ:** https://github.com/apfirst13/PopQueue_BFteam
+* **เวอร์ชันโค้ดสุดท้ายที่ส่งประเมินบนสาขา main:** แท็ก `v1.0.0-final` และ `v1.0.0-rc1` ชี้ไปยัง commit เดียวกันที่ถูกล็อกถาวรคือ `84016cc82efcb4652ef0e941bdaf25a0948a3d8e`
+* **สาขาจัดเก็บเอกสารหลังการล็อกโค้ด:** `docs/sprint3-i06-final-delivery-report` ใช้จัดเก็บเอกสารฉบับสรุปหลังเสร็จสิ้นการทดสอบ โดยไม่แก้ไขและไม่ย้ายแท็ก `v1.0.0-final` บนสาขา `main`
+* **ลิงก์ระบบที่ติดตั้งจริงบน Google Cloud Run:** https://popqueue-5now4hkvsa-as.a.run.app
+* **เวอร์ชันที่รันอยู่จริงบนเซิร์ฟเวอร์:** Cloud Run revision `popqueue-00011-962` ตั้งค่าจำนวนอินสแตนซ์สูงสุดเท่ากับ 1 แสดงท้ายหน้าเว็บว่า `PopQueue v1.0.0-final • Commit: 84016cc` และ endpoint `/api/health` ตอบกลับ commit `84016cc82efcb4652ef0e941bdaf25a0948a3d8e`
+* **งานที่ส่งและค่าน้ำหนัก:** Final Project Delivery หรือ Deliverable 3 คะแนนเต็ม 100 คะแนน คิดเป็นร้อยละ 10 ของคะแนนรายวิชา
+* **วันที่ส่งมอบ:** 13 ธันวาคม 2569 ผ่านระบบ LEB2 ประกอบด้วยไฟล์รายงาน PDF ฉบับสมบูรณ์ ลิงก์วิดีโอสาธิตบน YouTube และข้อมูลรหัสผ่านบัญชีทดสอบที่แนบแยกแบบส่วนตัว
 
-| เวอร์ชัน | วันที่ | Issue / Branch | สรุปการเปลี่ยนแปลง | ผู้จัดทำ / ผู้ตรวจ |
-| :---: | :---: | :---: | :--- | :---: |
-| **v1.0** | 2026-12-10 | `D3-I1` (`#82`)<br>`docs/sprint3-i01-governance-contract` | จัดตั้ง Final Project Delivery Master Specification ฉบับตั้งต้นก่อนเริ่มพัฒนา `F-08` (`#83`) และ `S3-HARDEN` (`#86`): รวม SRS ฉบับเต็ม, System-Level SDS, Feature Inventory, All Feature Contracts (`F-01..F-04` จาก D1 อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2` + `F-05..F-09` & `S3-HARDEN` จาก D2), AC Register (`AC-01..47`), Traceability Matrix, Lab 6 UAT Baseline, และแผน Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`) — Merged via PR `#87` (`afdd2ff`) | `@Theerawat82` / `@apfirst13` |
-| **v1.1** | 2026-12-11 | `D3-I2` (`#83`)<br>`feature/sprint3-d3-i02-f08-analytics` | พัฒนา `F-08` Daily Service Analytics ครบ Backend (`GET /api/staff/analytics`, `analyticsQuerySchema`, `StaffService.getDailyAnalytics`), Frontend (`StaffAnalyticsPanel.tsx` + แท็บใน `StaffCounterPage.tsx`), `protected-routes.ts`, และ E2E (`e2e/analytics.spec.ts`) ด้วย TDD (`[RED]` `36ed04b` → `[GREEN]` `96e7a91`, `284/284` passed = Server `226`, Client `45`, E2E `13`, R4 `0` skips) พร้อมอัปเดต Traceability & AC-45 | `@Theerawat82` / `@apfirst13` |
-| **v1.2** | 2026-12-11 | `D3-I3` (`#86`)<br>`feature/sprint3-i03-s3-harden` | พัฒนา `S3-HARDEN` Login Rate Limiting & Multi-Hop Proxy Trust ครบ Backend (`createLoginRateLimiter` ใน `server/src/middleware/rate-limit.ts`, `createAuthRouter` เฉพาะ `POST /api/auth/login`, `app.set('trust proxy', 1)`, Zod Env `RATE_LIMIT_WINDOW_MS`/`RATE_LIMIT_MAX`/`TRUST_PROXY_HOPS`), บังคับ Cloud Run `--max-instances 1` ใน `deploy/deploy.sh` & `deploy/release.sh` (+ stub assertions ใน `test_deploy_stub.sh` & `test_release_stub.sh` ตาม `DEC-07`), Test Isolation (`RATE_LIMIT_MAX='1000'` ใน `server/tests/setup.ts` & `e2e/playwright.config.ts`), และ Sync `server/package-lock.json` ด้วย TDD (`[RED]` `793ab58` → `[GREEN]` `a99d46a` → `8040b16`, `290/290` passed = Server `232`, Client `45`, E2E `13`, Deploy Stubs/Smoke `PASS`, R4 `0` skips) พร้อมอัปเดต Traceability & `AC-47.1..47.3` | `@apfirst13` / `@Theerawat82` |
-| **v1.3** | 2026-12-11 | `D3-I4` (`#80`)<br>`fix/sprint3-i04-version-readme-docs` | ปิด `LIM-02`/`TD-04` ด้วย Dynamic Footer Version Badge (`VITE_APP_VERSION`, default `v1.0.0-final`) ใน `Layout.tsx`, `Dockerfile` (`ARG APP_VERSION="v1.0.0-final"`), `.github/workflows/deploy.yml`, และ `client/.env.example` ด้วย TDD (`[RED]` `f176c30` → `[GREEN]` `0a64210`, `291/291` passed = Server `232`, Client `46`, E2E `13`, R4 `0` skips, `docker build` `PASS`); Overhaul `README.md` ครบทั้ง 3 Sprints; และ Sync/Freeze Part C Source Docs (แก้ไขช่องว่างเลข `A-05`→`A-06`→`A-07` ใน §1.2 และตรวจสอบชื่อ Secret จริงใน §6.2) | `@apfirst13` / `@Theerawat82` |
+> **หมายเหตุด้านความปลอดภัยและความเป็นส่วนตัว:** เอกสารฉบับนี้ไม่มีรหัสผ่านระบบจริง ไม่มี JWT Token และไม่มีค่าลับจากไฟล์สภาพแวดล้อมใดๆ สำหรับรหัสผ่านของบัญชีทดสอบบนระบบจริงซึ่งจัดเก็บอยู่ใน GCP Secret Manager ภายใต้ชื่อ `popqueue-seed-collector-pw` และ `popqueue-seed-staff-pw` ทีมงานจัดส่งให้ผู้ตรวจผ่านช่องทางส่วนตัวบน LEB2 แยกต่างหาก ทั้งนี้รหัสนักศึกษาแสดงไว้เฉพาะหน้าปกเอกสารฉบับนี้และไม่ปรากฏในวิดีโอสาธิตบน YouTube
 
 ---
 
-## สารบัญและตารางนำทางตามเกณฑ์ประเมิน (Page-Based Rubric Navigation Table — 100 Points)
+## ตารางสารบัญและนำทางตามเกณฑ์ประเมิน 100 คะแนน
 
-> **หมายเหตุ:** ช่อง `PDF Page` จะกรอกเลขหน้าจริงหลัง Render PDF รอบแรกบน `v1.0.0-final` แล้ว Re-export ซ้ำเพื่อให้เลขหน้าตรงกับไฟล์ส่ง 100%
-
-| ส่วนของเอกสาร (Rubric Part) | คะแนน | เนื้อหาหลักที่ต้องแสดงตามเกณฑ์ | ตำแหน่งภายในเอกสาร (Internal Pointer) | PDF Page |
+| ส่วนของรายงาน | คะแนน | เนื้อหาและหลักฐานสำคัญ | ตำแหน่งอ้างอิง | หน้า |
 | :--- | :---: | :--- | :--- | :---: |
-| **Cover & Identification** | — | ชื่อ-รหัสทั้ง 2 คน, Theme, Repo URL, Immutable Tag/Commit, Deployed URL + Version, Navigation Table | หน้าแรก (§0) | `[p. 1]` |
-| **Part A: Final Working Product** | **35** | Complete Feature/Completion Table (`F-01..F-09`, `S3-HARDEN`), Selected Final Program Demos 1–7 (Persistence, Rule Rejection, Access Control + API Payloads), Backend Auth/Role/Ownership Matrix | [Part A §1–§3](#part-a-final-working-product-35-คะแนน) | `[TBD]` |
-| **Part B: Engineering Process & Team Evidence** | **15** | 3-Sprint Release History Table, 2 Selected Issue/PR Chains (คนละ Sprint + Substantive Reviews), TDD Red/Green Chain, Contract Revisions, Contribution Table & AI-Use Declaration | [Part B §1–§4](#part-b-engineering-process-and-team-evidence-15-คะแนน) | `[TBD]` |
-| **Part C: Final Requirements & Verification Traceability** | **20** | Complete Final Traceability Matrix (`FR-01..15`, `BR-01..09`, `NFR-01..07`), NFR Comparison Table, Honest Disclosure + Pointers to Full Source Docs in Appendices 1–4 | [Part C §1–§4](#part-c-final-requirements-and-verification-traceability-20-คะแนน) | `[TBD]` |
-| **Part D: Final QA & Product Definition of Done** | **20** | Final Build/Test/CI Output on `v1.0.0-final`, 2 Automated Test Excerpts, Independent UAT & Re-tests (`UAT-01..15`), Defect Register, Cloud Run Deploy & Durable Data Proof, Product DoD Review, Technical Debt & Known Limitations | [Part D §1–§6](#part-d-final-qa-and-product-definition-of-done-20-คะแนน) | `[TBD]` |
-| **Part E: Demonstration Video** | **10** | Video Title, YouTube Link (Unlisted), Assessed Release (`v1.0.0-final`), Duration (≤ 4 min) & Timestamp Index | [Part E §1–§2](#part-e-demonstration-video-10-คะแนน) | `[TBD]` |
-| **Appendix 1: Final SRS** | *(Part C)* | Operational Context, Actors, Assumptions (`A-01..A-07`), Exclusions, `FR-01..15`, `BR-01..09`, `NFR-01..07`, SRS Decision Log | [Appendix 1](#appendix-1-complete-final-software-requirements-specification-srs) | `[TBD]` |
-| **Appendix 2: Feature Inventory & AC Register** | *(Part C)* | Complete Feature Inventory (`F-01..F-09`, `S3-HARDEN`) & Complete AC Register (`AC-01..AC-47`, 84 rows) | [Appendix 2](#appendix-2-complete-feature-inventory--acceptance-criteria-register) | `[TBD]` |
-| **Appendix 3: System-Level SDS** | *(Part C)* | Stack, UI Route Map, Complete Role & Permission Matrix, Env Vars Register, DB Models & Partial Indexes, Cloud Deployment Architecture | [Appendix 3](#appendix-3-complete-final-system-level-software-design-specification-sds) | `[TBD]` |
-| **Appendix 4: All Feature Contracts (AC/STS)** | *(Part C)* | Complete Engineering Contracts & Test Specs for `F-01..F-04` (Sprint 1 rev Lab 6/7), `F-05..F-07` (Sprint 2), `F-08`, `F-09`, `S3-HARDEN` (Sprint 3) | [Appendix 4](#appendix-4-all-feature-contracts-with-ac--sts-f-01f-09--s3-harden) | `[TBD]` |
-| **Appendix 5: Execution Backlog, Cross-Feature Checks & Verbatim Logs** | *(Part B/D)* | Milestone `#6` Issues (`#80`, `#82`–`#86`), Cross-Feature Checks (`CF-01..08`), Verbatim Build/Test/CI/Smoke/Persistence Outputs | [Appendix 5](#appendix-5-sprint-3-backlog-cross-feature-checks--verbatim-evidence-archive) | `[TBD]` |
-| **Appendix 6: Reproducible Setup & Safe Test Accounts** | *(Part D)* | Dependencies, Env Examples, Docker/Build/Run/Test, Migration/Seed, Cloud Run Deploy/Rollback & Sanitized Synthetic Accounts | [Appendix 6](#appendix-6-reproducible-setup-cloud-run-operations--safe-test-accounts) | `[TBD]` |
-| **รวมทั้งหมด (Total)** | **100** | **Self-Contained Final Delivery PDF** | — | — |
+| **หน้าปกและสารบัญ** | — | ข้อมูลสมาชิกและรหัสนักศึกษา บริบทระบบ ลิงก์คลังโค้ด แท็ก `v1.0.0-final` ลิงก์ระบบจริง และตารางนำทาง | หน้าปก | 1 |
+| **Part A ผลิตภัณฑ์ที่ทำงานได้จริง** | 35 | ตารางสรุปฟีเจอร์ครบ 3 สปรินต์ สาธิตการทำงานจริง 7 กรณีพร้อมรูปภาพและผลลัพธ์ API และตารางยืนยันสิทธิ์ฝั่ง Backend | Part A หัวข้อ 1–3 | `[p. X]` |
+| **Part B กระบวนการวิศวกรรมและทีม** | 15 | ประวัติการปล่อยระบบ 3 สปรินต์ สายงาน PR 2 สปรินต์พร้อมภาพรีวิวจริง หลักฐาน TDD และ CI ตารางส่วนร่วมของสมาชิก และคำชี้แจงการใช้ AI | Part B หัวข้อ 1–4 | `[p. X]` |
+| **Part C ความต้องการและการสอบกลับ** | 20 | จุดชี้ไปยังเอกสารฉบับเต็มในภาคผนวก ตารางสอบกลับครบทุก FR, BR, NFR ผลวัด NFR เทียบเป้าหมาย และการเปิดเผยข้อมูลอย่างตรงไปตรงมา | Part C หัวข้อ 1–4 | `[p. X]` |
+| **Part D การประกันคุณภาพและ DoD** | 20 | ผลรันการทดสอบอัตโนมัติ 291 รายการบน `84016cc` ตัวอย่างโค้ดเทสต์ 2 ชุด บันทึก UAT อิสระ 15 เคส ทะเบียนบั๊ก หลักฐาน Cloud Run และข้อมูลคงอยู่ การทบทวน DoD และหนี้ทางเทคนิค | Part D หัวข้อ 1–6 | `[p. X]` |
+| **Part E วิดีโอสาธิตระบบ** | 10 | ชื่อวิดีโอ ลิงก์ YouTube แบบ Unlisted เวอร์ชันที่ประเมิน ความยาวไม่เกิน 4 นาที และดัชนีช่วงเวลา | Part E หัวข้อ 1–2 | `[p. X]` |
+| **ภาคผนวก 1 ข้อกำหนดความต้องการ SRS** | Part C | บริบท บทบาทผู้ใช้ สมมติฐาน A-01 ถึง A-07 ขอบเขตที่ไม่รวม FR-01 ถึง FR-15 BR-01 ถึง BR-09 NFR-01 ถึง NFR-07 และบันทึกการตัดสินใจ | ภาคผนวก 1 | `[p. X]` |
+| **ภาคผนวก 2 ทะเบียนฟีเจอร์และ AC 84 ข้อ** | Part C | รายการฟีเจอร์ทั้งหมดและตารางเกณฑ์การยอมรับแยกข้อตั้งแต่ AC-01 ถึง AC-47.3 รวม 84 แถว | ภาคผนวก 2 | `[p. X]` |
+| **ภาคผนวก 3 เอกสารออกแบบระบบ SDS** | Part C | สถาปัตยกรรมระบบ โครงสร้าง ER ของฐานข้อมูล ผังสถานะตั๋วคิว แผนผังหน้าเว็บ เมทริกซ์สิทธิ์ 19 เส้นทาง และสถาปัตยกรรมคลาวด์ | ภาคผนวก 3 | `[p. X]` |
+| **ภาคผนวก 4 สัญญาฟีเจอร์ทั้งหมด** | Part C | สัญญาฟีเจอร์ เกณฑ์การยอมรับ และข้อกำหนดการทดสอบครบทุกฟีเจอร์ตั้งแต่ F-01 ถึง F-09 และ S3-HARDEN | ภาคผนวก 4 | `[p. X]` |
+| **ภาคผนวก 5 แบ็กล็อกและบันทึกผลรันจริง** | Part B, D | รายการงาน Milestone #6 การตรวจข้ามฟีเจอร์ CF-01 ถึง CF-08 และบันทึกผลรันคำสั่งจริงบน `84016cc` | ภาคผนวก 5 | `[p. X]` |
+| **ภาคผนวก 6 คู่มือติดตั้งและบัญชีทดสอบ** | Part D | ขั้นตอนติดตั้งจากคลังโค้ดใหม่ การดีพลอยและย้อนกลับบน Cloud Run และรายชื่อบัญชีทดสอบแบบปลอดรหัสลับ | ภาคผนวก 6 | `[p. X]` |
+| **รวมทั้งหมด** | **100** | **เอกสารส่งมอบฉบับสมบูรณ์ในไฟล์เดียว** | — | — |
 
 ---
 
-# Part A: Final Working Product (35 คะแนน)
+# Part A: ผลิตภัณฑ์ที่ทำงานได้จริง — 35 คะแนน
 
-## 1. ตารางสรุปความสมบูรณ์ของผลิตภัณฑ์ครบทั้ง 3 Sprints (Complete Product & Feature Completion Table)
+## 1. ตารางสรุปความสมบูรณ์ของฟีเจอร์ครบทั้ง 3 สปรินต์
 
-> **คำชี้แจงสถานะ ณ `v1.3` (`2026-12-11`):** ฟีเจอร์ `F-01..F-07` และ `F-09` ผ่านการตรวจรับแล้วบน `v0.5.0-d2-rc` (`088dea7`); ส่วน `F-08` (`#83`, Merged `PR #89` → `sprint3-staging` `d5df683`), `S3-HARDEN` (`#86`, Merged `PR #90` → `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, tested `0a64210`) พัฒนาและผ่าน Automated Tests เต็มชุดแล้ว (`tested`) โดยทุกฟีเจอร์จะถูกรัน Full Regression + Independent UAT ซ้ำเพื่ออัปเดตสถานะเป็นผลจริงบน `v1.0.0-final`
+ฟีเจอร์หลักและงานปรับปรุงตามแผนตลอด 3 สปรินต์ ตั้งแต่ `F-01` ถึง `F-09`, `S3-HARDEN` รวมถึงการเปลี่ยนแปลงที่ได้รับอนุมัติและการแก้ไขข้อบกพร่องทั้งหมด ถูกรวมเข้าสู่สาขา `main` ที่ commit `84016cc` และติดแท็ก `v1.0.0-final` เรียบร้อยแล้ว โดยผ่านทั้งชุดทดสอบอัตโนมัติ 291 รายการ การพิสูจน์ความคงอยู่ของข้อมูลข้ามการดีพลอยบน Cloud SQL และการทดสอบยอมรับอิสระครบทั้ง 15 กรณี
 
-| Feature ID | ชื่อฟีเจอร์ (Feature Name) | Sprint | Linked Requirements | Implementation Artifacts | สถานะปัจจุบัน (`v1.3` Baseline) | สถานะบน `v1.0.0-final` |
-| :---: | :--- | :---: | :--- | :--- | :---: | :---: |
-| **F-01** | Authentication & Role-Based Access | 1 + Lab 6 (`#47`) | `FR-01`, `FR-02`, `BR-04`, `NFR-01`, `NFR-02` | `server/src/services/auth.service.ts`, `middleware/auth.ts`, `LoginPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-02** | Queue Discovery & Safe Joining | 1 + Lab 7 (`#52`) | `FR-03`, `FR-04`, `BR-01`, `BR-02 v2`, `BR-09`, `NFR-03`, `NFR-04`, `NFR-06` | `server/src/services/ticket.service.ts`, `SeriesPage.tsx`, Migration `0003` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-03** | Box Master Service Counter (Call/Start/Complete) | 1 | `FR-07`–`FR-10`, `BR-03`–`BR-07` | `server/src/services/staff.service.ts`, `StaffCounterPage.tsx`, Migration `0002` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-04** | Ticket Inspection, Ownership & Persistence | 1 + Lab 7 | `FR-05`, `FR-06`, `NFR-02`, `NFR-05` | `server/src/services/ticket.service.ts`, `MyTicketPage.tsx`, `scripts/test-persistence.mjs` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-05** | Queue Cancellation | 2 (`#64`) | `FR-11`, `BR-01`, `BR-02 v2`, `BR-03`, `BR-04` | `ticket.service.ts::cancelTicket`, `ticket.routes.ts`, `MyTicketPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-06** | Server-Enforced 120s No-Show & `serverNow` Sync | 2 (`#65`, `#68`) | `FR-12`, `BR-03`, `BR-05`–`BR-08` | `staff.service.ts::noShow`, `countdown.ts`, `CountdownTimer.tsx`, `StaffCounterPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-07** | Public Queue Display Board (Zero PII) | 2 (`#66`) | `FR-13`, `NFR-02`, `NFR-06` | `public.service.ts`, `public.controller.ts`, `public.routes.ts`, `BoardPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **F-08** | Daily Service Analytics | **3 (`#83`)** | `FR-14`, `BR-04`, `BR-05`, `NFR-02`, `NFR-06` | `staff.service.ts::getDailyAnalytics`, `staff.schema.ts`, `staff.routes.ts`, `StaffAnalyticsPanel.tsx`, `StaffCounterPage.tsx`, `e2e/analytics.spec.ts` | `tested` (`96e7a91` — `D3-I2` `#83`) | `[TBD on v1.0.0-final]` |
-| **F-09** | Series Availability Control (Open/Close Toggle) | 3 (`#67`, D2 Progress) | `FR-15`, `BR-04`, `BR-05`, `BR-09` | `staff.service.ts::updateSeriesStatus`, `SeriesSelector.tsx`, `StaffCounterPage.tsx` | `accepted` (`v0.5.0-d2-rc`) | `[TBD on v1.0.0-final]` |
-| **S3-HARDEN** | Login Rate Limiting & Multi-Hop Proxy Trust | **3 (`#86`)** | `NFR-07`, `NFR-02`, `FR-01` | `server/src/middleware/rate-limit.ts`, `auth.routes.ts`, `app.ts`, `env.ts`, `deploy/deploy.sh`, `deploy/release.sh` | `tested` (`a99d46a` → `8040b16` — `D3-I3` `#86`) | `[TBD on v1.0.0-final]` |
-
----
-
-## 2. หลักฐานการสาธิตโปรแกรมจริงบนเวอร์ชันสุดท้าย (Selected Final Program Demonstrations — `v1.0.0-final`)
-
-> **ข้อกำหนดการบันทึกหลักฐาน (§4.2):** ทุก Demo ต้องบันทึกบน **Final Release Commit (`v1.0.0-final`)** พร้อมระบุ: `Feature/AC ID`, `Role`, `Starting Conditions`, `Brief Steps`, `Expected vs Actual Result`, `Tested Version`, ภาพหน้าจอพร้อมคำบรรยาย และ **Backend/API Response Payloads** (ภาพ UI อย่างเดียวไม่เพียงพอพิสูจน์ Persistence หรือ Backend Access Protection)
-
-* **Demo 1 — Integrated 3-Sprint Journey & Persisted Result Retrieval (`F-01`–`F-04`, `BR-02 v2`, `AC-11`, `AC-33`, `AC-36`):** `[TBD — capture screenshot + GET /api/tickets/:id JSON on v1.0.0-final]`
-* **Demo 2 — `F-05` Queue Cancellation, Monotonic Re-join & `403 FORBIDDEN_OWNERSHIP` (`AC-41.1..41.4`, `AC-41.10`):** `[TBD — capture screenshot + 200/201/403 API JSON on v1.0.0-final]`
-* **Demo 3 — `F-06` Premature No-Show Rejection (`400 NO_SHOW_WINDOW_NOT_EXPIRED`), `>=120s` No-Show (`200`) & `serverNow` Countdown Sync (`AC-42.1..42.3`, `AC-43.1..43.9`):** `[TBD — capture screenshot + 400/200 API JSON on v1.0.0-final]`
-* **Demo 4 — `F-07` Public Queue Display Board `/board` (Zero PII, Closed Badge `DEC-04`, 3s Polling — `AC-44.1..44.8`):** `[TBD — capture live Cloud Run /board screenshot + JSON payload on v1.0.0-final]`
-* **Demo 5 — `F-09` Series Toggle OFF (`409 SERIES_CLOSED` on New Join + Existing Ticket Continuity — `AC-46.1..46.5`):** `[TBD — capture screenshot + PATCH 200 / POST call-next 200 / POST join 409 JSON on v1.0.0-final]`
-* **Demo 6 — `F-08` Daily Service Analytics UI & Backend Rejection (`AC-45.1..45.4`):** `[TBD — capture Staff Analytics tab screenshot + GET /api/staff/analytics 200 / 400 / 403 JSON on v1.0.0-final]`
-* **Demo 7 — `S3-HARDEN` Login Rate Limit (`429 RATE_LIMIT_EXCEEDED` + `Retry-After`) & Public/Health Exemption (`AC-47.1..47.3`):** `[TBD — capture 429 response + headers + /api/health & /board 200 proof on v1.0.0-final]`
+| รหัส | ชื่อฟีเจอร์ | รอบพัฒนา | ความต้องการที่เกี่ยวข้อง | ไฟล์โค้ดหลัก | สถานะบน v1.0.0-final |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **F-01** | ระบบเข้าสู่ระบบและยืนยันตัวตนตามบทบาท | สปรินต์ 1 และ Lab 6 | FR-01, FR-02, BR-04, NFR-01, NFR-02 | `auth.service.ts`, `middleware/auth.ts`, `LoginPage.tsx` | ผ่านการยอมรับ |
+| **F-02** | การดูรายการซีรีส์และรับบัตรคิวอย่างปลอดภัย | สปรินต์ 1 และ Lab 7 | FR-03, FR-04, BR-01, BR-02 v2, BR-09, NFR-03, NFR-04, NFR-06 | `ticket.service.ts`, `SeriesPage.tsx`, Migration `0003` | ผ่านการยอมรับ |
+| **F-03** | เคาน์เตอร์บริการพนักงาน เรียกคิว เริ่มแกะกล่อง และจบงาน | สปรินต์ 1 | FR-07 ถึง FR-10, BR-03 ถึง BR-07 | `staff.service.ts`, `StaffCounterPage.tsx`, Migration `0002` | ผ่านการยอมรับ |
+| **F-04** | การตรวจสอบตั๋ว สิทธิ์เจ้าของ และความคงอยู่ของข้อมูล | สปรินต์ 1 และ Lab 7 | FR-05, FR-06, NFR-02, NFR-05 | `ticket.service.ts`, `MyTicketPage.tsx`, `test-persistence.mjs` | ผ่านการยอมรับ |
+| **F-05** | การยกเลิกคิวด้วยตนเองโดยลูกค้า | สปรินต์ 2 | FR-11, BR-01, BR-02 v2, BR-03, BR-04 | `ticket.service.ts`, `ticket.routes.ts`, `MyTicketPage.tsx` | ผ่านการยอมรับ |
+| **F-06** | การตัดสิทธิ์ไม่มาแสดงตัวครบ 120 วินาทีและซิงก์เวลาเซิร์ฟเวอร์ | สปรินต์ 2 | FR-12, BR-03, BR-05 ถึง BR-08 | `staff.service.ts`, `countdown.ts`, `CountdownTimer.tsx` | ผ่านการยอมรับ |
+| **F-07** | บอร์ดแสดงคิวสาธารณะหน้าร้านแบบปลอดข้อมูลส่วนบุคคล | สปรินต์ 2 | FR-13, NFR-02, NFR-06 | `public.service.ts`, `public.routes.ts`, `BoardPage.tsx` | ผ่านการยอมรับ |
+| **F-08** | รายงานสถิติการให้บริการประจำวันสำหรับพนักงาน | สปรินต์ 3 | FR-14, BR-04, BR-05, NFR-02, NFR-06 | `staff.service.ts`, `StaffAnalyticsPanel.tsx`, `analytics.spec.ts` | ผ่านการยอมรับ |
+| **F-09** | การเปิดและปิดรับคิวรายซีรีส์โดยไม่กระทบคิวเดิม | สปรินต์ 3 | FR-15, BR-04, BR-05, BR-09 | `staff.service.ts`, `SeriesSelector.tsx`, `StaffCounterPage.tsx` | ผ่านการยอมรับ |
+| **S3-HARDEN** | การจำกัดอัตราการเข้าสู่ระบบและการอ่าน IP ผ่านพร็อกซี | สปรินต์ 3 | NFR-07, NFR-02, FR-01 | `rate-limit.ts`, `auth.routes.ts`, `app.ts`, `release.sh` | ผ่านการยอมรับ |
+| **งานแก้ #80** | แสดงเวอร์ชันท้ายหน้าเว็บแบบไดนามิกและปรับปรุงคู่มือ | สปรินต์ 3 | NFR-05, ความสามารถตรวจสอบย้อนกลับ | `Layout.tsx`, `Dockerfile`, `deploy.yml`, `README.md` | ผ่านการยอมรับ |
 
 ---
 
-## 3. เมทริกซ์ยืนยันการป้องกันสิทธิ์ฝั่ง Backend (Backend Auth, Role & Ownership Verification Matrix)
+## 2. หลักฐานการสาธิตโปรแกรมจริงบนเวอร์ชันสุดท้าย
 
-> ตรวจยืนยันทุก Protected Endpoint ครบทั้ง Sprint 1 และ Endpoint ที่เพิ่มหลัง Sprint 1 (`F-05`, `F-06`, `F-08`, `F-09`) ผ่านชุดทดสอบอัตโนมัติ (`server/tests/helpers/protected-routes.ts`, `unauthenticated.test.ts`, และ API security suites) และ Live API Check บน `v1.0.0-final`:
+หลักฐานการสาธิตทั้ง 7 กรณีด้านล่างบันทึกจากการทำงานจริงบนเซิร์ฟเวอร์ Google Cloud Run ที่ลิงก์ https://popqueue-5now4hkvsa-as.a.run.app รหัส revision `popqueue-00011-962` แท็ก `v1.0.0-final` และ commit `84016cc` โดยแสดงทั้งภาพหน้าจอจริงและผลตอบกลับ JSON จาก API เพื่อยืนยันความคงอยู่ของข้อมูล การปฏิเสธคำขอที่ผิดกฎธุรกิจ และการบังคับสิทธิ์ฝั่ง Backend
 
-| ประเภทการตรวจสอบสิทธิ์ฝั่ง Backend | Endpoint ตัวอย่าง (รวมหลัง Sprint 1) | HTTP Status / Error Code ที่คาดหวัง | ผลจริงบน `v1.0.0-final` |
-| :--- | :--- | :---: | :---: |
-| **Unauthenticated / Tampered / Expired / `alg:none` JWT** | ทุก 13 Protected Endpoints ใน `protected-routes.ts` (รวม `/cancel`, `/no-show`, `/series/:id/status`, `/analytics`) | `401 UNAUTHENTICATED` | `[TBD on v1.0.0-final]` |
-| **Forbidden Role (`COLLECTOR` → Staff Endpoints)** | `/api/staff/tickets`, `/call-next`, `/start-unboxing`, `/complete`, `/no-show`, `/series/:id/status`, `/analytics` | `403 FORBIDDEN_ROLE` | `[TBD on v1.0.0-final]` |
-| **Forbidden Role (`BOX_MASTER` → Collector Endpoints)** | `/api/tickets/join`, `/api/tickets/my-ticket`, `/api/tickets/:id/cancel` | `403 FORBIDDEN_ROLE` | `[TBD on v1.0.0-final]` |
-| **Cross-User Record Ownership (`COLLECTOR` → ตั๋วผู้อื่น)** | `GET /api/tickets/:id`, `POST /api/tickets/:id/cancel` (`F-05`, ownership precedence before state check) | `403 FORBIDDEN_OWNERSHIP` (Zero metadata leak) | `[TBD on v1.0.0-final]` |
-| **Cross-Series Scope (`BOX_MASTER` → ซีรีส์นอกสิทธิ์)** | `/call-next`, `/start-unboxing`, `/complete`, `/no-show`, `/series/:id/status`, `/analytics?seriesId=...`, `GET /api/tickets/:id` | `403 FORBIDDEN_SERIES` | `[TBD on v1.0.0-final]` |
-| **Non-Handler Exclusive (`BOX_MASTER` ซีรีส์เดียวกันแต่ไม่ใช่ผู้ Call)** | `/start-unboxing`, `/complete`, `/no-show` (`staff_crybaby2` บนตั๋วของ `staff_crybaby`) | `403 FORBIDDEN_NOT_HANDLER` | `[TBD on v1.0.0-final]` |
-| **Token Revocation หลัง Logout (`tokenVersion++`)** | `POST /api/auth/logout` → นำ JWT เดิมเรียก `GET /api/auth/me` | `401 UNAUTHENTICATED` | `[TBD on v1.0.0-final]` |
+### กรณีสาธิตที่ 1 การยืนยันเวอร์ชัน การรับคิวหลายซีรีส์พร้อมกัน วงจรบริการครบขั้นตอน และการดึงประวัติที่บันทึกไว้
 
----
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-01 ถึง F-04, กฎ BR-02 v2, AC-01, AC-10, AC-11, AC-33, AC-36 และงานแก้ไข LIM-02
+* **ผู้ใช้งานที่ทดสอบ:** ลูกค้า `collector1`, `collector2`, `collector6` และพนักงาน `staff_crybaby`
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** ซีรีส์ `CRY` และ `LAB` เปิดรับคิวโดยไม่มีคิวค้าง ส่วนซีรีส์ `SKP` ปิดรับคิว และ endpoint `/api/health` รายงาน commit `84016cc82efcb4652ef0e941bdaf25a0948a3d8e`
+* **ขั้นตอนการสาธิต:**
+  1. เปิดหน้า `/login` เพื่อตรวจสอบป้ายเวอร์ชันท้ายหน้าเว็บให้ตรงกับรุ่นที่ปล่อยจริง
+  2. ลูกค้าเข้าสู่ระบบแล้วกดรับคิวซีรีส์ `CRY` และ `LAB` พร้อมกันตามกฎ BR-02 v2 จากนั้นทดลองกดรับคิว `CRY` ซ้ำและทดลองรับคิวซีรีส์ `SKP` ที่ปิดอยู่
+  3. พนักงานเรียกคิวตามลำดับ FIFO ยืนยันเริ่มแกะกล่อง และกดเสร็จสิ้นบริการตั๋ว `CRY-005` จากนั้นลูกค้าดึงข้อมูลตั๋วที่เสร็จสิ้นแล้วผ่าน `GET /api/tickets/:id`
+* **ผลที่คาดหวังและผลจริง:** ผ่านตามเกณฑ์ทุกประการ ท้ายหน้าเว็บแสดง `PopQueue v1.0.0-final • Commit: 84016cc` ลูกค้าถือบัตรคิวสองซีรีส์พร้อมกันได้ การกดซ้ำในซีรีส์เดิมถูกปฏิเสธด้วยรหัส 409 `DUPLICATE_ACTIVE_QUEUE` การเข้าซีรีส์ปิดถูกปฏิเสธด้วยรหัส 409 `SERIES_CLOSED` และตั๋ว `CRY-005` ที่เสร็จสิ้นแล้วคงอยู่ใน Cloud SQL พร้อมเวลาทั้ง 4 ช่วงครบถ้วน
 
-# Part B: Engineering Process and Team Evidence (15 คะแนน)
+![รูปที่ 1](./evidence/01-login-footer.jpg)
 
-## 1. ตารางประวัติการปล่อยระบบครบทั้ง 3 Sprints (Three-Sprint Release & Lineage Table)
+**รูปที่ 1:** หน้าเข้าสู่ระบบ `/login` บน Cloud Run จริง แสดงป้ายเวอร์ชันท้ายหน้าเว็บ `PopQueue v1.0.0-final • Commit: 84016cc` ตรงกับรุ่นที่ส่งมอบ
 
-| Milestone / Release | Tag บน `main` | Staging Lineage | Main Commit SHA | Cloud Run Revision / Deploy Run | CI Run ID | สถานะ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Sprint 1 Baseline** (`F-01..F-04`) | `v0.1.0-sprint1` | `sprint-1-staging → main` | `d946159ba82a249c195730a3b702cf0f68e96e2d` | `N/A` *(Local Docker/Vitest — GCP เริ่มใน Lab 5)* | Local CI | `accepted` |
-| **Lab 5 GCP CI/CD** (`CHG-01`) | `v0.2.0-lab5` | `lab5-staging → main` | `bf52c9b969d905ba6f21bcc22a460f0db3dd5172` | `popqueue-00001-jwk` / Deploy `#43473747855` | CI `#44915424466` | `accepted` |
-| **Lab 6 Blind UAT Hotfix** (`DEF-02` `#47`) | *(included in `v0.3.0-lab7`)* | `fix/47-* → lab5-staging → main` | `2aee62b607b475a60be4b7a08980ec752d28941a` *(fix `72e1bb5`)* | Deploy `#44916394495` *(Omega-3 Retest PASS)* | CI `#44916401133` | `accepted` |
-| **Lab 7 Maintenance** (`CHG-02` `BR-02 v2` `#52`) | `v0.3.0-lab7` | `lab5-staging → main` | `a07a7be732b30cb75a22df7f30edfdc51521a87e` | `popqueue-00007-npd` / Job `popqueue-migrate-j2lpp` / Deploy `#45357138027` | CI `#45354243279` | `accepted` |
-| **Sprint 2 Release** (`F-05..F-07`) | `v0.4.0-sprint2` | `sprint2-staging → main` | `64d9f36771d04f154e0fe75fb9066ea41ad440e1` | `popqueue-00008-gtt` / Deploy `#45624073495` | CI `#45620389874` | `accepted` |
-| **Deliverable 2 RC** (`+ F-09`) | `v0.5.0-d2-rc` | `sprint3-staging → main` | `088dea708429af331ce93150ee2db523378bb225` *(docs `06664e5`)* | `popqueue-00009-9s8` / Job `popqueue-migrate-ktjd5` / Deploy `#45646218468` | CI `#45642263324` | `accepted` |
-| **Sprint 3 Final Release** (`+ F-08`, `S3-HARDEN`, `#80`) | **`v1.0.0-final`** *(after `v1.0.0-rc1`)* | `sprint3-staging → main` | `[TBD — S_final_main]` | `[TBD — Final Revision / Migrate Job / Deploy Run]` | `[TBD]` | `[TBD]` |
+![รูปที่ 2](./evidence/02-two-series-br02v2.jpg)
 
----
+**รูปที่ 2:** หน้า `/my-ticket` ของลูกค้าแสดงบัตรคิวที่ถือพร้อมกัน 2 ซีรีส์คือ `CRY` และ `LAB` ตามกฎ BR-02 v2 บนเวอร์ชัน `84016cc`
 
-## 2. ตัวอย่าง Issue/PR Chains จากคนละ Sprint (Two Selected Issue/PR Chains from Different Sprints)
+```json
+// 1. ลูกค้ากดรับคิวซีรีส์ CRY ซ้ำ (POST /api/tickets/join -> HTTP 409)
+{"error":{"message":"User already has an active queue ticket in this series","statusCode":409,"code":"DUPLICATE_ACTIVE_QUEUE"}}
 
-> คัดเลือก 2 สายงานจาก **Sprint 2** และ **Sprint 3** โดยสลับ Author / Reviewer ระหว่าง `@Theerawat82` และ `@apfirst13` เพื่อแสดงทั้งสายงานครบวงจร (`Contract → Issue → Bounded Branch → TDD [RED]/[GREEN] → CI → Substantive Peer Review → Staging Merge → Release PR → Main Deploy & Tag`) และการมีส่วนร่วมอย่างมีความหมายของทั้ง 2 คน
+// 2. ลูกค้ากดรับคิวซีรีส์ SKP ที่ปิดอยู่ (POST /api/tickets/join -> HTTP 409)
+{"error":{"message":"Series is currently closed","statusCode":409,"code":"SERIES_CLOSED"}}
 
-### Chain #1 (Sprint 2 — Author: `@Theerawat82`, Reviewer & Merger: `@apfirst13`)
-* **Issue:** `#65` (`D2-I3` — `F-06` Server-Enforced 120s No-Show & `serverNow` Countdown Sync; ปิด `LIM-01`)
-* **Branch:** `feature/sprint2-i03-f06-no-show` (แตกจาก `sprint2-staging`)
-* **TDD Commits:** `[RED]` `8eb200ae` (`Server 22 failed | 175 passed`, `Client 2 failed | 37 passed`) → `[GREEN]` `71f617fd` (`Server 197/197`, `Client 39/39`, `11 files changed, +459/-28`)
-* **PR & Review:** **PR `#72`** (`2026-11-25`) — CI `test-and-docker` Run `#45592468412` PASS + Substantive Peer Review โดย `@apfirst13` → Merged (`Create a merge commit`) เข้า `sprint2-staging` (`59650a1`, ปิด `#65`)
-* **Release Promotion:** Release **PR `#74`** (`sprint2-staging → main` @ `64d9f36`, CI `#45620389874`, Deploy `#45624073495` `popqueue-00008-gtt`, Tag **`v0.4.0-sprint2`**)
+// 3. พนักงานกดข้ามขั้นจาก CALLED ไป Complete และเรียกคิวซ้ำขณะติดคิว (HTTP 400 และ 409)
+{"error":{"message":"Invalid ticket state transition: ticket must be in UNBOXING status to complete","statusCode":400,"code":"INVALID_STATE_TRANSITION"}}
+{"error":{"message":"Staff currently has an active serving ticket","statusCode":409,"code":"STAFF_BUSY"}}
 
-### Chain #2 (Sprint 3 — Author: `@apfirst13`, Reviewer & Merger: `@Theerawat82`)
-* **Issue:** `#86` (`D3-I3` — `S3-HARDEN` Login Rate Limiting, Multi-Hop Proxy Trust & Cloud Run `--max-instances 1`) *(หรือ `#83` `F-08` หากต้องการแสดงสายงานคู่กัน)*
-* **Branch:** `feature/sprint3-i03-s3-harden` (แตกจาก `sprint3-staging`)
-* **TDD Commits:** `[RED]` `793ab58` (`6 failed` in `rate-limit.test.ts` & `unit/env.test.ts`) → `[GREEN]` `a99d46a` → `8040b16` (`290/290` passed = Server `232`, Client `45`, E2E `13` + Deploy Stubs PASS)
-* **PR & Review:** **PR `#90`** (`2026-12-11`) — CI `test-and-docker` PASS + Substantive Peer Review Comments โดย `@Theerawat82` → Merged เข้า `sprint3-staging` (`4b61f7f`)
-* **Release Promotion:** Final Release **PR `#<TBD>`** (`sprint3-staging → main` @ `S_final_main`, Deploy `#<TBD>`, Tag **`v1.0.0-final`**)
-
----
-
-## 3. หลักฐาน TDD (Red/Green) และการเปลี่ยนแปลง Contract ที่มีเหตุผลรองรับ
-
-### 3.1 ตารางคู่ Commit TDD (`[RED]` → `[GREEN]`) ครอบคลุม Sprints 1–3
-| Sprint / Issue | ฟีเจอร์ / บั๊กที่ทดสอบ | `[RED]` Commit SHA & Failing Output | `[GREEN]` Commit SHA & Passing Output | Diff Stat |
-| :---: | :--- | :--- | :--- | :---: |
-| Lab 6 (`#47`) | `DEF-02` Login missing password validation | `47e2824` (500 instead of 400) | `72e1bb5` → `2aee62b` (`auth.test.ts` + Omega-3 Retest PASS) | Verified in Lab 6 |
-| Sprint 2 (`#64`) | `F-05` Queue Cancellation | `9a2998f` (`Server 22 failed`, `Client 3 failed`) | `ab03141` (`Server 175/175`, `Client 37/37`, `E2E 7/7`) | `9 files, +391/-54` |
-| Sprint 2 (`#65`) | `F-06` 120s No-Show & `serverNow` | `8eb200a` (`Server 22 failed`, `Client 2 failed`) | `71f617f` (`Server 197/197`, `Client 39/39`) | `11 files, +459/-28` |
-| Sprint 2 (`#66`) | `F-07` Public Queue Board | `51287ac` (failing board API/UI tests) | `75a1b82` (`Server 202/202`, `Client 41/41`, `E2E 11/11`) | Verified in PR `#73` |
-| Sprint 3 (`#67`) | `F-09` Series Availability Toggle | `8788cea` (`Server 14 failed`, `Client 2 failed`) | `d0c5085` (`Server 215/215`, `Client 43/43`) | `10 files, +416/-21` |
-| Sprint 3 (`#68`) | `TEST-43I` Staff Countdown Race & Cancel-Rejoin E2E | `e951df5` (`1 failed | 42 passed` Client) | `5fbe683` → `088dea7` (`270/270` PASS) | Verified in PR `#76` |
-| **Sprint 3 (`#83`)** | **`F-08` Daily Service Analytics** | `36ed04b` (`Server 11 failed | 215 passed`, `Client 2 failed | 9 passed`) | `96e7a91` (`Server 226/226`, `Client 45/45`, `E2E 13/13` = `284/284`) | `10 files, +837/-4` |
-| **Sprint 3 (`#86`)** | **`S3-HARDEN` Login Rate Limiting & Proxy Trust** | `793ab58` (`Server 6 failed`: `rate-limit.test.ts` `4`, `unit/env.test.ts` `2`) | `a99d46a` → `8040b16` (`Server 232/232`, `Client 45/45`, `E2E 13/13` = `290/290` + Deploy Stubs PASS) | `15 files, +178/-12` |
-| **Sprint 3 (`#80`)** | **`LIM-02`/`TD-04` Dynamic Footer Version Badge** | `f176c30` (`Client 2 failed \| 1 passed` in `App.test.tsx`) | `0a64210` (`Server 232/232`, `Client 46/46`, `E2E 13/13` = `291/291` + `docker build` PASS) | `6 files, +118/-60` |
-
-### 3.2 การเปลี่ยนแปลง Contract ที่ได้รับการอนุมัติและมีเหตุผลรองรับ (Justified Contract Changes)
-* **`CHG-02` (Lab 7 Issue `#52`, TA-Approved 2026-11-23):** ปรับกฎ `BR-02` จาก 1 Active Ticket ทั้งระบบเป็น **1 Active Ticket ต่อซีรีส์ (`BR-02 v2`)** ด้วย Zero-Gap Migration `0003` (`unique_active_ticket_user_series`) และคง `data.ticket` alias คู่กับ `data.tickets` เพื่อ backward compatibility
-* **`DEC-01..DEC-06` (Sprint 2 Master Contract):** กฎ Race-Condition loser (`DEC-01`), Re-join หลัง No-Show (`DEC-02`, Approved by Team), Start-Unboxing หลัง >120s (`DEC-03`), ซ่อนซีรีส์ปิดที่ไม่มีตั๋วค้างบน `/board` (`DEC-04`), เรียง Now Serving ตาม `calledAt ASC` (`DEC-05`), สลับลำดับ `F-09` มาเป็น D2 Progress ก่อน `F-08` (`DEC-06`)
-* **`DEC-07` (Sprint 3 Final Hardening — `D3-I3` `#86`):** ปรับ Cloud Run `--max-instances` จาก `3` เป็น `1` (ใน `deploy/deploy.sh`, `deploy/release.sh` และ live service) เพื่อให้ In-Memory Login Rate Limiter ทำงาน deterministic 100% บน Production Cloud Run โดยบันทึกการย้ายไปใช้ Redis/Memorystore เป็น Technical Debt `TD-05`
-
----
-
-## 4. ตารางการมีส่วนร่วมของสมาชิกและคำชี้แจงการใช้ AI (Contribution Table & AI-Use Declaration)
-
-### 4.1 Team Contribution Table (Across All 3 Sprints)
-| ระยะ / ขอบเขตงานหลัก | `@apfirst13` (aphiwat) | `@Theerawat82` (Theerawat) | สถานะ |
-| :--- | :---: | :---: | :---: |
-| **Sprint 1 (`v0.1.0-sprint1`):** Baseline SRS/SDS/Contracts & `F-01..F-04` | Co-Author / Reviewer | Co-Author / Reviewer | `accepted` |
-| **Labs 5–7 (`v0.2.0`–`v0.3.0`):** Docker/GCP WIF CI/CD, Lab 6 Blind UAT Hotfix `#47`, Lab 7 `BR-02 v2` `#52` | Co-Author / Reviewer | Co-Author / Reviewer / GCP Owner (IAM Secrets) | `accepted` |
-| **Sprint 2 (`v0.4.0-sprint2` & `v0.5.0-d2-rc`):** `F-05` (`#64`), `F-06` (`#65`), `F-07` (`#66`), `F-09` (`#67`), `D2-I6` (`#68`) | Author (`F-05`, `F-07`, `PR #76`) / Reviewer (`F-06`, `F-09`, `PR #74/#77`) | Author (`F-06`, `F-09`, `v1.16` Evidence) / Reviewer (`F-05`, `F-07`, `PR #76`) | `accepted` |
-| **Sprint 3 Governance (`D3-I1` `#82`):** `AGENTS.md` & Final Source Spec Scaffold | Reviewer & Merger (`PR #87`) | Author (`74b537c`) | `accepted` (`afdd2ff`, `#82` Closed) |
-| **Sprint 3 `F-08` Analytics (`D3-I2` `#83`):** Backend API, Staff Analytics UI, TDD & E2E | Substantive Reviewer & Merger (`PR #89`) | Author (`36ed04b` → `96e7a91`) | `tested` *(Merged `PR #89` → `sprint3-staging` `d5df683`)* |
-| **Sprint 3 `S3-HARDEN` (`D3-I3` `#86`):** Login Rate Limit, Multi-Hop Proxy Trust, Lockfiles & `--max-instances 1` | Author (`793ab58` → `a99d46a` → `8040b16`) | Substantive Reviewer & Merger | `tested` *(Merged `PR #90` → `sprint3-staging` `4b61f7f`)* |
-| **Sprint 3 Hygiene (`D3-I4` `#80`):** Dynamic Footer Version Badge, `README.md` Overhaul & Part C Source Docs Freeze | Author (`f176c30` → `0a64210`) | Substantive Reviewer & Merger | `tested` *(PR pending → `sprint3-staging`)* |
-| **Final Release, Persistence, Independent UAT (`D3-I5` `#84`) & Demo Video / PDF (`D3-I6` `#85`)** | Co-Lead / Release Merger / Joint Presenter | Co-Lead / Release Opener / Joint Presenter | `planned` |
-
-### 4.2 AI-Use Declaration
-ตลอดการพัฒนาและส่งมอบโปรเจกต์ PopQueue (Sprints 1–3) ทีมงานใช้เครื่องมือ AI เป็นผู้ช่วยทางวิศวกรรมอย่างโปร่งใสภายใต้การกำกับดูแลของสมาชิกทั้งสองคน:
-1. **Antigravity AI Assistant (Google DeepMind):** ใช้ช่วยตรวจสอบ Ground Truth ใน Codebase, วางแผน Execution Plan, ร่างโครงเอกสาร Spec/Contract, และช่วยพัฒนา/ทวนสอบชุดทดสอบ TDD ภายใต้กฎ `AGENTS.md`
-2. **Claude (Anthropic):** ใช้ช่วยตรวจสอบช่องว่างของแผนการดำเนินงาน, สัญญาฟีเจอร์ (AC/STS), และความสอดคล้องเทียบกับเกณฑ์ประเมิน Rubric ของรายวิชา
-*นักศึกษาทั้งสองคน (`@apfirst13` และ `@Theerawat82`) เป็นผู้ตัดสินใจทางวิศวกรรม กำหนดนโยบายธุรกิจ ตรวจสอบและรีวิวโค้ด/เทสต์ทุกบรรทัด รันการทดสอบจริง และรับผิดชอบความถูกต้องของผลงานทั้งหมดด้วยตนเอง*
-
----
-
-# Part C: Final Requirements and Verification Traceability (20 คะแนน)
-
-## 1. เอกสารวิศวกรรมฉบับเต็มในภาคผนวก (Complete Source Engineering Documents in This PDF)
-เอกสารฉบับสมบูรณ์ทั้งหมดที่สะท้อนพฤติกรรมจริงของเวอร์ชันที่ Release (`v1.0.0-final`) ถูกฝังไว้ในเล่มเดียวกันโดยตรง (ไม่มีการอ้างอิงลิงก์เอกสารแยก):
-* **Complete Final SRS:** ดู [Appendix 1](#appendix-1-complete-final-software-requirements-specification-srs) (`[p. TBD]`)
-* **Complete Final Feature Inventory & AC Register (`AC-01..AC-47`):** ดู [Appendix 2](#appendix-2-complete-feature-inventory--acceptance-criteria-register) (`[p. TBD]`)
-* **Complete Final System-Level SDS (Stack, UI Routes, Role Matrix, Env Vars, DB Models, Cloud Arch):** ดู [Appendix 3](#appendix-3-complete-final-system-level-software-design-specification-sds) (`[p. TBD]`)
-* **All Feature Contracts with AC & STS (`F-01..F-09` + `S3-HARDEN`):** ดู [Appendix 4](#appendix-4-all-feature-contracts-with-ac--sts-f-01f-09--s3-harden) (`[p. TBD]`)
-
----
-
-## 2. ตารางสอบกลับความต้องการฉบับสมบูรณ์ (Final Requirement-to-Verification Traceability Matrix)
-
-> **กฎความซื่อสัตย์ (Rubric §3.3):** ไม่ลบ Requirement เงียบๆ ไม่ซ่อนช่องว่าง และไม่ระบุผลที่ยังไม่ได้รันบนเวอร์ชันสุดท้ายว่าเป็น `PASS` — สถานะด้านล่างสะท้อนความจริง ณ `v1.3` Baseline และจะอัปเดตเป็นผลรันจริงบน `v1.0.0-final` (`S_final_main`) ก่อน Export PDF
-
-| Requirement & Feature (Stable ID + Sprint) | AC or Measurable Target | Planned & Actual Verification (Test ID; File / Method) | Final Result & Version (`v1.3` Baseline → Final) |
-| :--- | :--- | :--- | :--- |
-| **`FR-01`** · `F-01` Auth Login *(S1, Lab 6)* | `AC-01..03`, `AC-05`: Bcrypt ≥10, 400 validation, 401 uniform error | `TEST-01..03`, `05`: `server/tests/api/auth.test.ts`, `unit/login-schema.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-02`** · `F-01` Logout & `/me` *(S1)* | `AC-05`, `AC-06`: `tokenVersion++` revocation + `assignedSeries` | `TEST-05`, `06`: `server/tests/api/auth.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-03`** · `F-02` Series Discovery *(S1)* | `AC-09`: Public listing with `isActive` & `waitingCount` | `TEST-09`: `server/tests/api/series.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-04`** · `F-02` Safe Join Queue *(S1, Lab 7)* | `AC-10..13`, `AC-19`: Atomic daily numbering, `BR-02 v2`, `409 SERIES_CLOSED` | `TEST-10..13`, `19`: `server/tests/api/join.test.ts`, `e2e/join-queue.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-05`** · `F-04` My Active Tickets *(S1, Lab 7)* | `AC-34`, `AC-35`: Multi-series array + `waitingAhead` + `404 NO_ACTIVE_TICKET` | `TEST-34`, `35`: `server/tests/api/my-ticket.test.ts`, `client/src/tests/ticket.test.tsx` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-06`** · `F-04` Ticket Detail & History *(S1)* | `AC-36..38`: Completed timestamps + Ownership/Series `403` | `TEST-36..38`: `server/tests/api/ticket-detail.test.ts`, `ticket-security.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-07`** · `F-03` Staff Queue View *(S1)* | `AC-21`: Assigned-series queue list (`activeServing`, `waitingQueue`) | `TEST-21`: `server/tests/api/staff-tickets.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-08`** · `F-03` FIFO Call Next *(S1)* | `AC-22..25`: `FOR UPDATE SKIP LOCKED`, `404 EMPTY_QUEUE`, `409 STAFF_BUSY` | `TEST-22..25`: `server/tests/api/call-next.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-09`** · `F-03` Verify & Start Unboxing *(S1)* | `AC-26`: Handler-only `CALLED → UNBOXING` + `startedAt` | `TEST-26`: `server/tests/api/staff-transition.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-10`** · `F-03` Complete Unboxing *(S1)* | `AC-27`, `AC-33`: Handler-only `UNBOXING → COMPLETED` + full E2E | `TEST-27`, `33`: `staff-transition.test.ts`, `e2e/full-journey.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-11`** · `F-05` Queue Cancellation *(S2)* | `AC-41.1..41.11`: Cancel `WAITING`, atomic race guard, immediate re-join | `TEST-41A..41L`: `api/cancel.test.ts`, `concurrency/cancel-race.test.ts`, `ticket.test.tsx`, `e2e/cancel-rejoin.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-12`** · `F-06` 120s Server No-Show *(S2)* | `AC-42.1..42.3`, `AC-43.1..43.10`: `Δt >= 120s`, `serverNow` sync, release `STAFF_BUSY` | `TEST-42A..D`, `43A..K/U`: `api/no-show.test.ts`, `concurrency/no-show-race.test.ts`, `staff.test.tsx`, `ticket.test.tsx` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-13`** · `F-07` Public Queue Board *(S2)* | `AC-44.1..44.8`: Unauthenticated, Zero PII, UpNext max 5, 3s polling | `TEST-44A..44G`: `api/public-board.test.ts`, `board.test.tsx`, `e2e/public-board.spec.ts`, `e2e/responsive.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`FR-14`** · `F-08` Daily Service Analytics *(S3 `#83`)* | `AC-45.1..45.4`: Daily KPI by `queueDate`, exact formulas, `401`/`403`/`400` | `TEST-45A..45E`: `server/tests/api/analytics.test.ts`, `client/src/tests/staff.test.tsx`, `e2e/analytics.spec.ts` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
-| **`FR-15`** · `F-09` Series Open/Close Toggle *(S3 `#67`)* | `AC-46.1..46.5`: `PATCH /status`, `409` on new joins, existing ticket continuity | `TEST-46A..46F`: `server/tests/api/series-toggle.test.ts`, `staff.test.tsx` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-01`** · `F-02`, `F-05` Monotonic Numbering *(S1–S2)* | `AC-10`, `17`, `18`, `41.3`: Daily reset `Asia/Bangkok`, never reused | `TEST-10`, `17`, `18`, `41B`: `concurrency/numbering.test.ts`, `unit/queue-date.test.ts`, `api/cancel.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-02 v2`** · `F-02` 1 Active Ticket / Series *(S1, Lab 7)* | `AC-11`, `16`, `19`: Partial unique index `(userId, seriesId)` | `TEST-11`, `16`, `19`: `concurrency/duplicate.test.ts`, `api/join.test.ts`, `e2e/join-queue.spec.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-03`** · `F-03`, `F-05`, `F-06` State Lifecycle *(S1–S2)* | `AC-22`, `26..28`, `41.5`, `43.10`: Strictly unidirectional transitions | `TEST-28/28U`, `41D/E`, `43D/U`: `unit/state-machine.test.ts`, `api/cancel.test.ts`, `api/no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-04`** · All Role Guards *(S1–S3)* | `AC-08`, `14`, `31`, `41.9`, `43.7`, `45.2`, `46.3`: `403 FORBIDDEN_ROLE` | `TEST-08U`, `14`, `31`, `41I`, `43G`, `45B`, `46F` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
-| **`BR-05`** · Staff Assigned Series Scope *(S1–S3)* | `AC-25`, `29`, `43.10`, `45.2`, `46.3`: `403 FORBIDDEN_SERIES` | `TEST-25`, `29`, `43K`, `45B`, `46C` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
-| **`BR-06`** · Single Active Staff Serving *(S1–S2)* | `AC-24`, `32`, `43.2`: `unique_active_staff_ticket` (`409 STAFF_BUSY`) | `TEST-24`, `32a/b`, `43B`: `call-next.test.ts`, `call-next-concurrency.test.ts`, `no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-07`** · Handler Exclusive Actions *(S1–S2)* | `AC-26`, `30`, `43.3`: `403 FORBIDDEN_NOT_HANDLER` | `TEST-26`, `30`, `43C`: `staff-transition.test.ts`, `no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-08`** · Server 120s No-Show Timeout *(S2)* | `AC-42.1..42.3`, `43.1`: `clock.now() - calledAt >= 120s` | `TEST-42A..D`, `43A`: `server/tests/api/no-show.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`BR-09`** · Closed Series Join Block *(S1, S3)* | `AC-12`, `46.2`: `409 SERIES_CLOSED` | `TEST-12`, `46B`: `api/join.test.ts`, `api/series-toggle.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-01`** · Password Hashing *(S1)* | `AC-07`: Bcrypt cost `>= 10` on all seeded users | `TEST-07`: `server/tests/security/password-hash.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-02`** · Backend Access & Zero PII *(S1–S3)* | `AC-04`, `14`, `31`, `37`, `44.2`, `45.2`: 401/403 non-leak + Zero PII `/board` | `TEST-04`, `37`, `44A`, `45B`: `security/unauthenticated.test.ts` (13 routes), `ticket-security.test.ts`, `public-board.test.ts`, `analytics.test.ts` | `PASS` on `96e7a91` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-03`** · 50 Concurrent Joins *(S1)* | `AC-15`: 50 simultaneous distinct joins → `1..50` contiguous, 0 dup | `TEST-15`: `server/tests/concurrency/numbering.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-04`** · 10 Duplicate Race Guard *(S1, Lab 7)* | `AC-16`: 10 same-series concurrent joins → 1 `201` + 9 `409` | `TEST-16`: `server/tests/concurrency/duplicate.test.ts` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-05`** · Durable Persistence *(S1, Lab 5, S3)* | `AC-39`: Survives DB container restart & Cloud Run revision redeploy | `TEST-39`: `scripts/test-persistence.mjs` + Cloud SQL Pre/Post-deploy `ticketId` check | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-06`** · Responsive Layout *(S1–S3)* | `AC-20`, `44.7`: Zero overflow across `375×667`, `768×1024`, `1920×1080` | `TEST-20`, `44F`: `e2e/responsive.spec.ts` + UAT `UAT-09` | `PASS` on `088dea7` *(pending `v1.0.0-final` re-run)* |
-| **`NFR-07`** · Login Rate Limit *(S3 `#86`)* | `AC-47.1..47.3`: Max 10 req / 15m per IP (`429` + `Retry-After`), multi-hop safe, `/health` & `/board` exempt | `TEST-47A..47D`, `TEST-ENV`: `server/tests/security/rate-limit.test.ts`, `server/tests/unit/env.test.ts`, `deploy/tests/test_deploy_stub.sh`, `test_release_stub.sh` + UAT `UAT-15` | `PASS` on `8040b16` *(pending `v1.0.0-final` re-run & Live `UAT-15`)* |
-
----
-
-## 3. ตารางเปรียบเทียบผลวัดจริงของ NFR เทียบกับเป้าหมาย (Final NFR Measurements & Access Checks)
-
-| NFR ID | เป้าหมายที่วัดผลได้ตาม SRS (Measurable Target) | วิธีตรวจสอบจริง (Actual Measurement / Check Method) | ผลลัพธ์บน `v1.0.0-final` | Verdict |
-| :---: | :--- | :--- | :--- | :---: |
-| **`NFR-01`** | Bcrypt hash cost `>= 10`, ไม่เก็บ plaintext | `server/tests/security/password-hash.test.ts` regex + `bcrypt.compare` ทุกบัญชี | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-02`** | 100% Protected Routes คืน `401`/`403` โดยไม่ leak PII; `/board` Zero PII | `protected-routes.ts` (13 routes) × 6 malformed JWT vectors + `public-board.test.ts` string scan | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-03`** | 50 Concurrent joins → เลข 1..50 ต่อเนื่อง 0 ซ้ำ 0 ข้าม | `server/tests/concurrency/numbering.test.ts` (`Promise.all(50)`) | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-04`** | 10 Duplicate concurrent joins → 1 `201`, 9 `409`, `lastNumber = 1` | `server/tests/concurrency/duplicate.test.ts` (`Promise.all(10)`) | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-05`** | ข้อมูลอยู่ครบหลัง DB Container Restart & Cloud Run Redeploy | `npm run test:persistence` (`3/3` + `CRY-004`) + Cloud SQL Pre/Post-deploy `GET /api/tickets/:id` | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-06`** | Zero horizontal overflow (`scrollWidth <= clientWidth`) บน `375px`–`1920px` | `e2e/responsive.spec.ts` + Independent UAT `UAT-09` (`375×667` & `1920×1080`) | `[TBD on v1.0.0-final]` | `[TBD]` |
-| **`NFR-07`** | Login `>10` req / 15 min ต่อ IP → `429` + `Retry-After`; `/health` & `/board` 20x `200` | `server/tests/security/rate-limit.test.ts` (`TEST-47A..47D`) + Live UAT `UAT-15` | `[TBD on v1.0.0-final]` | `[TBD]` |
-
----
-
-## 4. การเปิดเผยอย่างตรงไปตรงมา (Honest Disclosure & Scope Changes)
-* ทุก Requirement (`FR-01..15`, `BR-01..09`, `NFR-01..07`) ยังคงอยู่ครบ 100% ไม่มีการลบเงียบๆ
-* การเปลี่ยนแปลงที่ได้รับอนุมัติ (`CHG-02` Lab 7 `BR-02 v2` โดย TA และ `DEC-01..DEC-07`) ถูกบันทึกชัดเจนพร้อมประวัติ
-* ณ ฉบับ `v1.3` (`2026-12-11`), ทั้ง `FR-14` (`F-08` `#83`, `96e7a91` → Merged `PR #89` `sprint3-staging` `d5df683`), `NFR-07` (`S3-HARDEN` `#86`, `a99d46a` → `8040b16` → Merged `PR #90` `sprint3-staging` `4b61f7f`), และ `D3-I4` (`#80`, `f176c30` → `0a64210` — `291/291` passed = Server `232`, Client `46`, E2E `13`, `docker build` PASS, R4 `0` skips) พัฒนาและผ่าน Automated Regression เต็มชุดแล้ว โดยรอ Merge `#80` เข้า `sprint3-staging` และรัน Regression + Independent Live UAT (`UAT-01..15`) ซ้ำบน `v1.0.0-final`
-
----
-
-# Part D: Final QA and Product Definition of Done (20 คะแนน)
-
-## 1. ผล Build, Automated Regression & CI บน Commit สุดท้าย (`v1.0.0-final`)
-> **กฎ Single-SHA:** ผลรันด้านล่างต้องมาจาก `git checkout main` ที่ Commit SHA สุดท้าย (`S_final_main` / Tag `v1.0.0-final`) เท่านั้น (ไม่ใช่ผลจาก `sprint3-staging` ก่อน Merge)
-
-* **Assessed Release Commit SHA:** `[TBD — S_final_main]`
-* **GitHub Actions CI (`test-and-docker`) Run ID:** `[TBD]`
-* **Execution Summary Table (`PASS / FAIL / SKIPPED`):**
-  * `npm run typecheck`: `[TBD]`
-  * `npm run lint`: `[TBD]`
-  * `npm run build`: `[TBD]`
-  * Server Vitest (`npm test --workspace=server -- --reporter=verbose`): `[TBD — expected 232 passed, 0 failed, 0 skipped]`
-  * Client Vitest (`npm test --workspace=client -- --reporter=verbose`): `[TBD — expected 46 passed, 0 failed, 0 skipped]`
-  * Playwright E2E (`npm run test:e2e`): `[TBD — expected 13+ passed, 0 failed, 0 skipped]`
-  * Local Persistence (`npm run test:persistence`): `[TBD — expected PASS 3/3 + CRY-004]`
-  * R4 Test Integrity Audit (`git grep --no-index` positive control from `$env:TEMP` + `git grep` on `server/tests/ client/src/ e2e/`): `[TBD — expected 0 skipped/only/disabled across all files incl. App.test.tsx]`
-
----
-
-## 2. ตัวอย่างโค้ด Automated Tests พร้อมผลรัน (Two Embedded Automated Test Excerpts)
-1. **Excerpt #1 — Domain / Cross-Feature Rule (`F-08` Analytics `TEST-45A/45D` หรือ `F-06` No-Show Boundary `TEST-42B/43A`):** `[TBD — embed verbatim setup, assertions & passing Vitest output on v1.0.0-final]`
-2. **Excerpt #2 — Access Restriction (`F-08` `TEST-45B` `401`/`403` หรือ `S3-HARDEN` `TEST-47D` Multi-Hop Anti-Spoofing):** `[TBD — embed verbatim setup, assertions & passing Vitest output on v1.0.0-final]`
-
----
-
-## 3. บันทึกผลการทดสอบยอมรับอิสระและการทดสอบซ้ำ (Independent UAT & Re-Test Records)
-
-### 3.1 Lab 6 Independent UAT Baseline (Team Omega-3 — `v0.2.0-lab5` `bf52c9b` + Retest `2aee62b`)
-* **Independent Testers:** นางสาวแพรวา สภานนท์ (`@PhraewaS`), นางสาวณัฐวดี ภูเขม่า (`@guluJa`) — Team Omega-3
-* **Baseline Results (`2026-11-19` – `2026-11-22`):** `UAT-01` through `UAT-09` = **9/9 PASS** on `bf52c9b`; Blind UAT defect `DEF-02` (`#47`) fixed (`72e1bb5`) and independently re-tested **PASS** on `2aee62b` (`2026-11-22`); Minor limitation `LIM-01` (refresh countdown reset) documented and later resolved in Sprint 2 `F-06` (`PR #72` + `5fbe683`).
-
-### 3.2 Final Independent UAT & Re-Test Matrix on `v1.0.0-rc1` / `v1.0.0-final` (`UAT-01` – `UAT-15`)
-| Case ID | Scope / Re-test Target | Independent Tester(s) | Tested SHA | Expected vs Observed Actual Result | Verdict |
-| :---: | :--- | :---: | :---: | :--- | :---: |
-| `UAT-01` | Health/Ready, Series Discovery, Login Role & Footer `v1.0.0-final` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-02` | Full Unboxing Lifecycle (`WAITING→CALLED→UNBOXING→COMPLETED`) + 3s Polling | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-03` | FIFO Order & `waitingAhead` Auto-Decrement | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-04-v2` | **Lab 7 Re-test (`BR-02 v2`):** Cross-series OK, Same-series `409`, Closed `SKP` `409` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-05` | Empty Queue `404`, `STAFF_BUSY` `409`, Invalid Transitions `400` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-06` | Invalid Login `401`, Role Boundaries `403`, Logout Revocation `401` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-07` | Ownership `403`, Series `403`, Handler Exclusive `403` (`staff_crybaby2`), `400`/`404` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-08` | Reload/Re-login Persistence & Completed History (`GET /api/tickets/:id`) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-09` | Responsive Layout (`375×667` Mobile & `1920×1080` Desktop/TV `/board`) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-10` | **Sprint 2 (`F-05`):** Cancel `WAITING` + Modal + Empty State + Monotonic Re-join | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-11` | **Sprint 2 (`F-06` & `LIM-01` Re-test):** Refresh `/my-ticket` timer synced + `>=120s` No-Show | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-12` | **Sprint 2 (`F-07`):** Public Board `/board` Unauthenticated + Zero PII + 3s Polling | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-13` | **Sprint 3 (`F-09`):** Toggle `CRY` OFF (`409` new joins + existing ticket completes) & Toggle ON | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-14` | **Sprint 3 (`F-08`):** Daily Analytics Delta Check + Bad Date `400` + Collector `403` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `UAT-15` | **Sprint 3 (`S3-HARDEN`, Run Last):** 11th Login → `429` + `Retry-After`; `/health` & `/board` `200` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-
----
-
-## 4. ทะเบียนข้อบกพร่องฉบับสมบูรณ์ (Final Defect Register)
-
-| Finding ID | Source / Issue | Severity | Affected Behavior / Req | Resolution & Fix Version | Re-Test Version & Verdict | Blocker? |
-| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
-| **`DEF-01`** | Lab 6 Prep (`#46`) | Major *(Prep)* | `FR-04` (`POST /api/tickets/join` validation) | Controlled exercise branch never merged to `main`; `#46` closed | `N/A` (never merged) | No |
-| **`DEF-02`** | Lab 6 Blind UAT — Team Omega-3 (`#47`) | Major *(Release-Blocking)* | `FR-01`, `AC-03` (missing password → 500 instead of 400) | TDD fix `[RED] 47e2824` → `[GREEN] 72e1bb5` → `main` `2aee62b` (`v0.3.0-lab7`) | Omega-3 Live Retest **PASS** (`2aee62b`) + Final Regression `[TBD]` | No |
-| **`LIM-01`** | Lab 6 Sign-off — Team Omega-3 (`#47`) | Minor | `FR-05`, `F-04` (`/my-ticket` countdown reset to `02:00` on refresh) | Fixed in `F-06` (`#65`, `PR #72` `59650a1` + `5fbe683` `serverNow` sync → `v0.5.0-d2-rc`) | `TEST-43J` PASS + Final UAT `UAT-11` `[TBD]` | No |
-| **`LIM-02`** (`TD-04`) | D2 Audit (`#80` / `D3-I4`) | Minor | UI Footer hardcoded `PopQueue v0.2.0-lab5` in `Layout.tsx:106` | Fixed in `D3-I4` (`#80`, `f176c30` → `0a64210`): dynamic `VITE_APP_VERSION` (`v1.0.0-final`) in `Layout.tsx`, `Dockerfile`, `deploy.yml`, `client/.env.example` | `App.test.tsx` (`46/46`) + `docker build` PASS + Final UAT `[TBD]` | No |
-| *(Final UAT)* | *(Any findings from `UAT-01..15`)* | `[TBD]` | `[TBD]` | `[TBD — none if all PASS]` | `[TBD]` | No |
-
----
-
-## 5. หลักฐานการ Deploy บน GCP, Durable Data และคู่มือติดตั้งซ้ำ
-* **Delivery Pipeline:** `.github/workflows/deploy.yml` (WIF Keyless OIDC → CI `test-and-docker` → Docker Multi-Stage Build → `popqueue-migrate` → Cloud Run `popqueue` `--max-instances 1` → `deploy/smoke_test.py`)
-* **Final Deployment Evidence (`v1.0.0-final`):** `[TBD — Deploy Run ID, Image Digest @sha256, Migrate Job ID, Cloud Run Revision, Smoke Output]`
-* **Durable Data Proof (Both Cloud SQL & Local):**
-  1. **Cloud SQL Across Production Redeploy:** Pre-deploy synthetic `ticketId` (`[TBD]`) created on `popqueue-00009-9s8` and retrieved intact via `GET /api/tickets/:id` AFTER deploying `v1.0.0-final` revision (`[TBD]`).
-  2. **Local Docker Restart:** `npm run test:persistence` (`docker compose restart db` → `3/3` tickets + next ticket `CRY-004` PASS).
-* **Reproducible Setup & Current `README.md`:** ดู [Appendix 6](#appendix-6-reproducible-setup-cloud-run-operations--safe-test-accounts) และไฟล์ `README.md` (อัปเดตใน `D3-I4` `#80`)
-
----
-
-## 6. การทบทวน Product Definition of Done (DoD) และหนี้ทางเทคนิค (Technical Debt & Known Limitations)
-
-### 6.1 Product Definition of Done (DoD) Review Against Evidence
-| มิติ DoD (Rubric §3.4) | เกณฑ์การตรวจรับ | หลักฐานอ้างอิงบน `v1.0.0-final` | สถานะ |
-| :--- | :--- | :--- | :---: |
-| **1. Required Behavior** | ครบ `F-01..F-09` + `S3-HARDEN`, Business Rules & Backend Auth/Role/Ownership | Part A Completion Table + Demos 1–7 + Role Matrix | `[TBD]` |
-| **2. Automated Tests** | Full Regression (`typecheck`, `lint`, `build`, Server/Client/E2E/Persistence), `0` failed, `0` skipped (R4) | Part D §1–§2 + Appendix 5 Logs | `[TBD]` |
-| **3. Review & Integration** | ทุก PR มี Substantive Peer Review + CI `test-and-docker` เขียว + Staging → Release PR → `main` | Part B §1–§2 (2 PR Chains + Ruleset enforcement) | `[TBD]` |
-| **4. Independent Acceptance** | Independent UAT & Re-tests (`UAT-01..15`) โดยผู้ทดสอบอิสระนอกทีม (ไม่ใช้ self-check) | Part D §3 (Lab 6 Baseline + Final UAT Table) | `[TBD]` |
-| **5. Deployment & Durable Data** | Deploy `v1.0.0-final` ผ่าน Pipeline บน GCP + `/health`/`/ready` + Durable Data ข้าม Restart/Redeploy | Part D §5 + Cloud SQL Pre/Post-deploy `ticketId` | `[TBD]` |
-| **6. Documents** | Final SRS, Feature Inventory, System SDS, All Contracts `F-01..09`+`S3-HARDEN`, Traceability, `README.md` | Part C + Appendices 1–4 & 6 + `README.md` | `[TBD]` |
-| **7. Configuration & Security** | Zero secrets ใน Git/PDF, `.env.example` ครบ, Safe Synthetic Accounts via Private LEB2 Handoff | Appendix 6 + Secret Scan Audit | `[TBD]` |
-
-### 6.2 Known Limitations & Technical Debt Register
-> **นิยามตามเกณฑ์ (§3.4):** *Technical Debt คือการประนีประนอมเชิงออกแบบหรือโค้ดที่ทำให้งานในอนาคตยากขึ้น — ไม่ใช่ป้ายชื่อแทนฟีเจอร์บังคับที่ยังทำไม่เสร็จ*
-
-| ID | ประเภท | รายละเอียด (Description) | ผลกระทบ (Impact) | แนวทางจัดการต่อ (Sensible Next Action) |
-| :---: | :---: | :--- | :--- | :--- |
-| **`G-07`** | Known Limitation | ไม่มีสคริปต์ Auto-Cancel ตั๋วค้างข้ามคืน (`A-07`); `call-next` และ `/board` เรียงตาม `queueDate ASC, queueNumber ASC` จึงแสดงตั๋วค้างวันก่อนขึ้นก่อน | หากพนักงานลืมเคลียร์คิวก่อนปิดร้าน ตั๋ววันก่อนจะค้างในคิววันถัดไป | พนักงานเคลียร์คิวผ่าน `Complete`/`No-Show` ก่อนปิดร้าน; หากขยายสู่ร้านเปิด 24 ชม. เพิ่ม Cloud Scheduler Job ปิดคิวค้างตอนเที่ยงคืน |
-| **`TD-01`** | Technical Debt | `GET /api/tickets/my-ticket` ยังส่ง alias `data.ticket` (singular) คู่กับ `data.tickets` (array) | เพิ่มขนาด payload เล็กน้อยและต้องดูแล 2 ฟิลด์ใน DTO | ถอด `data.ticket` เมื่อปรับ legacy test mocks และไคลเอนต์ทั้งหมดมาอ่าน `data.tickets` อย่างเดียว |
-| **`TD-02`** | Technical Debt | `MyTicketPage.tsx` คง fallback `res.data?.tickets ?? (res.data?.ticket ? [res.data.ticket] : [])` | โค้ดอ่าน response ซับซ้อนขึ้นเล็กน้อยเพื่อรักษา backward compatibility ของ Sprint 1 component mocks | อัปเดต mock ใน `auth.test.tsx`/`series.test.tsx`/`ticket.test.tsx` แล้วลบ fallback ออก |
-| **`TD-03`** | Technical Debt | `SeriesPage.tsx` ไม่ได้แสดง Badge บนการ์ดซีรีส์ว่าลูกค้าถือตั๋วซีรีส์นั้นอยู่แล้ว (อาศัย Backend `409 DUPLICATE_ACTIVE_QUEUE` แจ้งเตือนเมื่อกดซ้ำ) | UX แสดงผลหลังคลิกแทนการเตือนล่วงหน้า (ไม่กระทบความปลอดภัยหรือความถูกต้องของข้อมูล) | ดึง `GET /api/tickets/my-ticket` มาไฮไลต์ปุ่ม `"มีบัตรคิวแล้ว"` บน `/series` ในเวอร์ชันถัดไป |
-| **`TD-04`** | Technical Debt *(Closed in `#80`)* | Hardcoded footer `PopQueue v0.2.0-lab5` ใน `Layout.tsx:106` | ป้ายเวอร์ชันไม่ขยับตาม Release Tag | **Closed (`D3-I4` `#80`, `0a64210`):** แทนที่ด้วย `VITE_APP_VERSION` (default `v1.0.0-final`) ผ่าน `Dockerfile` `ARG APP_VERSION` และ `deploy.yml` |
-| **`TD-05`** | Technical Debt / Limitation | `express-rate-limit` ใช้ In-Memory Store และคุม Cloud Run `--max-instances 1` (`DEC-07`) + ผู้ใช้หลัง NAT/Wi-Fi เดียวกันแชร์โควตา IP | จำกัดการ Horizontal Auto-Scaling เกิน 1 instance และอาจกระทบร้านที่ใช้ NAT สาธารณะร่วมกัน | ย้าย store ไปใช้ Redis / GCP Memorystore และพิจารณา key-by-IP+username หรือ `skipSuccessfulRequests` เมื่อขยายสเกลระดับ Production เต็มรูปแบบ |
-
----
-
-# Part E: Demonstration Video (10 คะแนน)
-
-## 1. ข้อมูลวิดีโอสาธิต (Video Access Metadata)
-* **Video Title:** `[TBD — PopQueue Final Product Demonstration (v1.0.0-final) — BFteam]`
-* **YouTube Link (Unlisted — Anyone with the link can view):** `[TBD — verified playable in Incognito]`
-* **Assessed Release & Deployed Version:** `v1.0.0-final` (`[TBD — S_final_main]`) on `https://popqueue-5now4hkvsa-as.a.run.app`
-* **Duration:** `[TBD — <= 4:00 minutes]`
-* **Presenters:** Both `@Theerawat82` and `@apfirst13` presenting together live in person on the deployed Cloud Run product (no student IDs displayed in video).
-
-## 2. สารบัญเวลา (Timestamp Index)
-| Timestamp | Segment | เนื้อหาที่สาธิตบนระบบจริง (`v1.0.0-final`) |
-| :---: | :--- | :--- |
-| `0:00 – 0:20` | **Introduction** | แนะนำทีม BFteam, Theme 9 PopQueue, Live URL, Footer `v1.0.0-final` + `/api/health` |
-| `0:20 – 1:25` | **Core 3-Sprint Journey & Persistence** | `collector1` Join `CRY` + `LAB` (`BR-02 v2`) → `/board` Zero PII → `staff_crybaby` Call/Start/Complete → `GET /api/tickets/:id` Cloud SQL persistence |
-| `1:25 – 2:30` | **Business Rules (`F-05`, `F-06`, `F-09`)** | `CRY` Cancel → Re-join (`BR-01`) → Close `CRY` + `/board` closed badge + complete existing ticket → `LAB` pre-staged `>120s` Mark No-Show |
-| `2:30 – 3:25` | **Analytics (`F-08`) & Rejections (`409`/`403`)** | `staff_labubu` Analytics Tab (`noShowRate > 0`, daily `queueDate` totals) → stale `/series` join on closed `CRY` (`409 SERIES_CLOSED`) + Collector → `/api/staff/analytics` (`403 FORBIDDEN_ROLE`) |
-| `3:25 – 3:45` | **Closing** | สรุปความสมบูรณ์ 3 Sprints, QA/UAT summary และ Known Limitations (`G-07`, `TD-05`) |
-
----
-
-# Appendix 1: Complete Final Software Requirements Specification (SRS)
-
-## 1.1 Operational Context & Actors
-PopQueue เป็นระบบบริหารจัดการคิวเสมือนหน้าร้าน (On-site Virtual Waiting Queue) วันเดียวกัน สำหรับสถานีแกะกล่องสุ่ม Art Toy (Theme 9) ผู้ใช้งานแบ่งออกเป็น 3 บทบาท:
-1. **`COLLECTOR` (นักสะสม/ลูกค้า):** ดูรายการซีรีส์, รับบัตรคิว (สูงสุด 1 ใบต่อซีรีส์), ดูตั๋ว Active ตนเอง, กดยกเลิกคิว `WAITING` ของตนเอง (`F-05`), ดูรายละเอียด/ประวัติตั๋วตนเอง
-2. **`BOX_MASTER` (พนักงานประจำสถานี):** ดูคิวเฉพาะซีรีส์ที่รับผิดชอบ, Call Next (FIFO), Verify & Start Unboxing, Complete, ตัดสิทธิ์ No-Show `>=120s` (`F-06`), เปิด-ปิดซีรีส์ (`F-09`), ดูสถิติบริการประจำวัน (`F-08`)
-3. **`Public Viewer` (ผู้ชมบอร์ดหน้าร้าน):** ดูจอแสดงผลคิวสาธารณะหน้าร้าน (`/board`, `F-07`) โดยไม่ต้องเข้าสู่ระบบ
-
-## 1.2 Domain Assumptions (`A-01` – `A-07`)
-* **`A-01` (Timezone & Daily Reset):** `queueDate` คำนวณตามเวลาไทย `Asia/Bangkok (UTC+7)` เลขคิวเริ่มที่ 1 ใหม่ทุกเที่ยงคืนเวลาไทย ควบคุมด้วย Application Clock Injection (`Clock` / `FakeClock`)
-* **`A-02` (Payment-First Operational Flow):** ลูกค้าชำระเงินซื้อกล่องสุ่มที่แคชเชียร์หลักเรียบร้อยแล้วจึงมารับบัตรคิวแกะกล่อง กรณี `NO_SHOW` คือการเสียสิทธิ์คิวบริการรอบนั้น (สิทธิ์ในสินค้ายังอยู่และรับคิวใหม่ต่อท้ายแถวได้ตาม `DEC-02`)
-* **`A-03` (Counter Verification & Box Policy):** การกด `Verify & Start Unboxing` คือการยืนยันการปรากฏตัวจริงหน้าเคาน์เตอร์โดยดู `displayNumber` และ `userFullName` บนจอมือถือลูกค้า นโยบายหน้าร้านคือ **1 ตั๋ว = แกะ 1 กล่อง / 1 รอบบริการต่อซีรีส์**
-* **`A-04` (Seeded Accounts & Series):** ใช้บัญชี Seed 9 บัญชี (`collector1..6`, `staff_crybaby`, `staff_crybaby2`, `staff_labubu`) และซีรีส์ 3 รายการ (`CRY`, `LAB`, `SKP`) ไม่มีการสมัครสมาชิกเองหรือ Admin CRUD UI
-* **`A-05` (Short Polling):** การอัปเดตสถานะบน UI ทั้งหมดใช้ Short Polling ทุก 3 วินาที (ไม่ใช้ WebSocket/SSE)
-* **`A-06` (Stateless JWT & Token Revocation):** ยืนยันตัวตนด้วย Stateless JWT (`HS256`, 8 ชั่วโมง) เก็บใน `localStorage` และเพิกถอนข้ามอุปกรณ์ทันทีผ่าน `User.tokenVersion`
-* **`A-07` (Single-Day Store Operation):** ร้านเปิดเป็นรอบรายวัน ไม่มีสคริปต์ Auto-Cancel ข้ามคืน (กรณีหลงค้างบันทึกเป็น Known Limitation `G-07`)
-
-## 1.3 Explicit Exclusions
-* ไม่มีระบบจองคิวล่วงหน้าข้ามวัน (Same-day virtual queue เท่านั้น)
-* ไม่มีระบบชำระเงิน / Payment Gateway / การตรวจใบเสร็จดิจิทัล
-* ไม่มีการส่ง SMS, LINE, Push Notification หรือ WebSocket/SSE (ใช้ 3s Short Polling)
-* ไม่มี Auto No-Show หรือ Auto-Cancel Cron อัตโนมัติ (ใช้ Manual Trigger) และไม่มีระบบสมัครสมาชิกเอง/รีเซ็ตรหัสผ่าน
-
-## 1.4 Functional Requirements (`FR-01` – `FR-15`)
-* **`FR-01`:** ยืนยันตัวตนด้วย Username/Password (Bcrypt `>= 10`) และออก Stateless JWT พร้อม `tokenVersion`
-* **`FR-02`:** เพิกถอน Token ทันทีเมื่อ Logout ผ่านการเพิ่มค่า `tokenVersion` และคืนข้อมูลตัวตน/`assignedSeries` ผ่าน `/api/auth/me`
-* **`FR-03`:** แสดงรายการซีรีส์, สถานะเปิด-ปิด และจำนวนคิวรอปัจจุบันแบบสาธารณะ
-* **`FR-04`:** Collector กดรับบัตรคิวในซีรีส์ที่เปิดอยู่ ได้รับเลขคิวต่อเนื่องรายวัน เริ่มต้นที่ 1
-* **`FR-05`:** Collector ดูตั๋ว Active ตนเอง รองรับการถือคิวข้ามซีรีส์พร้อมกัน (Multi-Ticket Array + `waitingAhead` แยกซีรีส์)
-* **`FR-06`:** ดูรายละเอียดและประวัติ timestamps ของตั๋วตาม ID พร้อมบังคับ Ownership/Series Guard
-* **`FR-07`:** Box Master ดูรายการคิวเฉพาะซีรีส์ที่ได้รับมอบหมาย (`activeServing`, `waitingQueue`, `isActive`)
-* **`FR-08`:** Box Master กดเรียกคิวถัดไปตามลำดับ FIFO ด้วย Row Lock `LIMIT 1 FOR UPDATE SKIP LOCKED`
-* **`FR-09`:** Box Master ยืนยันตัวตนลูกค้าหน้าเคาน์เตอร์และเริ่มแกะกล่อง (`CALLED → UNBOXING`)
-* **`FR-10`:** Box Master ปิดจบการให้บริการเมื่อแกะกล่องเสร็จสิ้น (`UNBOXING → COMPLETED`)
-* **`FR-11` (`F-05`):** Collector กดยกเลิกตั๋ว `WAITING` ของตนเองได้ทันที ปลดล็อกโควตาให้จองใหม่ได้
-* **`FR-12` (`F-06`):** Box Master ตัดสิทธิ์ลูกค้าที่ไม่มาแสดงตัวภายใน 120 วินาที (Server-enforced + `serverNow` sync) ปลดล็อกพ้นจาก `STAFF_BUSY`
-* **`FR-13` (`F-07`):** จอบอร์ดสาธารณะหน้าร้าน (`/board`) แสดง Now Serving, Up Next (Max 5) และ Waiting Count แบบ Zero PII
-* **`FR-14` (`F-08`):** Box Master ดูสถิติบริการประจำวัน (จำนวนคิวแยกสถานะ, เวลารอเฉลี่ย, เวลาบริการเฉลี่ย, อัตรา No-Show) แยกตาม `queueDate` เฉพาะซีรีส์ที่ดูแล
-* **`FR-15` (`F-09`):** Box Master สลับสถานะเปิด-ปิดซีรีส์ที่ดูแล ตั๋วค้างเดิมยังคงให้บริการต่อได้จนจบ
-
-## 1.5 Business Rules (`BR-01` – `BR-09`)
-* **`BR-01`:** ออกเลขคิวต่อเนื่องรายวัน แยกตัวนับตาม `(seriesId, queueDate)` เวลาไทย ไม่ลดตัวนับและไม่นำเลขเดิมกลับมาใช้ซ้ำ
-* **`BR-02 v2`:** ลูกค้า 1 คนถือตั๋ว Active (`WAITING`/`CALLED`/`UNBOXING`) ได้สูงสุด 1 ใบต่อซีรีส์ แต่ถือข้ามซีรีส์พร้อมกันได้ บังคับด้วย Partial Unique Index `unique_active_ticket_user_series` (Migration `0003`)
-* **`BR-03`:** วงจรสถานะตั๋วคิวเป็นทิศทางเดียวไม่ย้อนกลับ (`WAITING → CALLED → UNBOXING → COMPLETED`, `WAITING → CANCELLED`, `CALLED → NO_SHOW`)
-* **`BR-04`:** Role-based access control ฝั่ง Backend (`403 FORBIDDEN_ROLE`)
-* **`BR-05`:** Box Master ดำเนินการได้เฉพาะซีรีส์ที่ตนได้รับมอบหมาย (`403 FORBIDDEN_SERIES`)
-* **`BR-06`:** Box Master 1 คนถือตั๋ว `CALLED` หรือ `UNBOXING` ได้สูงสุด 1 ใบพร้อมกัน บังคับด้วย `unique_active_staff_ticket` (`409 STAFF_BUSY`)
-* **`BR-07`:** การเปลี่ยนสถานะ `UNBOXING`, `COMPLETED`, `NO_SHOW` ทำได้เฉพาะ Box Master ผู้กด Call ตั๋วใบนั้น (`403 FORBIDDEN_NOT_HANDLER`)
-* **`BR-08`:** การตัดสิทธิ์ No-Show ต้องผ่านเงื่อนไข `clock.now() - ticket.calledAt >= 120s` ที่ Server เท่านั้น (`400 NO_SHOW_WINDOW_NOT_EXPIRED`)
-* **`BR-09`:** ซีรีส์ที่ปิด (`isActive = false`) ปฏิเสธคำขอรับบัตรคิวใหม่ด้วย `409 SERIES_CLOSED`
-
-## 1.6 Non-Functional Requirements (`NFR-01` – `NFR-07`)
-* **`NFR-01`:** รหัสผ่านแฮชด้วย Bcrypt cost `>= 10`
-* **`NFR-02`:** ทุก Protected Endpoint ปฏิเสธคำขอไม่ยืนยันตัวตน (`401`) และ Role/Scope/Ownership ผิด (`403`) โดยไม่ leak ข้อมูล และ Public Board ปลอด PII 100%
-* **`NFR-03`:** รองรับ 50 คำขอ Join พร้อมกันโดยได้เลขคิว `1..50` ต่อเนื่องไม่ซ้ำไม่ข้าม
-* **`NFR-04`:** รองรับ 10 คำขอจองซ้ำพร้อมกันในซีรีส์เดิม สำเร็จ 1 คำขอ อีก 9 คำขอถูกปฏิเสธด้วย `409 DUPLICATE_ACTIVE_QUEUE`
-* **`NFR-05`:** ข้อมูลตั๋วไม่สูญหายหลัง Database Container Restart หรือ Cloud Run Redeployment
-* **`NFR-06`:** Web UI และ Public Board รองรับ Responsive `375×667` ถึง `1920×1080` โดยไม่มี horizontal overflow
-* **`NFR-07`:** จำกัดคำขอ `POST /api/auth/login` ไม่เกิน 10 ครั้งต่อ 15 นาทีต่อ IP (`429 RATE_LIMIT_EXCEEDED` + `Retry-After`) โดยไม่จำกัด `/api/health` และ `/api/public/queue-board`
-
-## 1.7 Formal Engineering Decision Log (`DEC-01` – `DEC-07`)
-* **`DEC-01`:** Cancel vs Call-Next Race Loser — Cancel ชนะ → Staff ได้ `404 EMPTY_QUEUE`; Call-Next ชนะ → Collector ได้ `400 INVALID_STATE_TRANSITION`
-* **`DEC-02`:** Re-join หลัง No-Show — อนุญาตให้ Join ซีรีส์เดิมต่อท้ายแถวได้ทันที (`Approved by Team`)
-* **`DEC-03`:** Start-Unboxing หลัง >120s — หากยังไม่กด No-Show พนักงานยังกด Start-Unboxing ได้ตามปกติ
-* **`DEC-04`:** ซีรีส์ปิดบน `/board` — แสดงพร้อมป้าย `"ปิดรับคิวใหม่"` หากยังมีตั๋วค้าง; ซ่อนจากบอร์ดหากไม่มีตั๋วค้างเลย
-* **`DEC-05`:** Now Serving บน `/board` — รวมทั้ง `CALLED` และ `UNBOXING` เรียงตาม `calledAt ASC`
-* **`DEC-06`:** Reorder Sprint 3 Progress — พัฒนา `F-09` ใน D2 และปิด `F-08` + `S3-HARDEN` ใน D3
-* **`DEC-07`:** Cloud Run `--max-instances 1` — คุม Production Cloud Run ไว้ที่ 1 instance เพื่อให้ In-Memory Login Rate Limiter ทำงาน deterministic 100% (บันทึก Redis migration เป็น `TD-05`)
-
----
-
-# Appendix 2: Complete Feature Inventory & Acceptance Criteria Register
-
-## 2.1 Feature Inventory
-*(สอดคล้อง 1:1 กับตาราง Part A §1: ครอบคลุมครบ `F-01`..`F-09` และ `S3-HARDEN`)*
-
-## 2.2 Complete Acceptance Criteria Register (`AC-01` – `AC-47`, 83 Active ACs + `AC-40` Reserved = 84 Rows)
-
-| AC ID | Feature / Summary | Baseline Status (`v0.5.0-d2-rc`) | Final `v1.0.0-final` Status |
-| :---: | :--- | :---: | :---: |
-| **AC-01..AC-08** | `F-01` Auth Login, Validation, 401 Protection, Logout Revocation, `/me`, Bcrypt ≥10, Role Guard | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-09..AC-20** | `F-02` Series Discovery, Atomic FIFO Join, `BR-02 v2`, Closed Series `409`, 50 Concurrent, 10 Race, Midnight Reset, Monotonic, E2E, 375px Responsive | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-21..AC-33** | `F-03` Staff Queue View, FIFO Call Next, Empty `404`, Busy `409`, Series `403`, Start/Complete, State Machine `400`, Handler `403`, Role `403`, Concurrency `SKIP LOCKED`, Full E2E | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-34..AC-39** | `F-04` Multi-Ticket Array, `404 NO_ACTIVE_TICKET`, History Retrieval, Ownership `403`, Staff Scope `403`, Restart/Cloud Persistence | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-40** | *(Intentionally Reserved — `EV-A08`)* | `N/A` | `N/A` |
-| **AC-41.1..AC-41.11** | `F-05` Valid Cancel, Re-join, Monotonic Counter, Ownership `403`, Non-Waiting `400`, Call-Next Exclusion, Multi-Ticket Independence, Cancel Race, Auth/Role, Modal/Empty UI, 404/Double-Submit | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-42.1..AC-42.3** | `F-06` Premature No-Show `<120s`, 119s/120s/121s Boundary, `serverNow` ISO Sync | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-43.1..AC-43.10** | `F-06` No-Show Transition, Exit `STAFF_BUSY`, Handler `403`, Waiting Null-Guard `400`, No-Show Race, Re-join, Auth/Role, Staff Countdown UI, Collector `/my-ticket` Sync (`LIM-01` fix), Cross-Series `403`/`DEC-03`/Unit | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-44.1..AC-44.8** | `F-07` Public Access `200`, Zero PII, UpNext Max 5 (5/6/8), Integer Sorting, Closed Series Badge, Inactive Status Excluded, Responsive `1920/768/375`, 3s Polling/Degraded Banner/`DEC-04` | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-45.1** | `F-08` Accurate Daily Aggregation partitioned strictly by `queueDate` | `tested` (`96e7a91` — `TEST-45A`, `45D`) | `[TBD on v1.0.0-final]` |
-| **AC-45.2** | `F-08` Auth `401`, Collector `403 FORBIDDEN_ROLE`, Unassigned `seriesId` `403 FORBIDDEN_SERIES` | `tested` (`96e7a91` — `TEST-45B`, `TEST-04`) | `[TBD on v1.0.0-final]` |
-| **AC-45.3** | `F-08` Mathematical Precision (`avgWaitTimeSeconds`, `avgServiceTimeSeconds`, `noShowRate`; zero-div → `0`) | `tested` (`96e7a91` — `TEST-45A`, `45C`, `45D`) | `[TBD on v1.0.0-final]` |
-| **AC-45.4** | `F-08` Date & UUID Format Validation Rejection (`400 VALIDATION_ERROR`) | `tested` (`96e7a91` — `TEST-45E`) | `[TBD on v1.0.0-final]` |
-| **AC-46.1..AC-46.5** | `F-09` Authorized Toggle `200`, Closed Join `409`, Auth/Role/Validation/404/Series `403`, Existing Ticket Continuity, Idempotency & Re-open | `accepted` (`088dea7`) | `[TBD on v1.0.0-final]` |
-| **AC-47.1** | `S3-HARDEN` 11th Login from same IP → `429 RATE_LIMIT_EXCEEDED` (exact message) + `Retry-After` + resets after window | `tested` (`8040b16` — `TEST-47A`, `TEST-47B`, `TEST-ENV`) | `[TBD on v1.0.0-final]` |
-| **AC-47.2** | `S3-HARDEN` Multi-Hop `X-Forwarded-For` Anti-Spoofing & IP Isolation under `trust proxy = 1` | `tested` (`8040b16` — `TEST-47D`) | `[TBD on v1.0.0-final]` |
-| **AC-47.3** | `S3-HARDEN` `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` Exempt from Login Rate Limiter | `tested` (`8040b16` — `TEST-47C`) | `[TBD on v1.0.0-final]` |
-
----
-
-# Appendix 3: Complete Final System-Level Software Design Specification (SDS)
-
-## 3.1 Technology Stack & Architecture
-* **Frontend:** React 18 + Vite + TypeScript + Native CSS Variables (Responsive `375px`–`1920×1080`, 3s Short Polling, Offset-based `serverNow` Clock Sync)
-* **Backend:** Node.js 24 (`node:24-alpine`) + Express + TypeScript (Layered Route → Controller → Service → Prisma, Zod Validation, `Clock`/`FakeClock` Injection, `express-rate-limit` on `/api/auth/login`)
-* **Database & ORM:** PostgreSQL 16 + Prisma ORM (Partial Unique Indexes, Raw SQL Atomic Monotonic Counter, `FOR UPDATE SKIP LOCKED` Row Locking)
-* **Cloud Infrastructure:** Google Cloud Run (`popqueue`, `--max-instances 1`, `--min-instances 0`, Port `3000`) + Google Cloud SQL (`popqueue-pg`, PostgreSQL 16) + Cloud Run Job (`popqueue-migrate`) + GCP Secret Manager + GitHub Actions Keyless OIDC WIF CI/CD
-
-## 3.2 System Envelope Conventions & System-Wide Constants
-* **Success Envelope (200/201):** `{ "data": { ... } }`
-* **Error Envelope (4xx/5xx):** `{ "error": { "code": "STRING_ERROR_CODE", "message": "...", "statusCode": 400, "details": {} } }`
-* **Constants:** `UP_NEXT_LIMIT = 5`, `NO_SHOW_SECONDS = 120`, `RATE_LIMIT_WINDOW_MS = 900000`, `RATE_LIMIT_MAX = 10`, `TRUST_PROXY_HOPS = 1`
-
-## 3.3 UI Route Map
-| Route | Component / File | Role | Key Behavior |
-| :--- | :--- | :---: | :--- |
-| `/login` | `client/src/pages/LoginPage.tsx` | Public | Login (`username`/`password`) → role-based redirect |
-| `/series` | `client/src/pages/SeriesPage.tsx` | `COLLECTOR` | Series catalog, `waitingCount`, Join Queue (closed button disabled + backend `409`) |
-| `/my-ticket` | `client/src/pages/MyTicketPage.tsx` | `COLLECTOR` | Multi-series active cards, 3s polling, `serverNow` countdown (`F-06`), Cancel modal & clean empty state (`F-05`) |
-| `/staff/counter` | `client/src/pages/StaffCounterPage.tsx` | `BOX_MASTER` | Assigned-series Counter tab (Call/Start/Complete/120s No-Show/Series Toggle `F-09`) + **Daily Analytics Tab (`F-08`)** |
-| `/board` | `client/src/pages/BoardPage.tsx` | Public | Kiosk-style Public Queue Board (Now Serving, Up Next max 5, 3s polling, Error banner, Closed badge `F-07`) |
-| `/forbidden` | `client/src/pages/ForbiddenPage.tsx` | All | 403 unauthorized route screen |
-
-## 3.4 Complete Role & Permission Matrix (All 19 Endpoints)
-| Method & Path | Auth Middleware | Allowed Role | Ownership / Scope / Guard | Rejection Codes |
-| :--- | :---: | :---: | :--- | :--- |
-| `GET /api/health`, `/api/v1/health` | None | Public | Rate-limit exempt | None |
-| `GET /api/ready` | None | Public | DB ping `SELECT 1`; rate-limit exempt | `503` |
-| `POST /api/auth/login` | Login Rate Limiter | Public | Bcrypt verification + 10 req / 15m / IP (`S3-HARDEN`) | `400`, `401`, `429 RATE_LIMIT_EXCEEDED` |
-| `POST /api/auth/logout` | `authenticateToken` | All | `tokenVersion++` | `401` |
-| `GET /api/auth/me` | `authenticateToken` | All | Self profile + `assignedSeries` | `401` |
-| `GET /api/series` | None | Public | Active/inactive series + `waitingCount` | None |
-| `GET /api/public/queue-board` *(F-07)* | None | Public | Prisma `select` Zero PII; rate-limit exempt | None |
-| `POST /api/tickets/join` | `authenticateToken` | `COLLECTOR` | Active series + `BR-02 v2` 1/series | `400`, `401`, `403`, `404`, `409` |
-| `GET /api/tickets/my-ticket` | `authenticateToken` | `COLLECTOR` | Self active tickets (`userId`) + `serverNow` | `401`, `403`, `404 NO_ACTIVE_TICKET` |
-| `GET /api/tickets/:id` | `authenticateToken` | All | Owner (Collector) or Assigned Series (Staff) | `400`, `401`, `403`, `404` |
-| `POST /api/tickets/:id/cancel` *(F-05)* | `authenticateToken` | `COLLECTOR` | Ownership precedence before state (`WAITING`) | `400`, `401`, `403`, `404` |
-| `GET /api/staff/tickets` | `authenticateToken` | `BOX_MASTER` | Assigned series + `isActive` + `serverNow` | `401`, `403` |
-| `POST /api/staff/call-next` | `authenticateToken` | `BOX_MASTER` | Assigned series + Single serving (`SKIP LOCKED`) | `400`, `401`, `403`, `404`, `409` |
-| `POST /api/staff/tickets/:id/start-unboxing` | `authenticateToken` | `BOX_MASTER` | Assigned series + Handler exclusive | `400`, `401`, `403`, `404` |
-| `POST /api/staff/tickets/:id/complete` | `authenticateToken` | `BOX_MASTER` | Assigned series + Handler exclusive | `400`, `401`, `403`, `404` |
-| `POST /api/staff/tickets/:id/no-show` *(F-06)* | `authenticateToken` | `BOX_MASTER` | Assigned series + Handler + `Δt >= 120s` | `400`, `401`, `403`, `404` |
-| `PATCH /api/staff/series/:id/status` *(F-09)* | `authenticateToken` | `BOX_MASTER` | Assigned series + boolean body + idempotent | `400`, `401`, `403`, `404` |
-| `GET /api/staff/analytics` *(F-08)* | `authenticateToken` | `BOX_MASTER` | Assigned series + `queueDate` partition | `400`, `401`, `403` |
-
-## 3.5 Environment Variables Register
-* `NODE_ENV` (`development`/`test`/`production`), `PORT` (`3000` container / `4000` local), `TZ` (`Asia/Bangkok`), `GIT_SHA` (40-char SHA), `VITE_APP_VERSION` (`v1.0.0-final`), `DATABASE_URL`, `DATABASE_URL_TEST`, `JWT_SECRET` (`>= 32 chars`), `JWT_EXPIRES_IN` (`8h`), `CORS_ORIGIN`, `BCRYPT_COST` (`10`), `SEED_COLLECTOR_PASSWORD`, `SEED_STAFF_PASSWORD`, `RATE_LIMIT_WINDOW_MS` (`900000`), `RATE_LIMIT_MAX` (`10`), `TRUST_PROXY_HOPS` (`1`), `CLIENT_DIST_DIR`.
-
-## 3.6 Database Models & Concurrency Predicates (`server/prisma/schema.prisma`)
-* Models: `User` (`Role`: `COLLECTOR | BOX_MASTER`, `tokenVersion`), `Series` (`code`, `name`, `isActive`), `StaffSeriesAssignment`, `QueueCounter` (`@@unique([seriesId, queueDate])`), `QueueTicket` (`TicketStatus`: `WAITING | CALLED | UNBOXING | COMPLETED | CANCELLED | NO_SHOW`, `forfeitedAt`).
-* Partial Unique Indexes:
-  ```sql
-  -- Migration 0003 (BR-02 v2): 1 active ticket per collector per series (excludes COMPLETED, CANCELLED, NO_SHOW)
-  CREATE UNIQUE INDEX unique_active_ticket_user_series ON "QueueTicket"("userId", "seriesId")
-  WHERE status IN ('WAITING','CALLED','UNBOXING');
-
-  -- Migration 0002 (BR-06): 1 active serving ticket per Box Master (excludes COMPLETED, CANCELLED, NO_SHOW)
-  CREATE UNIQUE INDEX unique_active_staff_ticket ON "QueueTicket"("handledByStaffId")
-  WHERE status IN ('CALLED','UNBOXING');
-  ```
-* Atomic Monotonic Numbering SQL: `INSERT INTO "QueueCounter" ... ON CONFLICT ("seriesId", "queueDate") DO UPDATE SET "lastNumber" = "QueueCounter"."lastNumber" + 1 RETURNING "lastNumber"`.
-
-## 3.7 Cloud Deployment Architecture
-```text
-[GitHub Actions CI/CD (Keyless OIDC WIF)]
-       │
-       ├──► [Multi-Stage Docker Build: node:24-alpine (GIT_SHA + APP_VERSION)] ──► [Artifact Registry @sha256]
-       ├──► [Cloud Run Job: popqueue-migrate] ───────────────────────────────────► [Cloud SQL PostgreSQL 16 (popqueue-pg)]
-       └──► [Cloud Run Service: popqueue (Port 3000, min=0, max=1)] ─────────────► [Express API + Static Vite SPA]
+// 4. ดึงข้อมูลตั๋ว CRY-005 ที่เสร็จสิ้นแล้วจาก Cloud SQL (GET /api/tickets/360fc417-fe88-48b9-a79b-364aab60238b -> HTTP 200)
+{"data":{"id":"360fc417-fe88-48b9-a79b-364aab60238b","displayNumber":"CRY-005","status":"COMPLETED","series":{"id":"c15d6745-97aa-4784-a38a-da06c09817be","code":"CRY","name":"Crybaby Sunset Concert"},"createdAt":"2026-12-12T05:42:15.547Z","calledAt":"2026-12-12T05:42:16.285Z","startedAt":"2026-12-12T05:42:17.294Z","completedAt":"2026-12-12T05:42:17.425Z"}}
 ```
 
 ---
 
-# Appendix 4: All Feature Contracts with AC & STS (`F-01`..`F-09` & `S3-HARDEN`)
+### กรณีสาธิตที่ 2 การยกเลิกคิวด้วยตนเอง การรับคิวใหม่แบบเลขไม่ย้อนกลับ และการป้องกันสิทธิ์เจ้าของ
 
-> ส่วนนี้รวบรวม Feature Contracts พร้อม Acceptance Criteria (AC) และ Software Test Specification (STS) ครบทั้ง 3 Sprints (`F-01..F-04` อัปเดตตาม Lab 6 `#47` & Lab 7 `BR-02 v2`, `F-05..F-07` Sprint 2, และ `F-08`, `F-09`, `S3-HARDEN` Sprint 3) ไว้ในเอกสารเล่มเดียวกันตามเกณฑ์ Rubric Part C
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-05, FR-11, BR-01, AC-41.1 ถึง AC-41.4, AC-41.10 และ AC-37
+* **ผู้ใช้งานที่ทดสอบ:** ลูกค้า `collector1` และ `collector2`
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** ลูกค้า `collector1` ถือตั๋วสถานะ `WAITING` ในซีรีส์ `CRY`
+* **ขั้นตอนการสาธิต:**
+  1. กดปุ่มยกเลิกคิวบนหน้า `/my-ticket` ตรวจสอบหน้าต่างยืนยัน แล้วกดยืนยันการยกเลิก
+  2. ตรวจสอบว่าหน้าจอเข้าสู่สถานะว่างสะอาดตาและ API คืนรหัส 404 `NO_ACTIVE_TICKET`
+  3. ลูกค้ากดรับคิว `CRY` ใหม่อีกครั้งเพื่อยืนยันว่าโควตาถูกปลดทันทีและเลขคิวเดินหน้าต่อไม่ใช้เลขเดิมซ้ำ
+  4. ลูกค้า `collector2` ทดลองเรียกดูตั๋วของ `collector1` ผ่าน API โดยตรง
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข ตั๋วเปลี่ยนสถานะเป็น `CANCELLED` พร้อมเวลา `forfeitedAt` ระบบปลดโควตาให้รับคิวใหม่ได้ทันทีโดยเลขคิวเพิ่มจาก `CRY-007` เป็น `CRY-008` ในรอบ API และจาก `CRY-002` เป็น `CRY-003` ในรอบ UI และคำขอข้ามบัญชีถูกปฏิเสธด้วยรหัส 403 `FORBIDDEN_OWNERSHIP` โดยไม่รั่วไหลข้อมูลใดๆ
 
----
+![รูปที่ 3](./evidence/03-cancel-modal-f05.jpg)
 
-## 4.1 Feature Contract: `F-01` — Authentication & Role Identity (Sprint 1 + Lab 6 `#47`)
-* **Scope & Linked Requirements:** `FR-01`, `FR-02`, `BR-04`, `NFR-01`, `NFR-02`. Seeded accounts login via `username`/`password` (Bcrypt `>=10`), stateless 8h HS256 JWT (`sub`, `role`, `tokenVersion`), immediate revocation on logout (`tokenVersion++`), and `/api/auth/me` profile + `assignedSeries`. *(Rate limit added in `S3-HARDEN`.)*
-* **Endpoints:**
-  * `POST /api/auth/login` → `200 { data: { token, user: { id, username, role, fullName } } }` | Errors: `400 VALIDATION_ERROR` *(incl. missing password — Lab 6 `#47`)*, `401 INVALID_CREDENTIALS` *(identical for wrong password & unknown username)*, `429 RATE_LIMIT_EXCEEDED` *(S3)*
-  * `POST /api/auth/logout` (Bearer) → `200 { data: { success: true } }` | `401 UNAUTHENTICATED`
-  * `GET /api/auth/me` (Bearer) → `200 { data: { id, username, fullName, role, assignedSeries } }` | `401 UNAUTHENTICATED`
-* **Data & UI:** `User`, `StaffSeriesAssignment` (Migration `0001_init`); `/login` form + header Logout button clearing `localStorage`.
-* **AC & STS Summary (`AC-01..AC-08` / `TEST-01..TEST-08U`):**
-  | Test ID | AC | Level | Actual Test File | Verification Summary |
-  | :---: | :---: | :---: | :--- | :--- |
-  | `TEST-01` | `AC-01` | Integration | `server/tests/api/auth.test.ts` | Valid Collector & Box Master login → `200`, JWT `sub` & `role` match seed |
-  | `TEST-02` | `AC-02` | Integration | `server/tests/api/auth.test.ts` | Wrong password & unknown user return identical `401 INVALID_CREDENTIALS` |
-  | `TEST-03` | `AC-03` | Integration | `server/tests/api/auth.test.ts`, `unit/login-schema.test.ts` | Empty/missing `username`/`password` & malformed JSON → `400 VALIDATION_ERROR` (`DEF-02` `#47`) |
-  | `TEST-04` | `AC-04` | Security | `server/tests/security/unauthenticated.test.ts` | Parameterized across all `protectedRoutes` (missing/garbage/tampered/expired/`alg:none`/`HS512`) → `401 UNAUTHENTICATED` |
-  | `TEST-05` | `AC-05` | Integration | `server/tests/api/auth.test.ts` | Logout increments `tokenVersion` → old JWT rejected `401`; re-login succeeds `200` |
-  | `TEST-06` | `AC-06` | Integration | `server/tests/api/auth.test.ts` | `/me` returns exact `assignedSeries` (`CRY`, `LAB`, `[]`) |
-  | `TEST-07` | `AC-07` | Security | `server/tests/security/password-hash.test.ts` | All seeded DB `passwordHash` match Bcrypt cost `>= 10` |
-  | `TEST-08U` | `AC-08` | Unit | `server/tests/unit/role-guard.test.ts` | `requireRole(['BOX_MASTER'])`: allows `BOX_MASTER`, rejects `COLLECTOR` (`403`) & missing `req.user` (`401`) |
+**รูปที่ 3:** หน้าต่างยืนยันการยกเลิกบัตรคิวของลูกค้าในฟีเจอร์ F-05 บนระบบจริงเวอร์ชัน `84016cc`
 
----
+```json
+// 1. ลูกค้า collector1 ยกเลิกตั๋ว CRY-007 (POST /api/tickets/3eb21a28-a03b-40ff-a9e9-496d826ac943/cancel -> HTTP 200)
+{"data":{"id":"3eb21a28-a03b-40ff-a9e9-496d826ac943","seriesId":"c15d6745-97aa-4784-a38a-da06c09817be","displayNumber":"CRY-007","status":"CANCELLED","forfeitedAt":"2026-12-12T05:42:18.914Z"}}
 
-## 4.2 Feature Contract: `F-02` — Queue Discovery & Safe Joining (Sprint 1 + Lab 7 `BR-02 v2` `#52`)
-* **Scope & Linked Requirements:** `FR-03`, `FR-04`, `BR-01`, `BR-02 v2`, `BR-04`, `BR-09`, `NFR-03`, `NFR-04`, `NFR-06`. Public series catalog + Collector atomic daily monotonic queue joining with per-series single active ticket (`unique_active_ticket_user_series`, Migration `0003` zero-gap).
-* **Endpoints:**
-  * `GET /api/series` (Public) → `200 { data: [{ id, code, name, isActive, waitingCount }] }`
-  * `POST /api/tickets/join` (Bearer `COLLECTOR`, `{ seriesId }`) → `201 { data: { ticketId, displayNumber, queueNumber, queueDate, status: "WAITING", seriesName, createdAt } }` | Errors: `400`, `401`, `403 FORBIDDEN_ROLE`, `404`, `409 DUPLICATE_ACTIVE_QUEUE`, `409 SERIES_CLOSED`
-* **AC & STS Summary (`AC-09..AC-20` / `TEST-09..TEST-20`):**
-  | Test ID | AC | Level | Actual Test File | Verification Summary |
-  | :---: | :---: | :---: | :--- | :--- |
-  | `TEST-09` | `AC-09` | Integration | `server/tests/api/series.test.ts` | Public `/api/series` returns `CRY`/`LAB`/`SKP` + accurate `waitingCount` |
-  | `TEST-10` | `AC-10` | Integration | `server/tests/api/join.test.ts` | Valid join → `201 CRY-001 WAITING`, DB row matches JWT `userId` |
-  | `TEST-11` | `AC-11` | Integration | `server/tests/api/join.test.ts` | Same-series duplicate → `409 DUPLICATE_ACTIVE_QUEUE` (counter unchanged); cross-series `LAB` → `201 LAB-001` (`BR-02 v2`) |
-  | `TEST-12` | `AC-12` | Integration | `server/tests/api/join.test.ts` | Closed series `SKP` → `409 SERIES_CLOSED`, 0 rows created |
-  | `TEST-13` | `AC-13` | Integration | `server/tests/api/join.test.ts` | Unknown UUID → `404`; invalid/missing `seriesId` → `400 VALIDATION_ERROR` |
-  | `TEST-14` | `AC-14` | Security | `server/tests/api/join.test.ts` | Box Master → `403 FORBIDDEN_ROLE`; unauthenticated → `401` |
-  | `TEST-15` | `AC-15` | Concurrency | `server/tests/concurrency/numbering.test.ts` | 50 simultaneous distinct joins → 50 × `201`, contiguous `1..50`, 0 duplicates |
-  | `TEST-16` | `AC-16` | Concurrency | `server/tests/concurrency/duplicate.test.ts` | 10 same-series concurrent joins → 1 × `201` + 9 × `409` (`lastNumber=1`); 2 cross-series concurrent joins → 2 × `201` |
-  | `TEST-17/17U` | `AC-17` | Unit/Int | `unit/queue-date.test.ts`, `concurrency/numbering.test.ts` | `Asia/Bangkok` midnight boundary resets `queueNumber` to `1` on new `queueDate` |
-  | `TEST-18` | `AC-18` | Integration | `server/tests/concurrency/numbering.test.ts` | Completed `CRY-001` never reused; next join gets `CRY-002` |
-  | `TEST-19` | `AC-19` | E2E | `e2e/join-queue.spec.ts` | Join `CRY` + cross-series `LAB` both display on `/my-ticket`; duplicate join shows `DUPLICATE_ACTIVE_QUEUE` |
-  | `TEST-20` | `AC-20` | E2E | `e2e/responsive.spec.ts` | `375×667` zero horizontal overflow across `/login`, `/series`, `/my-ticket`, `/staff/counter` |
+// 2. ตรวจสอบตั๋วคงเหลือหลังยกเลิกใบสุดท้าย (GET /api/tickets/my-ticket -> HTTP 404)
+{"error":{"message":"No active queue ticket found","statusCode":404,"code":"NO_ACTIVE_TICKET"}}
+
+// 3. รับคิว CRY ใหม่ทันที ได้เลข CRY-008 ไม่ใช้เลขเดิมซ้ำ (POST /api/tickets/join -> HTTP 201)
+{"data":{"ticketId":"9a3168f4-81cd-471c-8d27-f5607fe27459","seriesName":"Crybaby Sunset Concert","queueNumber":8,"status":"WAITING","createdAt":"2026-12-12T05:42:19.348Z","queueDate":"2026-12-12","displayNumber":"CRY-008"}}
+
+// 4. ยกเลิกตั๋ว CRY-008 เพื่อล้างสถานะคิวหลังจบเคส (POST /api/tickets/9a3168f4-.../cancel -> HTTP 200)
+{"data":{"id":"9a3168f4-81cd-471c-8d27-f5607fe27459","seriesId":"c15d6745-97aa-4784-a38a-da06c09817be","displayNumber":"CRY-008","status":"CANCELLED","forfeitedAt":"2026-12-12T05:42:19.507Z"}}
+
+// 5. ลูกค้า collector2 พยายามดูตั๋วของ collector1 (GET /api/tickets/360fc417-... -> HTTP 403)
+{"error":{"message":"Forbidden: You do not have permission to view this ticket","statusCode":403,"code":"FORBIDDEN_OWNERSHIP"}}
+```
 
 ---
 
-## 4.3 Feature Contract: `F-03` — Box Master Service Counter (Sprint 1)
-* **Scope & Linked Requirements:** `FR-07..FR-10`, `BR-03..BR-07`. Assigned-series queue list, FIFO `call-next` with `FOR UPDATE SKIP LOCKED` + `unique_active_staff_ticket` (`STAFF_BUSY`), handler-only `start-unboxing` (`CALLED → UNBOXING`) and `complete` (`UNBOXING → COMPLETED`).
-* **Endpoints:** `GET /api/staff/tickets`, `POST /api/staff/call-next`, `POST /api/staff/tickets/:id/start-unboxing`, `POST /api/staff/tickets/:id/complete` *(all `BOX_MASTER` only; extended with `serverNow` in `F-06` and `isActive` in `F-09`)*.
-* **Deterministic Error Order on Transitions:** `401` → `403 FORBIDDEN_ROLE` → `400 VALIDATION_ERROR` → `404 RESOURCE_NOT_FOUND` → `403 FORBIDDEN_SERIES` → `403 FORBIDDEN_NOT_HANDLER` (`handledByStaffId !== null && !== staffId`) → `400 INVALID_STATE_TRANSITION`.
-* **AC & STS Summary (`AC-21..AC-33` / `TEST-21..TEST-33`):**
-  | Test ID | AC | Level | Actual Test File | Verification Summary |
-  | :---: | :---: | :---: | :--- | :--- |
-  | `TEST-21` | `AC-21` | Integration | `server/tests/api/staff-tickets.test.ts` | Series-isolated queue view (`CRY` vs `LAB`) + `isActive` & `serverNow` |
-  | `TEST-22..25` | `AC-22..25` | Integration | `server/tests/api/call-next.test.ts` | FIFO call-next `200`, empty `404 EMPTY_QUEUE`, busy `409 STAFF_BUSY`, cross-series `403 FORBIDDEN_SERIES` |
-  | `TEST-26..30` | `AC-26..30` | Integration/Unit | `api/staff-transition.test.ts`, `unit/state-machine.test.ts` | `start-unboxing` `200`, `complete` `200` → next call succeeds, invalid transitions `400` + `canTransition()` unit table (`TEST-28U`), cross-series `403`, non-handler `403 FORBIDDEN_NOT_HANDLER` |
-  | `TEST-31` | `AC-31` | Security | `server/tests/api/staff-tickets.test.ts`, `call-next.test.ts`, `staff-transition.test.ts` | Collector rejected with `403 FORBIDDEN_ROLE` on all staff endpoints |
-  | `TEST-32a/b` | `AC-32` | Concurrency | `server/tests/concurrency/call-next-concurrency.test.ts` | 2 staff concurrent call-next get distinct tickets (`SKIP LOCKED`); 1 staff 5x concurrent → 1 `200` + 4 `409 STAFF_BUSY` |
-  | `TEST-33` | `AC-33` | E2E | `e2e/full-journey.spec.ts` | Full 2-browser Collector + Staff live polling journey + `GET /api/tickets/:id` completion verification |
+### กรณีสาธิตที่ 3 การตัดสิทธิ์ไม่มาแสดงตัวครบ 120 วินาทีฝั่งเซิร์ฟเวอร์และการซิงก์เวลานับถอยหลัง
+
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-06, FR-12, BR-08, AC-42.1 ถึง AC-42.3, AC-43.1, AC-43.2, AC-43.9 และงานแก้ไข LIM-01
+* **ผู้ใช้งานที่ทดสอบ:** ลูกค้าและพนักงาน `staff_labubu`
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** ลูกค้ารับคิวซีรีส์ `LAB` ได้หมายเลข `LAB-004` และพนักงาน `staff_labubu` เรียกคิวเข้าสู่สถานะ `CALLED` พร้อมรับค่าเวลา `serverNow`
+* **ขั้นตอนการสาธิต:**
+  1. รีเฟรชหน้าเว็บ `/my-ticket` ของลูกค้าระหว่างกำลังนับถอยหลัง 120 วินาทีเพื่อตรวจสอบการซิงก์เวลา
+  2. พนักงานส่งคำขอตัดสิทธิ์ `no-show` ก่อนครบ 120 วินาที
+  3. รอให้เวลาจริงผ่านไป 135.4 วินาที แล้วส่งคำขอ `no-show` อีกครั้ง จากนั้นเรียกคิวถัดไปเพื่อยืนยันว่าพนักงานหลุดจากสถานะ `STAFF_BUSY`
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข หลังรีเฟรชหน้าจอ ตัวนับเวลาเดินต่อที่ `01:41` โดยไม่รีเซ็ตกลับเป็น `02:00` คำขอก่อนครบกำหนดถูกปฏิเสธด้วยรหัส 400 `NO_SHOW_WINDOW_NOT_EXPIRED` พร้อมจำนวนวินาทีคงเหลือ และเมื่อครบกำหนดคำขอสำเร็จด้วยรหัส 200 `NO_SHOW` โดยการเรียกคิวถัดไปคืนรหัส 404 `EMPTY_QUEUE` แทนที่จะติด `409 STAFF_BUSY`
+
+![รูปที่ 4](./evidence/04-timer-after-reload-f06.jpg)
+
+**รูปที่ 4:** หน้า `/my-ticket` หลังกดรีเฟรชระหว่างสถานะ CALLED ตัวนับถอยหลังเดินต่อที่ `01:41` ด้วยค่า `serverNow` ไม่รีเซ็ตกลับเป็น `02:00`
+
+```json
+// 1. พนักงานเรียกคิว LAB-004 พร้อมส่งเวลาเซิร์ฟเวอร์ (POST /api/staff/call-next -> HTTP 200)
+{"data":{"ticketId":"807cbd62-5eaf-4167-ac6d-27515233026a","displayNumber":"LAB-004","status":"CALLED","calledAt":"2026-12-12T06:12:22.441Z","serverNow":"2026-12-12T06:12:22.441Z","handledByStaffId":"2522f09f-56e8-415f-8003-964ac27b34cd"}}
+
+// 2. กดตัดสิทธิ์ก่อนครบ 120 วินาที ถูกปฏิเสธฝั่งเซิร์ฟเวอร์ (POST /api/staff/tickets/807cbd62-.../no-show -> HTTP 400)
+{"error":{"statusCode":400,"code":"NO_SHOW_WINDOW_NOT_EXPIRED","message":"No-show window has not expired yet","details":{"remainingSeconds":120}}}
+
+// 3. กดตัดสิทธิ์หลังผ่านไปจริง 135.4 วินาที สำเร็จ (POST /api/staff/tickets/807cbd62-.../no-show -> HTTP 200)
+{"data":{"id":"807cbd62-5eaf-4167-ac6d-27515233026a","displayNumber":"LAB-004","status":"NO_SHOW","forfeitedAt":"2026-12-12T06:14:37.875Z"}}
+
+// 4. เรียกคิวถัดไปทันที คืนค่า 404 EMPTY_QUEUE แสดงว่าพนักงานหลุดจากสถานะ STAFF_BUSY แล้ว
+{"error":{"statusCode":404,"code":"EMPTY_QUEUE","message":"No waiting tickets available in this series"}}
+```
 
 ---
 
-## 4.4 Feature Contract: `F-04` — Ticket Inspection, Ownership & Persistence (Sprint 1 + Lab 7)
-* **Scope & Linked Requirements:** `FR-05`, `FR-06`, `BR-04`, `NFR-02`, `NFR-05`. Multi-ticket `/my-ticket` (`data.tickets` sorted `createdAt ASC, id ASC` + `data.ticket` alias + `serverNow`), `GET /api/tickets/:id` ownership/series-isolated detail & completed history retrieval, and database restart persistence.
-* **AC & STS Summary (`AC-34..AC-39` / `TEST-34..TEST-39`):**
-  | Test ID | AC | Level | Actual Test File | Verification Summary |
-  | :---: | :---: | :---: | :--- | :--- |
-  | `TEST-34` | `AC-34` | Integration | `server/tests/api/my-ticket.test.ts` | Multi-series `data.tickets` + independent `waitingAhead` + `data.ticket` alias |
-  | `TEST-35` | `AC-35` | Integration | `server/tests/api/my-ticket.test.ts` | No active ticket / completed → `404 NO_ACTIVE_TICKET`; Box Master → `403 FORBIDDEN_ROLE` |
-  | `TEST-36` | `AC-36` | Integration | `server/tests/api/ticket-detail.test.ts` | Owner fetches `COMPLETED` ticket with all 4 timestamps (`createdAt..completedAt`) |
-  | `TEST-37` | `AC-37` | Security | `server/tests/api/ticket-security.test.ts` | Foreign collector → `403 FORBIDDEN_OWNERSHIP` with zero metadata leak |
-  | `TEST-38` | `AC-38` | Security | `server/tests/api/ticket-security.test.ts` | Assigned staff `200` (with `userFullName`), foreign staff `403 FORBIDDEN_SERIES`, missing `404`, bad UUID `400` |
-  | `TEST-39` | `AC-39` | Infra | `scripts/test-persistence.mjs` | `docker compose restart db` preserves `WAITING`/`CALLED`/`COMPLETED` tickets & next join gets `CRY-004` |
+### กรณีสาธิตที่ 4 บอร์ดแสดงคิวสาธารณะหน้าร้านแบบไม่ต้องเข้าสู่ระบบและปลอดข้อมูลส่วนบุคคล
+
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-07, FR-13, NFR-02, NFR-06 และ AC-44.1 ถึง AC-44.8
+* **ผู้ใช้งานที่ทดสอบ:** ผู้ชมสาธารณะที่ไม่ได้เข้าสู่ระบบ
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** มีตั๋วที่กำลังเรียกคือ `CRY-005` และตั๋วที่รอคิวคือ `CRY-006`
+* **ขั้นตอนการสาธิต:** เปิดหน้า `/board` โดยไม่ล็อกอิน บนขนาดหน้าจอทีวี 1920x1080 และจอมือถือ 375x667 พร้อมตรวจโครงสร้าง JSON จาก `GET /api/public/queue-board`
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข หน้าจอบอร์ดโหลดได้โดยไม่บังคับล็อกอิน อัปเดตข้อมูลเองทุก 3 วินาที ไม่มีการล้นขอบแนวนอนทั้งจอทีวีและมือถือ และ JSON ไม่มีฟิลด์ข้อมูลส่วนบุคคลใดๆ เช่น `username`, `userId`, `fullName`, `email` หรือ `handledByStaffId`
+
+![รูปที่ 5](./evidence/05-board-desktop-1920-f07.jpg)
+
+**รูปที่ 5:** หน้าบอร์ดแสดงคิวสาธารณะ `/board` บนหน้าจอความละเอียด 1920x1080 แบบไม่เข้าสู่ระบบ ปลอดข้อมูลส่วนบุคคลและไม่มีการล้นขอบ
+
+```json
+// เรียกดูข้อมูลบอร์ดสาธารณะโดยไม่แนบ Token (GET /api/public/queue-board -> HTTP 200)
+{"data":{"timestamp":"2026-12-12T05:42:16.526Z","boards":[{"seriesCode":"CRY","seriesName":"Crybaby Sunset Concert","isActive":true,"nowServing":[{"status":"CALLED","displayNumber":"CRY-005"}],"upNext":[{"displayNumber":"CRY-006","queueNumber":6}],"waitingCount":1},{"seriesCode":"LAB","seriesName":"Labubu Macaron","isActive":true,"nowServing":[],"upNext":[],"waitingCount":0}]}}
+```
 
 ---
 
-## 4.5 Feature Contract: `F-05` — Queue Cancellation (Sprint 2 — Accepted `v0.4.0-sprint2` / `v0.5.0-d2-rc`)
-* **Scope & Linked Requirements:** `FR-11`, `BR-01`, `BR-02 v2`, `BR-03`, `BR-04`. Collector cancels own `WAITING` ticket via atomic `updateMany` setting `CANCELLED` + `forfeitedAt = clock.now()`, immediately releasing quota while keeping `QueueCounter` monotonic.
-* **Endpoint:** `POST /api/tickets/:id/cancel` (Bearer `COLLECTOR`) → `200 { data: { id, seriesId, displayNumber, status: "CANCELLED", forfeitedAt } }`
-* **Error Order (`DEC-01` & Ownership Precedence):** `401` → `403 FORBIDDEN_ROLE` → `400 VALIDATION_ERROR` → `404 RESOURCE_NOT_FOUND` → `403 FORBIDDEN_OWNERSHIP` *(before state check, zero leak)* → `400 INVALID_STATE_TRANSITION`.
-* **UI (`/my-ticket`):** Cancel button on `WAITING` cards, confirmation modal with double-submit disabled guard, success toast, clean empty state on `404 NO_ACTIVE_TICKET` (no red error alert).
-* **AC & STS (`AC-41.1..41.11` / `TEST-41A..41L`):** `server/tests/api/cancel.test.ts`, `server/tests/concurrency/cancel-race.test.ts`, `server/tests/unit/state-machine.test.ts`, `client/src/tests/ticket.test.tsx`, `e2e/cancel-rejoin.spec.ts` *(all PASS on `v0.5.0-d2-rc`)*.
+### กรณีสาธิตที่ 5 การเปิดและปิดรับคิวรายซีรีส์พร้อมให้บริการตั๋วค้างเดิมจนจบ
+
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-09, FR-15, BR-09, การตัดสินใจ DEC-04 และ AC-46.1 ถึง AC-46.5
+* **ผู้ใช้งานที่ทดสอบ:** พนักงาน `staff_crybaby` และลูกค้า
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** ซีรีส์ `CRY` เปิดรับคิวอยู่และมีตั๋ว `CRY-004` รอรับบริการ
+* **ขั้นตอนการสาธิต:**
+  1. พนักงานปิดรับคิวซีรีส์ `CRY` ผ่าน `PATCH /api/staff/series/:id/status`
+  2. ตรวจสอบหน้า `/board` ว่ายังคงแสดงซีรีส์ `CRY` พร้อมป้าย `ปิดรับคิวใหม่` ตราบใดที่ยังมีคิวค้าง
+  3. ลูกค้ารายใหม่ทดลองกดรับคิว `CRY` ขณะปิดรับคิว
+  4. พนักงานเรียกคิว `CRY-004` เดิมจนจบกระบวนการ แล้วเปิดรับคิว `CRY` กลับคืน
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข ซีรีส์สลับเป็น `isActive: false` บอร์ดขึ้นป้าย `ปิดรับคิวใหม่` พร้อมคงคิวเดิมไว้ ลูกค้ารายใหม่ถูกปฏิเสธด้วยรหัส 409 `SERIES_CLOSED` พนักงานสามารถให้บริการตั๋วเดิมจนเสร็จสิ้นได้ตามปกติ และเปิดซีรีส์กลับมารับคิวใหม่ได้สำเร็จ
+
+![รูปที่ 6](./evidence/06-board-closed-with-waiting-f09.jpg)
+
+**รูปที่ 6:** หน้า `/board` แสดงป้าย `ปิดรับคิวใหม่` บนซีรีส์ CRY ขณะยังมีคิวรอรับบริการอยู่ตามการตัดสินใจ DEC-04
+
+```json
+// 1. พนักงานปิดรับคิวซีรีส์ CRY (PATCH /api/staff/series/c15d6745-.../status -> HTTP 200)
+{"data":{"id":"c15d6745-97aa-4784-a38a-da06c09817be","code":"CRY","name":"Crybaby Sunset Concert","isActive":false}}
+
+// 2. ลูกค้ารายใหม่พยายามรับคิวซีรีส์ที่ปิด (POST /api/tickets/join -> HTTP 409)
+{"error":{"message":"Series is currently closed","statusCode":409,"code":"SERIES_CLOSED"}}
+
+// 3. พนักงานเปิดรับคิวซีรีส์ CRY กลับคืน (PATCH /api/staff/series/c15d6745-.../status -> HTTP 200)
+{"data":{"id":"c15d6745-97aa-4784-a38a-da06c09817be","code":"CRY","name":"Crybaby Sunset Concert","isActive":true}}
+```
 
 ---
 
-## 4.6 Feature Contract: `F-06` — Server-Enforced 120s No-Show & `serverNow` Sync (Sprint 2 — Accepted `v0.4.0-sprint2` / `v0.5.0-d2-rc`)
-* **Scope & Linked Requirements:** `FR-12`, `BR-03`, `BR-05`–`BR-08`. Manual staff trigger `POST /api/staff/tickets/:id/no-show` enforcing `clock.now() - calledAt >= 120_000 ms` at server (`<120s` → `400 NO_SHOW_WINDOW_NOT_EXPIRED` with `details.remainingSeconds = Math.ceil(...)`), atomic `updateMany` releasing `STAFF_BUSY`, plus ISO `data.serverNow` on `/call-next`, `/my-ticket`, `/staff/tickets` syncing countdowns on both `/staff/counter` and `/my-ticket` (resolving Lab 6 `LIM-01`).
-* **Error Order:** `401` → `403 FORBIDDEN_ROLE` → `404` → `403 FORBIDDEN_SERIES` → `403 FORBIDDEN_NOT_HANDLER` → `400 INVALID_STATE_TRANSITION` → `400 NO_SHOW_WINDOW_NOT_EXPIRED`.
-* **AC & STS (`AC-42.1..42.3`, `AC-43.1..43.10` / `TEST-42A..42D`, `TEST-43A..43K`, `TEST-43U`):** `server/tests/api/no-show.test.ts`, `server/tests/concurrency/no-show-race.test.ts`, `server/tests/unit/state-machine.test.ts`, `client/src/tests/staff.test.tsx`, `client/src/tests/ticket.test.tsx` *(all PASS on `v0.5.0-d2-rc`)*.
+### กรณีสาธิตที่ 6 รายงานสถิติบริการประจำวันและการตรวจสอบสิทธิ์ฝั่ง Backend
+
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** F-08, FR-14, BR-04, BR-05 และ AC-45.1 ถึง AC-45.4
+* **ผู้ใช้งานที่ทดสอบ:** พนักงาน `staff_crybaby`, พนักงาน `staff_labubu` และลูกค้า `collector1`
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc`
+* **เงื่อนไขเริ่มต้น:** สถิติประจำวันที่ 2026-12-12 ของซีรีส์ `CRY` มียอดตั้งต้น 9 ใบ เสร็จสิ้น 4 ใบ และยกเลิก 5 ใบ
+* **ขั้นตอนการสาธิต:**
+  1. เรียกดูสถิติก่อนและหลังให้บริการตั๋ว `CRY` เพิ่ม 1 ใบ พร้อมตรวจแท็บสถิติบนหน้า `/staff/counter`
+  2. ส่งพารามิเตอร์วันที่ที่ไม่มีอยู่จริงในปฏิทินคือ `date=2026-02-31`
+  3. ทดสอบเรียก `/api/staff/analytics` ด้วยบัญชีลูกค้า `collector1` และด้วยบัญชี `staff_labubu` โดยระบุ `seriesId` ของ `CRY`
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข ตัวเลขสถิติเพิ่มขึ้นตรงตามจริงจาก `totalTickets 9` เป็น `10` และ `completedCount 4` เป็น `5` วันที่ผิดปฏิทินถูกปฏิเสธด้วยรหัส 400 `VALIDATION_ERROR` บัญชีลูกค้าถูกปฏิเสธด้วยรหัส 403 `FORBIDDEN_ROLE` และพนักงานข้ามซีรีส์ถูกปฏิเสธด้วยรหัส 403 `FORBIDDEN_SERIES`
+
+![รูปที่ 7](./evidence/07-analytics-after-complete-f08.jpg)
+
+**รูปที่ 7:** แท็บสถิติบริการประจำวันบนหน้า `/staff/counter` ของฟีเจอร์ F-08 แสดงตัวชี้วัดแยกตามวันที่ `queueDate` บนเวอร์ชัน `84016cc`
+
+```json
+// 1. ค่าสถิติก่อนให้บริการเพิ่ม 1 ใบ (GET /api/staff/analytics โดย staff_crybaby -> HTTP 200)
+{"data":{"date":"2026-12-12","series":[{"seriesCode":"CRY","seriesName":"Crybaby Sunset Concert","totalTickets":9,"completedCount":4,"cancelledCount":5,"noShowCount":0,"waitingCount":0,"avgWaitTimeSeconds":6,"avgServiceTimeSeconds":3,"noShowRate":0}]}}
+
+// 2. ค่าสถิติหลังให้บริการเพิ่ม 1 ใบ ยอดรวมและยอดเสร็จสิ้นเพิ่ม +1 ตรงตามจริง (HTTP 200)
+{"data":{"date":"2026-12-12","series":[{"seriesCode":"CRY","seriesName":"Crybaby Sunset Concert","totalTickets":10,"completedCount":5,"cancelledCount":5,"noShowCount":0,"waitingCount":0,"avgWaitTimeSeconds":5,"avgServiceTimeSeconds":2,"noShowRate":0}]}}
+
+// 3. วันที่ไม่มีอยู่จริงในปฏิทิน (GET /api/staff/analytics?date=2026-02-31 โดย staff_labubu -> HTTP 400)
+{"error":{"message":"Validation failed: date: date must be a valid calendar date in YYYY-MM-DD format","statusCode":400,"code":"VALIDATION_ERROR"}}
+
+// 4. ลูกค้าพยายามเรียกดูสถิติพนักงาน (GET /api/staff/analytics โดย collector1 -> HTTP 403)
+{"error":{"message":"Forbidden: Insufficient role permissions","statusCode":403,"code":"FORBIDDEN_ROLE"}}
+
+// 5. พนักงาน LAB พยายามเรียกดูสถิติของซีรีส์ CRY นอกขอบเขต (GET /api/staff/analytics?seriesId=c15d6745-... -> HTTP 403)
+{"error":{"message":"Staff is not assigned to this series","statusCode":403,"code":"FORBIDDEN_SERIES"}}
+```
 
 ---
 
-## 4.7 Feature Contract: `F-07` — Public Queue Display Board (Sprint 2 — Accepted `v0.4.0-sprint2` / `v0.5.0-d2-rc`)
-* **Scope & Linked Requirements:** `FR-13`, `NFR-02`, `NFR-06`. Unauthenticated `GET /api/public/queue-board` (`Cache-Control: no-store`, rate-limit exempt) using Prisma `select` Zero PII projection, `nowServing` (`CALLED`/`UNBOXING` sorted `calledAt ASC`), `upNext` (`UP_NEXT_LIMIT = 5`, sorted `queueDate ASC, queueNumber ASC`), hides closed empty series (`DEC-04`), shows closed active series with badge `"ปิดรับคิวใหม่"`, Kiosk UI `/board` with 3s polling, degraded error banner, and responsive `1920×1080` / `768px` / `375px`.
-* **AC & STS (`AC-44.1..44.8` / `TEST-44A..44G`):** `server/tests/api/public-board.test.ts`, `client/src/tests/board.test.tsx`, `e2e/public-board.spec.ts`, `e2e/responsive.spec.ts` *(all PASS on `v0.5.0-d2-rc`)*.
+### กรณีสาธิตที่ 7 การจำกัดอัตราการเข้าสู่ระบบ การยกเว้นเส้นทางสาธารณะ และการป้องกันสิทธิ์ 401 และ 403
+
+* **ฟีเจอร์และเกณฑ์ที่ตรวจสอบ:** S3-HARDEN, NFR-07, NFR-02, AC-47.1 ถึง AC-47.3, AC-04, AC-05, AC-25 และ AC-30
+* **ผู้ใช้งานที่ทดสอบ:** ผู้ใช้ทั่วไปจาก IP เดียวกัน, ลูกค้า `collector1` และพนักงาน `staff_labubu`, `staff_crybaby2`
+* **เวอร์ชันที่ทดสอบ:** `v1.0.0-final` ที่ commit `84016cc` บน Cloud Run ที่จำกัดอินสแตนซ์สูงสุดเท่ากับ 1
+* **ขั้นตอนการสาธิต:**
+  1. ส่งคำขอ `POST /api/auth/login` 10 ครั้งในรอบหน้าต่าง 15 นาทีใหม่ จากนั้นส่งครั้งที่ 11
+  2. เรียก `/api/health`, `/api/v1/health`, `/api/ready` และ `/api/public/queue-board` ทันทีจาก IP เดิมที่ติดจำกัดอัตรา
+  3. ทดสอบเรียกเส้นทางหวงห้ามโดยไม่แนบ Token เรียก `/api/auth/me` ด้วย Token เดิมหลังออกจากระบบ และทดสอบเรียกงานข้ามซีรีส์หรือข้ามผู้รับผิดชอบตั๋ว
+* **ผลที่คาดหวังและผลจริง:** ผ่านทุกเงื่อนไข คำขอครั้งที่ 11 ถูกปฏิเสธด้วยรหัส 429 `RATE_LIMIT_EXCEEDED` พร้อมส่วนหัว `Retry-After: 762` ขณะที่เส้นทางสาธารณะทั้ง 4 เส้นทางตอบกลับรหัส 200 ทันที คำขอที่ไม่มี Token และ Token ที่ออกจากระบบแล้วได้รหัส 401 `UNAUTHENTICATED` และคำขอข้ามซีรีส์หรือข้ามผู้รับผิดชอบได้รหัส 403 ตรงตามสัญญา
+
+![รูปที่ 8](./evidence/08-final-api-evidence-summary.jpg)
+
+**รูปที่ 8:** สรุปผลรัน API จริงแบบตัดข้อมูลลับออกแล้วบนเวอร์ชัน `v1.0.0-final` แสดงการตอบกลับรหัส 400, 401, 403, 404, 409, 429 และส่วนหัว `Retry-After`
+
+```json
+// 1. คำขอเข้าสู่ระบบครั้งที่ 11 จาก IP เดิม (POST /api/auth/login -> HTTP 429 พร้อมส่วนหัว Retry-After: 762)
+{"error":{"statusCode":429,"code":"RATE_LIMIT_EXCEEDED","message":"Too many login attempts from this IP, please try again after 15 minutes"}}
+
+// 2. เส้นทางสาธารณะและตรวจสุขภาพจาก IP เดิมที่ติด Rate Limit ตอบกลับ HTTP 200 ทันที
+// GET /api/health             -> {"status":"ok","commit":"84016cc82efcb4652ef0e941bdaf25a0948a3d8e"}
+// GET /api/v1/health          -> {"status":"ok","commit":"84016cc82efcb4652ef0e941bdaf25a0948a3d8e"}
+// GET /api/ready              -> {"db":"connected"}
+// GET /api/public/queue-board -> HTTP 200 พร้อมข้อมูลบอร์ดปลอดข้อมูลส่วนบุคคล
+
+// 3. การเรียกโดยไม่มี Token และการใช้ Token เดิมหลัง Logout (GET /api/staff/analytics และ GET /api/auth/me -> HTTP 401)
+{"error":{"message":"Authentication required or token has been revoked","statusCode":401,"code":"UNAUTHENTICATED"}}
+
+// 4. พนักงานเรียกข้ามซีรีส์ และพนักงานซีรีส์เดียวกันแต่ไม่ใช่ผู้เรียกตั๋ว (HTTP 403)
+{"error":{"message":"Staff is not assigned to this series","statusCode":403,"code":"FORBIDDEN_SERIES"}}
+{"error":{"message":"Staff is not the handler of this ticket","statusCode":403,"code":"FORBIDDEN_NOT_HANDLER"}}
+```
 
 ---
 
-## 4.8 Feature Contract: `F-08` — Daily Service Analytics (Sprint 3 — Issue `D3-I2` `#83`)
-* **Purpose & Scope:** Daily KPI summary for `BOX_MASTER` scoped strictly to assigned series, partitioned strictly by `QueueTicket.queueDate` (`Asia/Bangkok`, default `getQueueDate(clock.now())`), NOT `createdAt`.
-* **Linked Requirements:** `FR-14`, `BR-04`, `BR-05`, `NFR-02`, `NFR-06` | **DB Impact:** `None`.
-* **API Specification:** `GET /api/staff/analytics?date=YYYY-MM-DD&seriesId=<optional-uuid>` (Bearer `BOX_MASTER`; registered in `server/tests/helpers/protected-routes.ts`!)
-  ```json
-  {
-    "data": {
-      "date": "2026-12-11",
-      "series": [
-        {
-          "seriesCode": "CRY",
-          "seriesName": "Crybaby Sunset Concert",
-          "totalTickets": 25,
-          "completedCount": 18,
-          "cancelledCount": 3,
-          "noShowCount": 2,
-          "waitingCount": 2,
-          "avgWaitTimeSeconds": 342,
-          "avgServiceTimeSeconds": 185,
-          "noShowRate": 0.10
-        }
-      ]
-    }
+## 3. ตารางยืนยันการบังคับสิทธิ์ฝั่ง Backend ครบทุกเส้นทางหวงห้าม
+
+ทีมงานตรวจยืนยันเส้นทางหวงห้ามทั้งหมดทั้งในสปรินต์ 1 และเส้นทางที่เพิ่มในสปรินต์ 2–3 ได้แก่ `/cancel`, `/no-show`, `/analytics` และ `/series/:id/status` ผ่านทั้งชุดทดสอบอัตโนมัติ 232 รายการฝั่งเซิร์ฟเวอร์และการทดสอบจริงบน Cloud Run เวอร์ชัน `v1.0.0-final`
+
+| ประเภทการป้องกันสิทธิ์ | เส้นทาง API ที่ตรวจสอบ | รหัสที่คาดหวัง | ผลลัพธ์บน v1.0.0-final |
+| :--- | :--- | :---: | :--- |
+| ไม่มี Token หรือ Token ปลอม/หมดอายุ/alg:none | ครบทั้ง 13 เส้นทางใน `protected-routes.ts` | 401 `UNAUTHENTICATED` | ผ่าน 78/78 ใน `unauthenticated.test.ts` และ UAT-06 |
+| ลูกค้าเข้าถึงเส้นทางของพนักงาน | `/api/staff/tickets`, `/call-next`, `/start-unboxing`, `/complete`, `/no-show`, `/series/:id/status`, `/analytics` | 403 `FORBIDDEN_ROLE` | ผ่านใน TEST-31, 43G, 45B, 46F และ UAT-06, UAT-14 |
+| พนักงานเข้าถึงเส้นทางของลูกค้า | `/api/tickets/join`, `/api/tickets/my-ticket`, `/api/tickets/:id/cancel` | 403 `FORBIDDEN_ROLE` | ผ่านใน TEST-14, 35, 41I และ UAT-06 |
+| ลูกค้าเข้าถึงตั๋วของลูกค้ารายอื่น | `GET /api/tickets/:id` และ `POST /api/tickets/:id/cancel` | 403 `FORBIDDEN_OWNERSHIP` | ผ่านใน TEST-37, 41C และ UAT-07 ไม่รั่วไหลข้อมูล |
+| พนักงานเข้าถึงซีรีส์ที่ไม่ได้รับมอบหมาย | `/call-next`, `/start-unboxing`, `/complete`, `/no-show`, `/series/:id/status`, `/analytics`, `GET /tickets/:id` | 403 `FORBIDDEN_SERIES` | ผ่านใน TEST-25, 29, 43K, 45B, 46C และ UAT-07, UAT-14 |
+| พนักงานซีรีส์เดียวกันแต่ไม่ใช่ผู้เรียกตั๋ว | `/start-unboxing`, `/complete`, `/no-show` | 403 `FORBIDDEN_NOT_HANDLER` | ผ่านใน TEST-30, 43C และ UAT-07 |
+| การใช้ Token เดิมหลังออกจากระบบ | `POST /api/auth/logout` แล้วเรียก `GET /api/auth/me` | 401 `UNAUTHENTICATED` | ผ่านใน TEST-05 และ UAT-06 |
+
+---
+
+# Part B: กระบวนการวิศวกรรมและหลักฐานการทำงานร่วมกันของทีม — 15 คะแนน
+
+## 1. ประวัติการปล่อยระบบครบทั้ง 3 สปรินต์
+
+| รอบการส่งมอบ | แท็กบนสาขา main | วันที่ | เส้นทางการรวมโค้ด | Commit SHA บน main | Cloud Run และรอบ Deploy | สถานะ |
+| :--- | :---: | :---: | :--- | :---: | :--- | :---: |
+| สปรินต์ 1 พื้นฐาน F-01 ถึง F-04 | `v0.1.0-sprint1` | 7 พ.ย. 2569 | `sprint-1-staging` ผ่าน PR #23 | `d946159` | ทดสอบบน Local Docker ก่อนเริ่ม GCP | ยอมรับแล้ว |
+| Lab 5 ติดตั้ง GCP CI/CD | `v0.2.0-lab5` | 13 พ.ย. 2569 | `lab5-staging` ผ่าน PR #43 | `bf52c9b` | `popqueue-00001-jwk` รอบ #43473747855 | ยอมรับแล้ว |
+| Lab 6 แก้บั๊ก UAT #47 | รวมใน `v0.3.0-lab7` | 21 พ.ย. 2569 | `fix/47-*` ผ่าน PR #48 และ #50 | `2aee62b` | รอบ #44916394495 ทีม Omega-3 ตรวจซ้ำผ่าน | ยอมรับแล้ว |
+| Lab 7 ปรับกฎ BR-02 v2 | `v0.3.0-lab7` | 24 พ.ย. 2569 | `lab5-staging` ผ่าน PR #60 | `a07a7be` | `popqueue-00007-npd` รอบ #45357138027 | ยอมรับแล้ว |
+| สปรินต์ 2 ฟีเจอร์ F-05 ถึง F-07 | `v0.4.0-sprint2` | 25 พ.ย. 2569 | `sprint2-staging` ผ่าน PR #74 | `64d9f36` | `popqueue-00008-gtt` รอบ #45624073495 | ยอมรับแล้ว |
+| Deliverable 2 RC และ F-09 | `v0.5.0-d2-rc` | 25 พ.ย. 2569 | `sprint3-staging` ผ่าน PR #77 | `088dea7` | `popqueue-00009-9s8` รอบ #45646218468 | ยอมรับแล้ว |
+| **สปรินต์ 3 รุ่นสุดท้ายสมบูรณ์** | **`v1.0.0-final`** | **12 ธ.ค. 2569** | **`sprint3-staging` ผ่าน PR #92** | **`84016cc`** | **`popqueue-00011-962` รอบ #48925758972** | **ยอมรับแล้วและล็อกถาวร** |
+
+---
+
+## 2. ตัวอย่างสายงาน Issue และ Pull Request จากคนละสปรินต์พร้อมหลักฐานการรีวิวจริง
+
+ทีมงานคัดเลือก 2 สายงานจากสปรินต์ 2 และสปรินต์ 3 โดยสลับบทบาทผู้พัฒนาและผู้ตรวจทานระหว่างสมาชิกทั้ง 2 คน เพื่อให้เห็นขั้นตอนครบวงจรตั้งแต่สัญญาฟีเจอร์ การแตกสาขา การเขียนเทสต์แดงไปเขียว การตรวจ CI การรีวิวเชิงลึก ไปจนถึงการปล่อยขึ้นสาขา `main`
+
+### สายงานที่ 1 สปรินต์ 2 — ฟีเจอร์ F-06 การตัดสิทธิ์ไม่มาแสดงตัวครบ 120 วินาที
+
+* **ผู้พัฒนา:** `@Theerawat82` | **ผู้ตรวจทานและรวมโค้ด:** `@apfirst13`
+* **Issue และสาขา:** Issue `#65` สาขา `feature/sprint2-i03-f06-no-show` แตกจาก `sprint2-staging`
+* **สาย TDD:** commit แดง `8eb200a` ล้ม 22 เทสต์ฝั่งเซิร์ฟเวอร์และ 2 เทสต์ฝั่งไคลเอนต์ → commit เขียว `71f617f` ผ่าน 197/197 ฝั่งเซิร์ฟเวอร์และ 39/39 ฝั่งไคลเอนต์
+* **Pull Request และการรีวิว:** PR `#72` ที่ลิงก์ https://github.com/apfirst13/PopQueue_BFteam/pull/72 ผ่าน CI รอบ `#45592468412` โดย `@apfirst13` ทดสอบรันทั้ง commit แดงและ commit สุดท้ายบนเครื่องของตนเอง ตรวจลำดับข้อผิดพลาดของ `StaffService.noShow` การใช้ `updateMany` และการแก้ปัญหา LIM-01 ก่อนอนุมัติและรวมเข้า `sprint2-staging` ที่ `59650a1` จากนั้นปล่อยขึ้น `main` ผ่าน PR `#74` เป็นแท็ก `v0.4.0-sprint2`
+
+![รูปที่ 9](./evidence/12-pr72-review.png)
+
+**รูปที่ 9:** ภาพจริงจาก GitHub PR `#72` แสดงการรีวิวเชิงลึกและผลการทวนสอบอิสระโดย `@apfirst13` ก่อนอนุมัติรวมโค้ดเข้า `sprint2-staging`
+
+### สายงานที่ 2 สปรินต์ 3 — งาน S3-HARDEN การจำกัดอัตราการเข้าสู่ระบบและวงจร Request Changes
+
+* **ผู้พัฒนา:** `@apfirst13` | **ผู้ตรวจทานและรวมโค้ด:** `@Theerawat82`
+* **Issue และสาขา:** Issue `#86` สาขา `feature/sprint3-i03-s3-harden` แตกจาก `sprint3-staging`
+* **สาย TDD:** commit แดง `793ab58` เพิ่มเฉพาะไฟล์เทสต์ 2 ไฟล์และล้ม 6 เทสต์ตามคาด → commit เขียว `a99d46a` และ `8040b16` ผ่านครบ 290/290 รายการ
+* **Pull Request และการรีวิว:** PR `#90` ที่ลิงก์ https://github.com/apfirst13/PopQueue_BFteam/pull/90 ผ่าน CI รอบ `#48749560800` โดย `@Theerawat82` ตรวจโครงสร้างข้อความ 429 ส่วนหัว `Retry-After` การป้องกันการปลอม `X-Forwarded-For` และคำสั่ง `--max-instances 1` ใน `deploy/release.sh` พร้อมให้ข้อสังเกตเพิ่มเติมเรื่องกรณีค่าว่างของ `TRUST_PROXY_HOPS` ก่อนอนุมัติรวมเข้า `sprint3-staging` ที่ `4b61f7f`
+
+![รูปที่ 10](./evidence/13-pr90-review.png)
+
+**รูปที่ 10:** ภาพจริงจาก GitHub PR `#90` แสดงผลการรีวิวเชิงลึกและข้อสังเกตทางเทคนิคโดย `@Theerawat82` พร้อมสถานะ Merged
+
+* **ตัวอย่างวงจร Request Changes → แก้ไข → อนุมัติจริงในสปรินต์ 3:** ใน PR `#91` ที่ลิงก์ https://github.com/apfirst13/PopQueue_BFteam/pull/91 ของงาน `#80` ผู้ตรวจ `@Theerawat82` พบช่องโหว่จริงในคู่มือ `README.md` ขั้นตอนที่ 5 ที่ขาดคำสั่ง `npm run db:seed` สำหรับฐานข้อมูลทดสอบ `popqueue_test` ซึ่งจะทำให้การรัน `npm test` จากการโคลนใหม่ล้มเหลว จึงกด **Request changes** จากนั้น `@apfirst13` เพิ่มคำสั่งและปรับหัวตารางเอกสารใน commit `6ef38f2` ผ่าน CI รอบ `#48795997655` แล้วจึงได้รับการอนุมัติและรวมเข้า `sprint3-staging` ที่ `5e93897`
+
+![รูปที่ 11](./evidence/10-pr91-request-changes.png)
+
+**รูปที่ 11:** ภาพจริงจาก GitHub PR `#91` แสดงการกด Request changes โดย `@Theerawat82` และ commit แก้ไข `6ef38f2` ที่ผ่าน CI ด้านล่างทันที
+
+* **การปล่อยรุ่นสุดท้ายขึ้นสาขา main:** เปิด Release PR `#92` ที่ลิงก์ https://github.com/apfirst13/PopQueue_BFteam/pull/92 โดย `@Theerawat82` ผ่าน CI รอบ `#48923799548` และได้รับอนุมัติรวมโค้ดโดย `@apfirst13` เกิดเป็น commit `84016cc` บน `main` ผ่านการดีพลอยอัตโนมัติรอบ `#48925758972` และติดแท็ก `v1.0.0-final` หลังผ่าน UAT อิสระ
+
+---
+
+## 3. หลักฐานการพัฒนาแบบ TDD ผลรัน CI จริง และการปรับเปลี่ยนสัญญาที่มีเหตุผลรองรับ
+
+### 3.1 ตารางคู่ Commit แบบทดสอบก่อนเขียนโค้ด ครอบคลุมทุกสปรินต์
+
+| รอบและ Issue | งานที่พัฒนาหรือแก้ไข | Commit แดงและผลล้มก่อนแก้ | Commit เขียวและผลผ่านหลังแก้ | ขนาดการเปลี่ยนแปลง |
+| :---: | :--- | :--- | :--- | :---: |
+| Lab 6 #47 | แก้บั๊ก DEF-02 ขาดรหัสผ่านตอนล็อกอิน | `47e2824` ตอบ 500 แทน 400 | `72e1bb5` และ `2aee62b` ผ่านพร้อม UAT ซ้ำ | PR #48, #50 |
+| สปรินต์ 2 #64 | ฟีเจอร์ F-05 ยกเลิกคิว | `9a2998f` ล้ม 22 ฝั่งเซิร์ฟเวอร์, 3 ฝั่งไคลเอนต์ | `ab03141` ผ่าน 175 เซิร์ฟเวอร์, 37 ไคลเอนต์, 7 E2E | 9 ไฟล์ +391/-54 |
+| สปรินต์ 2 #65 | ฟีเจอร์ F-06 No-Show 120 วินาที | `8eb200a` ล้ม 22 ฝั่งเซิร์ฟเวอร์, 2 ฝั่งไคลเอนต์ | `71f617f` ผ่าน 197 เซิร์ฟเวอร์, 39 ไคลเอนต์ | 11 ไฟล์ +459/-28 |
+| สปรินต์ 2 #66 | ฟีเจอร์ F-07 บอร์ดสาธารณะ | `51287ac` เทสต์บอร์ด API และ UI ล้ม | `75a1b82` ผ่าน 202 เซิร์ฟเวอร์, 41 ไคลเอนต์, 11 E2E | PR #73 |
+| สปรินต์ 3 #67 | ฟีเจอร์ F-09 เปิดปิดซีรีส์ | `8788cea` ล้ม 14 ฝั่งเซิร์ฟเวอร์, 2 ฝั่งไคลเอนต์ | `d0c5085` ผ่าน 215 เซิร์ฟเวอร์, 43 ไคลเอนต์ | 10 ไฟล์ +416/-21 |
+| สปรินต์ 3 #68 | ปรับความเสถียรตัวนับเวลาและ E2E | `e951df5` ล้ม 1 ไคลเอนต์ | `5fbe683` และ `088dea7` ผ่าน 270/270 | PR #76 |
+| สปรินต์ 3 #83 | ฟีเจอร์ F-08 สถิติบริการประจำวัน | `36ed04b` ล้ม 11 เซิร์ฟเวอร์, 2 ไคลเอนต์ | `96e7a91` ผ่าน 284/284 | 10 ไฟล์ +837/-4 |
+| สปรินต์ 3 #86 | งาน S3-HARDEN จำกัดอัตราล็อกอิน | `793ab58` ล้ม 6 เซิร์ฟเวอร์ | `a99d46a` และ `8040b16` ผ่าน 290/290 | 15 ไฟล์ +178/-12 |
+| สปรินต์ 3 #80 | ป้ายเวอร์ชันท้ายหน้าเว็บแบบไดนามิก | `f176c30` ล้ม 2 ใน `App.test.tsx` | `0a64210` และ `6ef38f2` ผ่าน 291/291 | 6 ไฟล์ +118/-60 |
+
+![รูปที่ 12](./evidence/14-tdd-red-793ab58.png)
+
+**รูปที่ 12:** ภาพจริงจาก GitHub Commit `793ab58` แสดง commit ระยะ TDD สีแดงที่เพิ่มเฉพาะไฟล์ทดสอบ 2 ไฟล์ก่อนเขียนโค้ดระบบจริง และเชื่อมโยงถึงแท็ก `v1.0.0-final`
+
+![รูปที่ 13](./evidence/11-actions-deploy-48925758972.png)
+
+**รูปที่ 13:** ภาพจริงจาก GitHub Actions รอบ `#48925758972` บน commit `84016cc` แสดงทั้ง `test / test-and-docker` และ `deploy` ผ่านครบทั้งหมดในเวลา 3 นาที 27 วินาที
+
+### 3.2 การปรับเปลี่ยนสัญญาที่มีเหตุผลทางวิศวกรรมรองรับ
+
+* **CHG-02 ใน Lab 7 Issue `#52`:** ได้รับอนุมัติจากผู้ช่วยสอนเมื่อวันที่ 23 พฤศจิกายน 2569 ให้ปรับกฎ BR-02 จากเดิมที่ลูกค้าถือบัตรคิวได้เพียง 1 ใบทั้งระบบ เป็นถือได้สูงสุด **1 ใบต่อซีรีส์** โดยใช้การอัปเกรดดัชนีแบบไม่เกิดช่องว่างใน Migration `0003` และคงฟิลด์เดิมคู่กับฟิลด์ใหม่เพื่อไม่ให้ระบบเดิมกระทบ
+* **การตัดสินใจ DEC-01 ถึง DEC-06 ในสปรินต์ 2:** กำหนดผลลัพธ์ที่แน่นอนเมื่อคำขอยกเลิกชนกับคำขอเรียกคิว, อนุญาตให้ลูกค้ารับคิวใหม่ต่อท้ายแถวได้หลังโดนตัดสิทธิ์ No-Show, อนุญาตให้พนักงานเริ่มแกะกล่องได้หากยังไม่กด No-Show แม้เลย 120 วินาที, ซ่อนซีรีส์ปิดที่ไม่มีคิวค้างออกจากบอร์ดสาธารณะ, เรียงคิวที่กำลังเรียกตามเวลาที่เรียก และสลับฟีเจอร์ F-09 มาทำก่อน F-08 เพื่อส่งมอบความคืบหน้าได้เร็วขึ้น
+* **การตัดสินใจ DEC-07 ในสปรินต์ 3 Issue `#86`:** ปรับจำนวนอินสแตนซ์สูงสุดของ Cloud Run จาก 3 เหลือ 1 ในสคริปต์ดีพลอยทั้งหมด เพื่อให้ตัวนับ Rate Limit แบบเก็บในหน่วยความจำทำงานได้แน่นอนครบทุกครั้งที่ 11 บนระบบจริง และบันทึกการย้ายไปใช้ Redis ในอนาคตไว้ในรายการหนี้ทางเทคนิค `TD-05`
+
+---
+
+## 4. ตารางการมีส่วนร่วมของสมาชิกและคำชี้แจงการใช้เครื่องมือ AI
+
+### 4.1 ตารางการมีส่วนร่วมตลอดทั้ง 3 สปรินต์ อ้างอิงตามประวัติ Pull Request จริง
+
+| ช่วงการพัฒนา | ผลงานของนายอภิวัชร์ `@apfirst13` | ผลงานของนายธีรวัฒญ์ `@Theerawat82` | สถานะ |
+| :--- | :--- | :--- | :---: |
+| **สปรินต์ 1** รุ่น `v0.1.0-sprint1` | พัฒนาโครงสร้างฐานข้อมูลและ Seed PR #12, ฟีเจอร์ F-04 ตรวจตั๋วและสิทธิ์ PR #15, ฟีเจอร์ F-03 เริ่มและจบงาน PR #18, ชุดทดสอบ E2E และความคงอยู่ PR #21, ปล่อยรุ่น PR #23<br>ตรวจทาน PR #1, #13, #14, #17, #20, #22 | จัดทำเอกสารฐานและสัญญา PR #1, ฟีเจอร์ F-01 เข้าสู่ระบบ PR #13, ฟีเจอร์ F-02 รับคิวปลอดภัย PR #14, ฟีเจอร์ F-03 เรียกคิว PR #17, พัฒนาและออกแบบหน้าเว็บ React PR #20 และ #22<br>ตรวจทาน PR #12, #15, #18, #21 | เสร็จสมบูรณ์ |
+| **Lab 5 ถึง Lab 7** รุ่น `v0.2.0` ถึง `v0.3.0` | สร้างสายพาน CI PR #34, ตั้งค่า WIF และ Ruleset PR #37, ตรวจความคงอยู่ข้อมูล PR #40, ปล่อยรุ่น PR #39, #43, #50, #60, ปรับสัญญาและฐานข้อมูล BR-02 v2 PR #57 และ #58<br>ตรวจทาน PR #26, #35, #38, #48, #59 | ทำ Docker PR #26, ตั้งค่า GCP IAM/Secrets และดีพลอยครั้งแรก PR #33, #35, สร้างสายพาน CD และ Smoke Test PR #38, เอกสาร Lab 5 PR #41, แก้บั๊ก UAT #47 PR #48, ปรับหน้าจอและ E2E หลายคิว PR #59<br>ตรวจทาน PR #34, #37, #57, #58 | เสร็จสมบูรณ์ |
+| **สปรินต์ 2 และ D2 RC** รุ่น `v0.4.0` ถึง `v0.5.0` | พัฒนาฟีเจอร์ F-05 ยกเลิกคิว PR #71, ฟีเจอร์ F-07 บอร์ดสาธารณะ PR #73, สรุปรายงาน D2 PR #76 และ #79<br>ตรวจทาน PR #62, #72, #75, #74, #77 | จัดทำสัญญาสปรินต์ 2 PR #62, พัฒนาฟีเจอร์ F-06 No-Show 120 วินาที PR #72, ฟีเจอร์ F-09 เปิดปิดซีรีส์ PR #75, รวบรวมหลักฐาน D2 PR #78, ปล่อยรุ่น PR #74 และ #77<br>ตรวจทาน PR #71, #73, #76 | เสร็จสมบูรณ์ |
+| **สปรินต์ 3 ธรรมาภิบาล #82** | ตรวจทานและรวมโค้ด PR #87 | อัปเดต `AGENTS.md` และขึ้นโครงเอกสาร D3 | เสร็จสมบูรณ์ |
+| **สปรินต์ 3 ฟีเจอร์ F-08 #83** | ตรวจทานและรวมโค้ด PR #89 | พัฒนา Backend, หน้าจอสถิติ และ E2E ครบชุด | เสร็จสมบูรณ์ |
+| **สปรินต์ 3 งาน S3-HARDEN #86** | พัฒนา Rate Limit, Proxy Trust และ `--max-instances 1` | ตรวจทานและรวมโค้ด PR #90 | เสร็จสมบูรณ์ |
+| **สปรินต์ 3 งานแก้ #80** | พัฒนาป้ายเวอร์ชันไดนามิกและปรับปรุง `README.md` | กด Request changes ตรวจซ้ำ และรวมโค้ด PR #91 | เสร็จสมบูรณ์ |
+| **ปล่อยรุ่นสุดท้าย UAT และเอกสาร #84, #85** | ตรวจทานและรวม Release PR #92, ประสานงานส่งมอบคู่มือ UAT โดยไม่ยุ่งเกี่ยวกับการตัดสินผล, นำเสนอวิดีโอร่วมกัน และร่วมจัดทำรายงาน | เก็บหลักฐาน Cloud SQL ก่อนและหลังดีพลอย, เปิด PR #92, รันชุดทดสอบ 291 รายการบน `84016cc`, ติดแท็ก `v1.0.0-final`, จัดชุดคู่มือ UAT บน PR #93 โดยไม่ยุ่งเกี่ยวกับการตัดสินผล, นำเสนอวิดีโอร่วมกัน และร่วมจัดทำรายงาน | เสร็จสมบูรณ์ |
+
+### 4.2 คำชี้แจงการใช้เครื่องมือ AI อย่างโปร่งใส
+
+1. **Antigravity AI Assistant จาก Google DeepMind:** ใช้ช่วยตรวจสอบโครงสร้างโค้ด วางแผนการทำงาน ร่างโครงเอกสารสัญญาและชุดทดสอบตามแนวทาง TDD ภายใต้กฎ `AGENTS.md` และช่วยจัดระเบียบหลักฐานการทดสอบ
+2. **Claude จาก Anthropic:** ใช้ช่วยทวนสอบช่องว่างของแผนการดำเนินงาน ความครบถ้วนของเอกสารเทียบกับเกณฑ์ประเมินรายวิชา และความสอดคล้องของหลักฐาน
+3. **การเปิดเผยเครื่องมือในรอบ UAT อิสระ:** ในการทดสอบยอมรับอิสระบน `v1.0.0-rc1` ผู้ทดสอบนอกทีมคือ **นางสาวแพรวา สภานนท์ `@PhraewaS` จากทีม Omega-3** เป็นผู้ควบคุมการทดสอบและตัดสินผลแต่เพียงผู้เดียว โดยใช้ Codex เป็นผู้ช่วยรันคำสั่งเบราว์เซอร์และ API ภายใต้การกำกับของตนเอง ผู้ทดสอบกรอกรหัสผ่านบนเครื่องเอง ตรวจพบและแก้ไขข้อผิดพลาดของสคริปต์จับเวลาด้วยตนเองในรอบแรกแล้วรันซ้ำจนผ่าน 21/21 โดยเก็บไฟล์บันทึกรอบแรกไว้ครบไม่ลบประวัติ และตรวจสอบภาพหน้าจอทั้ง 8 ภาพและบันทึก API ก่อนลงนามรับรองผล `ACCEPT WITH MINOR NOTES` บน PR `#93`
+
+สมาชิกทีมทั้ง 2 คนเป็นผู้ตัดสินใจทางวิศวกรรม กำหนดกติกาธุรกิจ ตรวจทานโค้ดและผลทดสอบทุกขั้นตอนด้วยตนเอง และรับผิดชอบต่อความถูกต้องของผลงานทั้งหมด
+
+---
+
+# Part C: ความต้องการฉบับสมบูรณ์และการสอบกลับการทวนสอบ — 20 คะแนน
+
+## 1. เอกสารวิศวกรรมฉบับสมบูรณ์ที่รวมอยู่ในรายงานเล่มนี้
+
+เอกสารต้นทางทั้งหมดที่ปรับปรุงให้ตรงกับพฤติกรรมจริงของระบบรุ่น `v1.0.0-final` ถูกบรรจุไว้ในรายงานฉบับนี้ครบถ้วนโดยไม่ต้องเปิดลิงก์ภายนอก นอกจากนี้เอกสารฉบับสรุปหลังการล็อกโค้ดยังถูกจัดเก็บบนสาขา `docs/sprint3-i06-final-delivery-report` โดยไม่แก้ไขหรือย้ายแท็ก `v1.0.0-final` ที่ commit `84016cc` บนสาขา `main`
+
+* **เอกสารข้อกำหนดความต้องการฉบับสมบูรณ์ SRS:** ดูภาคผนวก 1
+* **ทะเบียนฟีเจอร์และเกณฑ์การยอมรับครบ 84 ข้อ:** ดูภาคผนวก 2
+* **เอกสารออกแบบระดับระบบ SDS พร้อมโครงสร้างสถาปัตยกรรม ฐานข้อมูล และสถานะตั๋ว:** ดูภาคผนวก 3
+* **สัญญาฟีเจอร์พร้อมเกณฑ์ยอมรับและข้อกำหนดการทดสอบครบทุกฟีเจอร์ F-01 ถึง F-09 และ S3-HARDEN:** ดูภาคผนวก 4
+
+---
+
+## 2. ตารางสอบกลับความต้องการฉบับสมบูรณ์บนรุ่น v1.0.0-final
+
+ผลลัพธ์ทุกแถวด้านล่างมาจากการทดสอบจริงบน commit สุดท้าย `84016cc` รวมการทดสอบอัตโนมัติ 291/291 รายการ การทดสอบความคงอยู่ของข้อมูลทั้งในเครื่องและบน Cloud SQL และการทดสอบยอมรับอิสระ 15/15 กรณี
+
+| รหัสและฟีเจอร์ | เกณฑ์การยอมรับหรือเป้าหมายที่วัดผลได้ | วิธีการและไฟล์ที่ใช้ตรวจสอบ | ผลลัพธ์บน v1.0.0-final |
+| :--- | :--- | :--- | :---: |
+| **FR-01** · F-01 เข้าสู่ระบบ | AC-01 ถึง 03, AC-05 ตรวจ Bcrypt ≥ 10, 400 validation, 401 ข้อความเดียวกัน | `auth.test.ts`, `login-schema.test.ts`, UAT-01, UAT-06 | ผ่าน |
+| **FR-02** · F-01 ออกจากระบบและ /me | AC-05, AC-06 เพิกถอน Token ผ่าน `tokenVersion++` และคืนซีรีส์ที่ดูแล | `auth.test.ts`, UAT-06 | ผ่าน |
+| **FR-03** · F-02 ดูรายการซีรีส์ | AC-09 แสดงซีรีส์สาธารณะพร้อมสถานะเปิดปิดและจำนวนคิวรอ | `series.test.ts`, UAT-01 | ผ่าน |
+| **FR-04** · F-02 รับบัตรคิวปลอดภัย | AC-10 ถึง 13, AC-19 เลขต่อเนื่องรายวัน กฎ BR-02 v2 และบล็อกซีรีส์ปิด 409 | `join.test.ts`, `join-queue.spec.ts`, UAT-04-v2 | ผ่าน |
+| **FR-05** · F-04 ดูบัตรคิวของตนเอง | AC-34, AC-35 คืนรายการตั๋วหลายซีรีส์พร้อม `waitingAhead` แยกซีรีส์ | `my-ticket.test.ts`, `ticket.test.tsx`, UAT-03, UAT-04-v2 | ผ่าน |
+| **FR-06** · F-04 ดูรายละเอียดและประวัติตั๋ว | AC-36 ถึง 38 คืนเวลาทั้ง 4 ช่วงและตรวจสิทธิ์เจ้าของหรือซีรีส์ | `ticket-detail.test.ts`, `ticket-security.test.ts`, UAT-07, UAT-08 | ผ่าน |
+| **FR-07** · F-03 หน้าจอคิวพนักงาน | AC-21 แสดงเฉพาะคิวในซีรีส์ที่ได้รับมอบหมาย | `staff-tickets.test.ts`, UAT-02 | ผ่าน |
+| **FR-08** · F-03 เรียกคิวถัดไป FIFO | AC-22 ถึง 25 ใช้ `FOR UPDATE SKIP LOCKED`, 404 คิวว่าง, 409 ติดคิว | `call-next.test.ts`, UAT-03, UAT-05 | ผ่าน |
+| **FR-09** · F-03 ยืนยันและเริ่มแกะกล่อง | AC-26 เฉพาะผู้เรียกตั๋วเปลี่ยนจาก `CALLED` เป็น `UNBOXING` | `staff-transition.test.ts`, UAT-02, UAT-07 | ผ่าน |
+| **FR-10** · F-03 จบการให้บริการ | AC-27, AC-33 เฉพาะผู้เรียกตั๋วเปลี่ยนเป็น `COMPLETED` ครบวงจร | `staff-transition.test.ts`, `full-journey.spec.ts`, UAT-02, UAT-08 | ผ่าน |
+| **FR-11** · F-05 ยกเลิกคิวด้วยตนเอง | AC-41.1 ถึง 41.11 ยกเลิกตั๋ว `WAITING` ป้องกัน Race และรับคิวใหม่ทันที | `cancel.test.ts`, `cancel-race.test.ts`, `cancel-rejoin.spec.ts`, UAT-10 | ผ่าน |
+| **FR-12** · F-06 ตัดสิทธิ์ No-Show 120 วิ | AC-42.1 ถึง 42.3, AC-43.1 ถึง 43.10 บังคับ ≥ 120 วินาที ซิงก์ `serverNow` | `no-show.test.ts`, `no-show-race.test.ts`, `staff.test.tsx`, UAT-11 | ผ่าน |
+| **FR-13** · F-07 บอร์ดคิวสาธารณะ | AC-44.1 ถึง 44.8 ไม่ต้องล็อกอิน ปลอดข้อมูลส่วนบุคคล อัปเดตทุก 3 วินาที | `public-board.test.ts`, `board.test.tsx`, `public-board.spec.ts`, UAT-12 | ผ่าน |
+| **FR-14** · F-08 สถิติบริการประจำวัน | AC-45.1 ถึง 45.4 คำนวณตาม `queueDate` สูตรตรงและบังคับสิทธิ์ครบ | `analytics.test.ts`, `staff.test.tsx`, `analytics.spec.ts`, UAT-14 | ผ่าน |
+| **FR-15** · F-09 เปิดปิดรับคิวซีรีส์ | AC-46.1 ถึง 46.5 ปิดรับคิวใหม่ 409 โดยไม่กระทบคิวเดิมที่ค้างอยู่ | `series-toggle.test.ts`, `staff.test.tsx`, UAT-13 | ผ่าน |
+| **BR-01** · เลขคิวเพิ่มต่อเนื่องรายวัน | AC-10, 17, 18, 41.3 รีเซ็ตเที่ยงคืนเวลาไทยและไม่นำเลขเดิมกลับมาใช้ซ้ำ | `numbering.test.ts`, `queue-date.test.ts`, `cancel.test.ts`, UAT-10 | ผ่าน |
+| **BR-02 v2** · 1 ตั๋วต่อ 1 ซีรีส์ | AC-11, 16, 19 ดัชนี `unique_active_ticket_user_series` | `duplicate.test.ts`, `join.test.ts`, `join-queue.spec.ts`, UAT-04-v2 | ผ่าน |
+| **BR-03** · วงจรสถานะทิศทางเดียว | AC-22, 26 ถึง 28, 41.5, 43.10 ห้ามข้ามขั้นหรือย้อนกลับ | `state-machine.test.ts`, `cancel.test.ts`, `no-show.test.ts`, UAT-05 | ผ่าน |
+| **BR-04** · การแบ่งสิทธิ์ตามบทบาท | AC-08, 14, 31, 41.9, 43.7, 45.2, 46.3 ปฏิเสธด้วย 403 `FORBIDDEN_ROLE` | TEST-08U, 14, 31, 41I, 43G, 45B, 46F, UAT-06, UAT-14 | ผ่าน |
+| **BR-05** · ขอบเขตซีรีส์ของพนักงาน | AC-25, 29, 43.10, 45.2, 46.3 ปฏิเสธด้วย 403 `FORBIDDEN_SERIES` | TEST-25, 29, 43K, 45B, 46C, UAT-07, UAT-14 | ผ่าน |
+| **BR-06** · พนักงานให้บริการทีละ 1 ตั๋ว | AC-24, 32, 43.2 ดัชนี `unique_active_staff_ticket` คืน 409 `STAFF_BUSY` | `call-next.test.ts`, `call-next-concurrency.test.ts`, `no-show.test.ts` | ผ่าน |
+| **BR-07** · เฉพาะผู้เรียกตั๋วเท่านั้น | AC-26, 30, 43.3 ปฏิเสธพนักงานอื่นด้วย 403 `FORBIDDEN_NOT_HANDLER` | `staff-transition.test.ts`, `no-show.test.ts`, UAT-07 | ผ่าน |
+| **BR-08** · เกณฑ์เวลา No-Show 120 วิ | AC-42.1 ถึง 42.3, AC-43.1 ตรวจจากนาฬิกาเซิร์ฟเวอร์เท่านั้น | `no-show.test.ts`, UAT-11 | ผ่าน |
+| **BR-09** · ปฏิเสธซีรีส์ที่ปิดรับคิว | AC-12, 46.2 คืน 409 `SERIES_CLOSED` | `join.test.ts`, `series-toggle.test.ts`, UAT-04-v2, UAT-13 | ผ่าน |
+| **NFR-01** · การเข้ารหัสรหัสผ่าน | AC-07 แฮชด้วย Bcrypt cost ≥ 10 ทุกบัญชี | `password-hash.test.ts` | ผ่าน |
+| **NFR-02** · การป้องกันสิทธิ์และปลอด PII | AC-04, 14, 31, 37, 44.2, 45.2 ครบ 13 เส้นทางหวงห้ามและบอร์ดปลอด PII | `unauthenticated.test.ts`, `ticket-security.test.ts`, `public-board.test.ts` | ผ่าน |
+| **NFR-03** · รองรับ 50 คำขอพร้อมกัน | AC-15 รับคิวพร้อมกัน 50 บัญชีได้เลข 1 ถึง 50 ครบไม่ซ้ำไม่ข้าม | `numbering.test.ts` | ผ่าน |
+| **NFR-04** · ป้องกันการกดซ้ำพร้อมกัน 10 ครั้ง | AC-16 สำเร็จ 1 ครั้งและปฏิเสธ 9 ครั้งด้วย 409 | `duplicate.test.ts` | ผ่าน |
+| **NFR-05** · ความคงอยู่ของข้อมูล | AC-39 ข้อมูลไม่หายเมื่อรีสตาร์ตฐานข้อมูลหรือดีพลอยรุ่นใหม่ | `test-persistence.mjs` และหลักฐาน Cloud SQL Pre/Post-Deploy | ผ่าน |
+| **NFR-06** · การแสดงผลรองรับทุกขนาดจอ | AC-20, 44.7 ไม่ล้นขอบตั้งแต่ 375x667 ถึง 1920x1080 | `responsive.spec.ts` และ UAT-09 | ผ่าน |
+| **NFR-07** · จำกัดอัตราการเข้าสู่ระบบ | AC-47.1 ถึง 47.3 สูงสุด 10 ครั้งต่อ 15 นาทีต่อ IP และยกเว้นเส้นทางสาธารณะ | `rate-limit.test.ts`, `unit/env.test.ts`, UAT-15 | ผ่าน |
+
+---
+
+## 3. ตารางเปรียบเทียบผลวัดจริงของ NFR เทียบกับเป้าหมาย
+
+| รหัส | เป้าหมายตามข้อกำหนด SRS | วิธีตรวจสอบจริง | ผลวัดจริงบน v1.0.0-final | สรุปผล |
+| :---: | :--- | :--- | :--- | :---: |
+| **NFR-01** | รหัสผ่านแฮชด้วย Bcrypt cost ≥ 10 ไม่เก็บรหัสจริง | ตรวจรูปแบบแฮชและ `bcrypt.compare` ทุกบัญชีใน `password-hash.test.ts` | ครบทั้ง 9 บัญชี cost เท่ากับ 10 | ผ่าน |
+| **NFR-02** | เส้นทางหวงห้ามทั้งหมดคืน 401/403 ไม่รั่วข้อมูล และบอร์ดปลอด PII | ตรวจ 13 เส้นทางคูณ 6 รูปแบบ Token และสแกน JSON บอร์ดสาธารณะ | ผ่าน 78/78 และไม่พบคีย์ข้อมูลส่วนบุคคลใน `/board` | ผ่าน |
+| **NFR-03** | 50 คำขอพร้อมกันได้เลข 1 ถึง 50 ต่อเนื่องไม่ซ้ำ | ยิง `Promise.all` 50 บัญชีพร้อมกันใน `numbering.test.ts` | สำเร็จ 50 ครั้ง ได้เลข 1 ถึง 50 ครบถ้วน `lastNumber = 50` | ผ่าน |
+| **NFR-04** | 10 คำขอซ้ำพร้อมกันสำเร็จ 1 ปฏิเสธ 9 | ยิง `Promise.all` 10 คำขอในซีรีส์เดิมใน `duplicate.test.ts` | ได้ 201 จำนวน 1 ครั้ง, 409 จำนวน 9 ครั้ง, `lastNumber = 1` | ผ่าน |
+| **NFR-05** | ข้อมูลคงอยู่ข้ามการรีสตาร์ต DB และการดีพลอยใหม่ | รัน `test-persistence.mjs` และตรวจตั๋ว `f3a32418-...` ข้าม revision | Local ผ่าน 3/3 ต่อ `CRY-004` และ Cloud SQL อยู่ครบตรงเวลาเดิม | ผ่าน |
+| **NFR-06** | ไม่มีแถบเลื่อนแนวนอนตั้งแต่จอมือถือ 375px ถึงทีวี 1920px | รัน `responsive.spec.ts` และวัดค่าจริงใน UAT-09 | มือถือ `360 <= 375` ทุกหน้า และ `/board` ทีวี `1920 = 1920` | ผ่าน |
+| **NFR-07** | ครั้งที่ 11 ได้ 429 พร้อม `Retry-After` และ `/health`, `/board` ไม่ถูกบล็อก | รัน `rate-limit.test.ts` และ UAT-15 บนระบบจริง | ครั้งที่ 11 ได้ 429 `Retry-After: 762` เส้นทางยกเว้นได้ 200 ทันที | ผ่าน |
+
+---
+
+## 4. การเปิดเผยข้อมูลอย่างตรงไปตรงมา
+
+* ความต้องการครบทั้ง 31 ข้อ ได้แก่ `FR-01` ถึง `FR-15`, `BR-01` ถึง `BR-09` และ `NFR-01` ถึง `NFR-07` ยังอยู่ครบถ้วน 100% ไม่มีการลบออกเงียบๆ และทุกข้อผ่านการตรวจสอบจริงบน `v1.0.0-final` แล้ว
+* การเปลี่ยนแปลงขอบเขตและกติกาทั้งหมด ได้แก่ `CHG-02` และ `DEC-01` ถึง `DEC-07` ได้รับการบันทึกไว้ครบถ้วนพร้อมเหตุผลประกอบ
+* ชุดทดสอบ Playwright E2E 13 รายการ ประกอบด้วยการทดสอบเชิงพฤติกรรมจริง 12 รายการ และการทดสอบโหลดหน้าแรกพื้นฐาน 1 รายการใน `e2e/smoke.spec.ts` ซึ่งทีมงานเปิดเผยไว้ชัดเจนใน Part D หัวข้อ 1
+
+---
+
+# Part D: การประกันคุณภาพขั้นสุดท้ายและนิยามความเสร็จสมบูรณ์ — 20 คะแนน
+
+## 1. ผล Build ชุดทดสอบอัตโนมัติ และ CI บน Commit สุดท้าย 84016cc
+
+ผลทั้งหมดด้านล่างมาจากการเช็กเอาต์สาขา `main` ที่ commit `84016cc82efcb4652ef0e941bdaf25a0948a3d8e` แท็ก `v1.0.0-final` เมื่อวันที่ 12 ธันวาคม 2569 เวลา 11:05 ถึง 11:07 น. โดยบันทึกผลรันฉบับเต็มอยู่ในภาคผนวก 5
+
+| ด่านตรวจสอบ | คำสั่งที่ใช้รันจริงบน 84016cc | ผ่าน | ล้มเหลว | ข้าม | ผลสรุปและเวลา |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| ตรวจชนิดข้อมูล TypeScript | `npm run typecheck` | ทั้งหมด | 0 | 0 | ผ่าน exit 0 |
+| ตรวจมาตรฐานโค้ด Lint | `npm run lint` | ทั้งหมด | 0 | 0 | ผ่าน exit 0 |
+| สร้างไฟล์ Production Build | `npm run build` | ทั้งหมด | 0 | 0 | ผ่าน 63 โมดูล ใช้เวลา 1.10 วินาที |
+| ทดสอบฝั่งเซิร์ฟเวอร์ Vitest | `npm test --workspace=server` | 232 ใน 33 ไฟล์ | 0 | 0 | ผ่าน ใช้เวลา 31.26 วินาที |
+| ทดสอบฝั่งไคลเอนต์ Vitest | `npm test --workspace=client` | 46 ใน 7 ไฟล์ | 0 | 0 | ผ่าน ใช้เวลา 7.84 วินาที |
+| ทดสอบ E2E Playwright | `npm run test:e2e` | 13 ใน 6 ไฟล์ | 0 | 0 | ผ่าน ใช้เวลา 46.8 วินาที |
+| **รวมชุดทดสอบอัตโนมัติทั้งหมด** | **Server 232 + Client 46 + E2E 13** | **291** | **0** | **0** | **ผ่านครบ 100%** |
+| ทดสอบความคงอยู่ Local Docker | `npm run test:persistence` | 3 ตั๋ว + CRY-004 | 0 | 0 | ผ่าน exit 0 |
+| ตรวจกฎห้ามข้ามเทสต์ R4 | `git grep` หา `.skip`, `.only`, `.fixme` | Positive ผ่าน, จริง 0 จุด | 0 | 0 | ผ่าน ไม่มีเทสต์ถูกข้าม |
+| ตรวจ Lockfile และ CI/CD | `npm ci --dry-run` และ Actions รอบ `#48925758972` | ทั้งหมด | 0 | 0 | ผ่าน ใช้เวลา 3 นาที 27 วินาที |
+
+> **หมายเหตุความโปร่งใสของไฟล์ `e2e/smoke.spec.ts`:** ในจำนวน E2E ทั้งหมด 13 รายการ มี 12 รายการที่เป็นการทดสอบเชิงพฤติกรรมเต็มรูปแบบ ครอบคลุม `analytics`, `cancel-rejoin`, `full-journey`, `join-queue`, `public-board` และ `responsive` ส่วนอีก 1 รายการใน `e2e/smoke.spec.ts` เป็นการตรวจพื้นฐานว่าหน้าแรกโหลดได้และมีคำว่า `PopQueue` ใน title และหัวข้อ `h1`
+
+---
+
+## 2. ตัวอย่างโค้ดชุดทดสอบอัตโนมัติพร้อมผลรันจริงบน 84016cc
+
+### ตัวอย่างที่ 1 การทดสอบกติกาธุรกิจและสูตรคำนวณ — ฟีเจอร์ F-08 สถิติบริการประจำวัน
+
+ไฟล์ `server/tests/api/analytics.test.ts` กรณี `TEST-45A` ทดสอบการสร้างข้อมูลตั๋วครบทั้ง 4 สถานะ การคำนวณค่าเฉลี่ยเวลารอ เวลาบริการ อัตราไม่มาแสดงตัว และการใช้วันที่เริ่มต้นตามเวลาไทยจาก `FakeClock`
+
+```ts
+it('TEST-45A (AC-45.1, AC-45.3): aggregates daily ticket counts and exact KPI formulas for assigned series', async () => {
+  const staffCry = await prisma.user.findUniqueOrThrow({ where: { username: 'staff_crybaby' } });
+  const collector1 = await prisma.user.findUniqueOrThrow({ where: { username: 'collector1' } });
+  const collector2 = await prisma.user.findUniqueOrThrow({ where: { username: 'collector2' } });
+  const crySeries = await prisma.series.findUniqueOrThrow({ where: { code: 'CRY' } });
+
+  const staffToken = signTestToken(staffCry.id, staffCry.role, staffCry.tokenVersion);
+  const targetQueueDate = new Date('2026-11-24T00:00:00.000Z');
+  const baseCreatedAt = new Date('2026-11-24T03:00:00.000Z');
+  const rows = [];
+  let qNum = 1;
+
+  // สร้างตั๋ว COMPLETED 18 ใบ เวลารอ 342 วินาที เวลาบริการ 185 วินาที
+  for (let i = 0; i < 18; i++) {
+    const createdAt = new Date(baseCreatedAt.getTime() + i * 1000);
+    const calledAt = new Date(createdAt.getTime() + 342 * 1000);
+    const startedAt = new Date(calledAt.getTime() + 18 * 1000);
+    const completedAt = new Date(startedAt.getTime() + 185 * 1000);
+    rows.push({
+      userId: collector1.id, seriesId: crySeries.id, handledByStaffId: staffCry.id,
+      queueDate: targetQueueDate, queueNumber: qNum, displayNumber: `CRY-${String(qNum).padStart(3, '0')}`,
+      status: TicketStatus.COMPLETED, createdAt, calledAt, startedAt, completedAt,
+    });
+    qNum++;
   }
+
+  // สร้างตั๋ว NO_SHOW 2 ใบ เวลารอ 342 วินาที
+  for (let i = 0; i < 2; i++) {
+    const createdAt = new Date(baseCreatedAt.getTime() + (20 + i) * 1000);
+    const calledAt = new Date(createdAt.getTime() + 342 * 1000);
+    rows.push({
+      userId: collector1.id, seriesId: crySeries.id, handledByStaffId: staffCry.id,
+      queueDate: targetQueueDate, queueNumber: qNum, displayNumber: `CRY-${String(qNum).padStart(3, '0')}`,
+      status: TicketStatus.NO_SHOW, createdAt, calledAt, forfeitedAt: new Date(calledAt.getTime() + 125 * 1000),
+    });
+    qNum++;
+  }
+
+  // สร้างตั๋ว CANCELLED 3 ใบ ไม่ถูกนำมาคำนวณในตัวหารของ noShowRate
+  for (let i = 0; i < 3; i++) {
+    const createdAt = new Date(baseCreatedAt.getTime() + (30 + i) * 1000);
+    rows.push({
+      userId: collector1.id, seriesId: crySeries.id, queueDate: targetQueueDate,
+      queueNumber: qNum, displayNumber: `CRY-${String(qNum).padStart(3, '0')}`,
+      status: TicketStatus.CANCELLED, createdAt, forfeitedAt: new Date(createdAt.getTime() + 60 * 1000),
+    });
+    qNum++;
+  }
+
+  // สร้างตั๋ว WAITING 2 ใบ แยกบัญชีลูกค้าตามกฎ BR-02 v2
+  for (const user of [collector1, collector2]) {
+    rows.push({
+      userId: user.id, seriesId: crySeries.id, queueDate: targetQueueDate,
+      queueNumber: qNum, displayNumber: `CRY-${String(qNum).padStart(3, '0')}`,
+      status: TicketStatus.WAITING, createdAt: new Date(baseCreatedAt.getTime() + 40 * 1000),
+    });
+    qNum++;
+  }
+  await prisma.queueTicket.createMany({ data: rows });
+
+  const res = await request(app)
+    .get('/api/staff/analytics?date=2026-11-24')
+    .set(getAuthHeader(staffToken));
+
+  expect(res.status).toBe(200);
+  expect(res.body.data.series[0]).toEqual({
+    seriesCode: 'CRY', seriesName: crySeries.name,
+    totalTickets: 25, completedCount: 18, cancelledCount: 3, noShowCount: 2, waitingCount: 2,
+    avgWaitTimeSeconds: 342, avgServiceTimeSeconds: 185, noShowRate: 0.1,
+  });
+
+  // เมื่อไม่ระบุ date ระบบต้องใช้วันที่ปัจจุบันตามเวลาไทยจาก Application Clock
+  const fakeClock = new FakeClock(new Date('2026-11-24T10:30:00+07:00'));
+  const defaultDateRes = await request(createApp({ clock: fakeClock }))
+    .get('/api/staff/analytics')
+    .set(getAuthHeader(staffToken));
+  expect(defaultDateRes.status).toBe(200);
+  expect(defaultDateRes.body.data.date).toBe('2026-11-24');
+});
+```
+
+**ผลรันจริงจาก `04_server_vitest.log` บน commit `84016cc`:**
+```text
+✓ tests/api/analytics.test.ts > TEST-45A: aggregates daily ticket counts and exact KPI formulas for assigned series
+✓ tests/api/analytics.test.ts > TEST-45D: strictly partitions by queueDate and matches hand-calculated averages
+```
+
+### ตัวอย่างที่ 2 การทดสอบการจำกัดสิทธิ์เจ้าของข้อมูล — รหัส 403 FORBIDDEN_OWNERSHIP แบบไม่รั่วไหลข้อมูล
+
+ไฟล์ `server/tests/api/ticket-security.test.ts` กรณี `TEST-37` บรรทัดที่ 38 ถึง 74 บนแท็ก `v1.0.0-final` ยืนยันว่าเมื่อลูกค้าคนอื่นพยายามเรียกดูตั๋วของ `collector1` ระบบจะปฏิเสธด้วยรหัส 403 `FORBIDDEN_OWNERSHIP` และตรวจสอบเนื้อความตอบกลับว่าไม่มีเลขคิว ชื่อเจ้าของ สถานะ หรือรหัสซีรีส์หลุดออกมาเลย
+
+![รูปที่ 14](./evidence/15-code-test37-github.png)
+
+**รูปที่ 14:** ภาพซอร์สโค้ดจริงจาก GitHub ที่แท็ก `v1.0.0-final` ของไฟล์ `server/tests/api/ticket-security.test.ts` บรรทัด 38–74 แสดงการทดสอบสิทธิ์เจ้าของ `TEST-37`
+
+**ผลรันจริงจาก `04_server_vitest.log` บน commit `84016cc`:**
+```text
+✓ tests/api/ticket-security.test.ts > TEST-37: rejects foreign collector with 403 FORBIDDEN_OWNERSHIP without leaking metadata
+✓ tests/api/ticket-security.test.ts > TEST-38: rejects cross-series Box Master (LAB) with 403 FORBIDDEN_SERIES
+Test Files  33 passed (33)
+     Tests  232 passed (232)
+```
+
+---
+
+## 3. บันทึกผลการทดสอบยอมรับอิสระและการทดสอบซ้ำ
+
+### 3.1 ฐานการทดสอบอิสระจาก Lab 6 โดยทีม Omega-3
+
+* **ผู้ทดสอบอิสระ:** นางสาวแพรวา สภานนท์ `@PhraewaS` และนางสาวณัฐวดี ภูเขม่า `@guluJa` ทีม Omega-3
+* **สรุปผลระหว่างวันที่ 19–22 พฤศจิกายน 2569:** ผ่านเกณฑ์ฐาน 9/9 กรณีบนรุ่น `v0.2.0-lab5` ค้นพบข้อบกพร่อง `DEF-02` Issue `#47` กรณีไม่ส่งรหัสผ่านแล้วระบบตอบ 500 ซึ่งทีมแก้ไขด้วย TDD และผู้ทดสอบตรวจซ้ำจนผ่านบน `2aee62b` ส่วนข้อสังเกต `LIM-01` เรื่องตัวนับเวลารีเซ็ตเมื่อรีเฟรชถูกปิดเรียบร้อยในฟีเจอร์ F-06 ของสปรินต์ 2
+
+### 3.2 ผลการทดสอบยอมรับอิสระรอบสุดท้ายครบ 15 กรณีบน v1.0.0-final
+
+* **ผู้ทดสอบและผู้ตัดสินผลอิสระ:** นางสาวแพรวา สภานนท์ `@PhraewaS` ทีม Omega-3 ใช้ Codex ช่วยรันคำสั่งเบราว์เซอร์และ API ภายใต้การควบคุมของตนเอง โดยกรอกรหัสผ่านเอง ตรวจแก้สคริปต์จับเวลาของชุดทดสอบและรันซ้ำจนผ่าน 21/21 และตรวจสอบภาพหน้าจอทั้ง 8 ภาพและบันทึก API ด้วยตนเอง
+* **ช่วงเวลาทดสอบ:** วันที่ 12 ธันวาคม 2569 เวลา 12:16 ถึง 13:14 น. บน https://popqueue-5now4hkvsa-as.a.run.app รุ่น `84016cc`
+* **บันทึกการลงนาม:** PR `#93` ความคิดเห็น `#7646217659` ผลรวม **ACCEPT WITH MINOR NOTES** ผ่านครบ **15/15 กรณี** และ **ไม่พบข้อบกพร่องของแอปพลิเคชันเลย**
+
+| รหัส | ขอบเขตที่ทดสอบ | ผู้ตรวจ | เวอร์ชัน | ผลที่คาดหวัง | ผลที่สังเกตได้จริง | ผลลัพธ์ |
+| :---: | :--- | :---: | :---: | :--- | :--- | :---: |
+| UAT-01 | Health, Series, Login และ Footer | `@PhraewaS` | `84016cc` | คืน 200, commit ตรง, Footer แสดง `v1.0.0-final`, พาไปถูกหน้าตามบทบาท | ตรงทุกจุด Footer แสดง `PopQueue v1.0.0-final • Commit: 84016cc` | ผ่าน |
+| UAT-02 | วงจรคิวครบขั้นตอนและ Polling | `@PhraewaS` | `84016cc` | ตั๋วเปลี่ยนจากรอจนเสร็จและจอลูกค้าอัปเดตเองโดยไม่รีเฟรช | `CRY-004` จบครบวงจร จอลูกค้าอัปเดตอัตโนมัติไม่รีเฟรช | ผ่าน |
+| UAT-03 | ลำดับ FIFO และ `waitingAhead` | `@PhraewaS` | `84016cc` | เรียกคิวเก่าสุดก่อนและจำนวนคิวก่อนหน้าลดลง 1 ทันที | `waitingAhead` ลดจาก 1 เหลือ 0 และเรียกตรงลำดับ FIFO | ผ่าน |
+| UAT-04-v2 | ตรวจซ้ำ BR-02 v2 และซีรีส์ปิด | `@PhraewaS` | `84016cc` | ถือ 2 ซีรีส์พร้อมกันได้ ซ้ำซีรีส์เดิม 409 ซีรีส์ปิด SKP 409 | ถือ `CRY` และ `LAB` คู่กันได้ ซ้ำได้ 409 และ `SKP` ได้ 409 | ผ่าน |
+| UAT-05 | คิวว่าง, พนักงานติดคิว, ข้ามสถานะ | `@PhraewaS` | `84016cc` | คิวว่าง 404, ติดคิว 409 `STAFF_BUSY`, ข้ามขั้น 400 | คืน 404 `EMPTY_QUEUE`, 409 `STAFF_BUSY`, 400 ครบตรง | ผ่าน |
+| UAT-06 | ตรวจซ้ำ #47, 401, 403 และ Logout | `@PhraewaS` | `84016cc` | ขาดรหัส 400, ผิดพลาด 401 เหมือนกัน, ผิดบทบาท `/forbidden`, หลังออกได้ 401 | ผ่านครบทุกข้อ รวม Token เก่าหลัง Logout ถูกปฏิเสธ 401 | ผ่าน |
+| UAT-07 | สิทธิ์เจ้าของ, ซีรีส์, ผู้เรียก และ UUID | `@PhraewaS` | `84016cc` | แยก 403 ตรงตามสาเหตุทั้ง 3 แบบ UUID ผิด 400 ไม่พบ 404 | คืน 403 `OWNERSHIP`, `SERIES`, `NOT_HANDLER`, 400, 404 ครบ | ผ่าน |
+| UAT-08 | คงอยู่หลังรีเฟรชและประวัติตั๋วเสร็จ | `@PhraewaS` | `84016cc` | รีเฟรชแล้วตั๋วไม่หาย และตั๋วเสร็จมีเวลาครบ 4 ช่วง | ข้อมูลอยู่ครบหลัง F5 และมี `createdAt` ถึง `completedAt` ครบ | ผ่าน |
+| UAT-09 | การแสดงผลจอมือถือและจอทีวี | `@PhraewaS` | `84016cc` | ไม่มีแถบเลื่อนแนวนอนที่ 375x667 ทุกหน้าและ 1920x1080 ที่ `/board` | มือถือ `360 <= 375` ครบ 5 หน้า และ `/board` ทีวี `1920 = 1920` | ผ่าน |
+| UAT-10 | ยกเลิกคิว F-05 และรับใหม่ไม่ย้อนเลข | `@PhraewaS` | `84016cc` | มีหน้าต่างยืนยัน ขึ้นหน้าว่างสะอาด และรับใหม่ได้เลขถัดไป | หน้าว่างสะอาด เลขเพิ่ม `CRY-002` เป็น `003` และ `007` เป็น `008` | ผ่าน |
+| UAT-11 | ตรวจซ้ำ LIM-01 และ No-Show 120 วิ | `@PhraewaS` | `84016cc` | รีเฟรชไม่กลับ 02:00 ก่อนครบได้ 400 หลังครบได้ 200 และหลุดติดคิว | รีเฟรชต่อที่ `01:41`, ก่อนครบ 400, หลัง 135.4 วิ ได้ 200 หลุด Busy | ผ่าน รอบซ้ำ |
+| UAT-12 | บอร์ดสาธารณะ F-07 ปลอด PII | `@PhraewaS` | `84016cc` | เปิดได้ไม่ล็อกอิน อัปเดตเอง และ JSON ไม่มีข้อมูลตัวตน | เปิดไม่ล็อกอิน อัปเดตเอง และตรวจไม่พบคีย์ข้อมูลตัวตนเลย | ผ่าน |
+| UAT-13 | เปิดปิดซีรีส์ F-09 และคิวเดิมจบได้ | `@PhraewaS` | `84016cc` | ปิดแล้วขึ้นป้ายปิดรับคิว คิวเดิมจบได้ คิวใหม่ได้ 409 เปิดกลับได้ | ขึ้นป้าย `ปิดรับคิวใหม่` ใบเดิม `CRY-004` จบได้ ใบใหม่ 409 เปิดคืนได้ | ผ่าน |
+| UAT-14 | สถิติรายวัน F-08 และสิทธิ์ 400/403 | `@PhraewaS` | `84016cc` | จบคิวเพิ่มยอด +1 วันที่ผิด 400 ลูกค้า 403 ข้ามซีรีส์ 403 | API เพิ่ม `9` เป็น `10` และ `4` เป็น `5` วันที่ผิด 400 สิทธิ์ผิด 403 ครบ | ผ่าน |
+| UAT-15 | Rate Limit ครั้งที่ 11 และข้อยกเว้น | `@PhraewaS` | `84016cc` | ครั้งที่ 11 ได้ 429 พร้อม `Retry-After` และเส้นทางยกเว้นได้ 200 | รอบใหม่ครบ 10 ครั้ง ครั้งที่ 11 ได้ 429 `Retry-After: 762` เส้นทางยกเว้น 200 | ผ่าน |
+
+---
+
+## 4. ทะเบียนข้อบกพร่องฉบับสมบูรณ์
+
+| รหัส | แหล่งที่มา | ระดับความรุนแรง | อาการที่พบ | การแก้ไขและรุ่นที่ปิด | ผลการตรวจซ้ำ | ค้างอยู่หรือไม่ |
+| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| **DEF-01** | งานซ้อม Lab 6 #46 | สูง ระหว่างซ้อม | การตรวจสอบคำขอรับคิว | สาขาซ้อมไม่เคยรวมเข้า `main` และปิดงานแล้ว | ไม่เกี่ยวข้องกับรุ่นจริง | ไม่ค้าง |
+| **DEF-02** | UAT Lab 6 ทีม Omega-3 #47 | สูง บล็อกการปล่อย | ไม่ส่งรหัสผ่านตอนล็อกอินแล้วระบบตอบ 500 แทน 400 | แก้ด้วย TDD `47e2824` → `72e1bb5` ลง `main` ที่ `2aee62b` | ทีม Omega-3 ตรวจซ้ำผ่านทั้งใน Lab 6 และ UAT-06 บน `84016cc` | ไม่ค้าง |
+| **LIM-01** | ข้อสังเกต UAT Lab 6 #47 | เล็กน้อย | รีเฟรช `/my-ticket` แล้วตัวนับถอยหลังกลับเป็น 02:00 | ปิดในฟีเจอร์ F-06 PR `#72` ด้วยการซิงก์ `serverNow` | ผ่าน `TEST-43J` และ UAT-11 บน `84016cc` เดินต่อที่ `01:41` | ไม่ค้าง |
+| **LIM-02** | การตรวจ D2 #80 | เล็กน้อย | ข้อความท้ายหน้าเว็บเขียนรุ่นเก่า `v0.2.0-lab5` แบบตายตัว | ปิดใน PR `#91` เปลี่ยนมาใช้ `VITE_APP_VERSION` | ผ่าน `App.test.tsx` และ UAT-01 บน `84016cc` | ไม่ค้าง |
+| **UAT รอบสุดท้าย** | PR `#93` ทีม Omega-3 | ไม่มี | ทดสอบครบทั้ง 3 สปรินต์ 15 กรณี | ไม่พบข้อบกพร่องของระบบเลย | ผ่าน 15/15 ระดับ `ACCEPT WITH MINOR NOTES` | **ไม่มีบั๊กค้าง** |
+
+---
+
+## 5. หลักฐานการติดตั้งบน Google Cloud Run และความคงอยู่ของข้อมูล
+
+* **สายพานการส่งมอบอัตโนมัติใน `.github/workflows/deploy.yml`:** ยืนยันตัวตนแบบไร้ไฟล์กุญแจผ่าน WIF OIDC → รันชุดทดสอบและสร้าง Docker image พร้อมฝัง `GIT_SHA=84016cc` และ `APP_VERSION=v1.0.0-final` → สั่งรันการย้ายฐานข้อมูล `popqueue-migrate` ให้เสร็จก่อน → อัปเดต Cloud Run revision ใหม่ด้วย `--max-instances=1` → รัน `deploy/smoke_test.py` อัตโนมัติ
+* **ข้อมูลรอบการดีพลอยรุ่นสุดท้าย `v1.0.0-final`:**
+  * รอบ GitHub Actions `Deploy demo`: **`#48925758972`** สถานะสำเร็จ ใช้เวลา 3 นาที 27 วินาที
+  * รหัสอิมเมจที่ล็อกถาวร: `asia-southeast1-docker.pkg.dev/cpe334-bfteam/popqueue/popqueue@sha256:076afa0e63539414a90c6c96e1b4fc79058e62aa2293ca53289a54862706cd8f`
+  * งาน Migration ฐานข้อมูล: **`popqueue-migrate-ppv42`** ทำงานสำเร็จครบถ้วน
+  * Cloud Run Revision ปัจจุบัน: **`popqueue-00011-962`** รับทราฟฟิก 100% จำกัดจำนวนอินสแตนซ์สูงสุดเท่ากับ 1
+  * ผล Smoke Test หลังดีพลอย: ผ่านครบทั้ง `/api/health`, `/api/ready`, `/` และ `/api/series`
+
+![รูปที่ 15](./evidence/09-cloud-run-revision.png)
+
+**รูปที่ 15:** ภาพหน้าจอ Google Cloud Run Console ยืนยัน Revision `popqueue-00011-962`, ค่า `Revision max instances: 1` ตาม DEC-07, อิมเมจจาก Artifact Registry และพอร์ต 3000 โดยไม่เปิดเผยค่าลับใดๆ
+
+* **หลักฐานความคงอยู่ของข้อมูลทั้งบน Cloud SQL จริงและ Local Docker:**
+  1. **บน Cloud SQL ข้ามการดีพลอย Revision ใหม่:** ก่อนดีพลอยวันที่ 12 ธันวาคม 2569 เวลา 10:12 น. บน revision เดิม `popqueue-00010-8xw` ทีมงานสร้างตั๋ว `CRY-001` รหัส `f3a32418-72c9-497d-8967-880148e5a3f7` จากนั้นปล่อย PR `#92` ขึ้น revision ใหม่ `popqueue-00011-962` และรัน Migration `popqueue-migrate-ppv42` เมื่อตรวจสอบเวลา 11:01 น. บน revision ใหม่ พบข้อมูลตั๋วรหัสเดิมอยู่ครบตรงเวลาสร้างเดิม `2026-12-12T03:12:14.128Z` ก่อนยกเลิกทำความสะอาดให้ `waitingCount` กลับเป็น 0
+  ```json
+  // ก่อนดีพลอยบน revision popqueue-00010-8xw (POST /api/tickets/join -> HTTP 201)
+  {"data":{"ticketId":"f3a32418-72c9-497d-8967-880148e5a3f7","displayNumber":"CRY-001","queueNumber":1,"queueDate":"2026-12-12","status":"WAITING","seriesName":"Crybaby Sunset Concert","createdAt":"2026-12-12T03:12:14.128Z"}}
+
+  // หลังดีพลอยขึ้น revision popqueue-00011-962 และรัน Migration (GET /api/tickets/f3a32418-... -> HTTP 200)
+  {"data":{"id":"f3a32418-72c9-497d-8967-880148e5a3f7","displayNumber":"CRY-001","status":"WAITING","series":{"id":"c15d6745-97aa-4784-a38a-da06c09817be","code":"CRY","name":"Crybaby Sunset Concert"},"createdAt":"2026-12-12T03:12:14.128Z","calledAt":null,"startedAt":null,"completedAt":null}}
   ```
-* **Formulas:**
-  1. `totalTickets` = count of all tickets for that `(seriesId, queueDate)` across all statuses (`WAITING`, `CALLED`, `UNBOXING`, `COMPLETED`, `CANCELLED`, `NO_SHOW`).
-  2. `noShowRate` = `(completedCount + noShowCount) === 0 ? 0 : Number((noShowCount / (completedCount + noShowCount)).toFixed(2))` (excludes `CANCELLED`).
-  3. `avgWaitTimeSeconds` = `Math.round(avg((calledAt - createdAt) / 1000))` for tickets where `calledAt != null` (`0` if none).
-  4. `avgServiceTimeSeconds` = `Math.round(avg((completedAt - startedAt) / 1000))` for `COMPLETED` tickets where `startedAt != null && completedAt != null` (`0` if none).
-* **Deterministic Error Handling:** (1) `401 UNAUTHENTICATED`, (2) `403 FORBIDDEN_ROLE` (Collector), (3) `400 VALIDATION_ERROR` (invalid calendar `date` e.g. `2026-02-31`, `2026-99-99`, `invalid` or non-UUID `seriesId`), (4) `403 FORBIDDEN_SERIES` (unassigned `seriesId`).
-* **UI Specification:** Analytics tab inside `/staff/counter` (`StaffCounterPage.tsx` / `StaffAnalyticsPanel.tsx`) with Date picker (default today ICT), per-series KPI cards, Loading Skeleton, Empty State (`totalTickets === 0`), Error Alert, Invalid Date Warning, Responsive `375px`–`1920px`.
-* **AC & STS (`AC-45.1..45.4` / `TEST-45A..45E`):**
-  | Test ID | AC | Level | Test File | Inputs | Expected Output |
-  | :---: | :---: | :---: | :--- | :--- | :--- |
-  | **`TEST-45A`** | `AC-45.1`, `AC-45.3` | Integration | `server/tests/api/analytics.test.ts` | Seed 18 Completed, 2 No-Show, 3 Cancelled, 2 Waiting with exact timestamps | `totalTickets: 25`, `completedCount: 18`, `noShowRate: 0.10`, `avgWaitTimeSeconds: 342`, `avgServiceTimeSeconds: 185` |
-  | **`TEST-45B`** | `AC-45.2` | Security | `server/tests/api/analytics.test.ts`, `unauthenticated.test.ts` | (1) No auth; (2) Collector JWT; (3) `staff_labubu` `?seriesId=<CRY_ID>`; (4) `staff_crybaby` no filter | (1) `401`; (2) `403 FORBIDDEN_ROLE`; (3) `403 FORBIDDEN_SERIES`; (4) returns `CRY` only |
-  | **`TEST-45C`** | `AC-45.3` | Boundary | `server/tests/api/analytics.test.ts` | Empty date (`date=2026-01-01`) | `200`, all counts `0`, `avgWaitTimeSeconds: 0`, `avgServiceTimeSeconds: 0`, `noShowRate: 0` |
-  | **`TEST-45D`** | `AC-45.1`, `AC-45.3` | Integration | `server/tests/api/analytics.test.ts` | Tickets across 2 different `queueDate` values with manual Prisma timestamps | Strict `queueDate` isolation + exact hand-calculated averages |
-  | **`TEST-45E`** | `AC-45.4` | Validation | `server/tests/api/analytics.test.ts` | `date=invalid`, `date=2026-99-99`, `date=2026-02-31`, `seriesId=not-uuid` | `400 VALIDATION_ERROR` for all cases |
-  | **Client/E2E** | `AC-45.1..45.4` | Component / E2E | `client/src/tests/staff.test.tsx`, `e2e/analytics.spec.ts` | Staff toggles Analytics tab, selects date, verifies live completed + cancelled tickets | KPI cards render accurately; empty/error states handled; responsive |
+  2. **บน Local Docker Restart:** คำสั่ง `npm run test:persistence` บน commit `84016cc` ผ่าน 100% ตั๋ว `CRY-001` ถึง `CRY-003` ใน 3 สถานะอยู่ครบหลังรีสตาร์ตคอนเทนเนอร์ฐานข้อมูล และคิวถัดไปเดินต่อที่ `CRY-004` อย่างต่อเนื่อง
 
 ---
 
-## 4.9 Feature Contract: `F-09` — Series Availability Control (Sprint 3 — Accepted `v0.5.0-d2-rc` `#67`)
-* **Scope & Linked Requirements:** `FR-15`, `BR-04`, `BR-05`, `BR-09`. `PATCH /api/staff/series/:id/status` (`{ isActive: boolean }`) scoped to assigned series; closed series blocks new joins (`409 SERIES_CLOSED`) while existing `WAITING`/`CALLED`/`UNBOXING` tickets continue normally through `callNext`/`startUnboxing`/`complete`; `GET /api/staff/tickets` includes `isActive` without filtering closed series out; Toggle Switch UI on `StaffCounterPage.tsx` with loading/disabled/toast/rollback-on-error.
-* **AC & STS (`AC-46.1..46.5` / `TEST-46A..46F`):** `server/tests/api/series-toggle.test.ts`, `server/tests/api/staff-tickets.test.ts`, `client/src/tests/staff.test.tsx` *(all PASS on `v0.5.0-d2-rc`)*.
+## 6. การทบทวน Product Definition of Done และรายการหนี้ทางเทคนิค
+
+### 6.1 การทบทวนตามนิยามความเสร็จสมบูรณ์ 7 มิติ
+
+| มิติของ DoD | เกณฑ์การตรวจรับ | หลักฐานยืนยันบน v1.0.0-final | สถานะ |
+| :--- | :--- | :--- | :---: |
+| 1. พฤติกรรมระบบครบถ้วน | ครบฟีเจอร์ F-01 ถึง F-09, S3-HARDEN กฎธุรกิจ และสิทธิ์ฝั่ง Backend | Part A ตารางสรุป สาธิต 7 กรณี และเมทริกซ์สิทธิ์ | ครบถ้วน |
+| 2. ชุดทดสอบอัตโนมัติ | Build, Typecheck, Lint, เทสต์ 291 รายการ และความคงอยู่ ผ่าน 0 ข้าม | Part D หัวข้อ 1–2 และภาคผนวก 5 | ครบถ้วน |
+| 3. การรีวิวและรวมโค้ด | ทุก PR มีการรีวิวเชิงลึก CI ผ่าน และรวมเข้า `main` ผ่าน Release PR | Part B หัวข้อ 1–2 พร้อมภาพ GitHub PR จริง | ครบถ้วน |
+| 4. การทดสอบยอมรับอิสระ | ผู้ทดสอบนอกทีมรันและลงนามรับรองทั้ง 15 กรณีบนรุ่นสุดท้าย | Part D หัวข้อ 3 โดย `@PhraewaS` ทีม Omega-3 | ครบถ้วน |
+| 5. การดีพลอยและข้อมูลคงอยู่ | ดีพลอยอัตโนมัติผ่าน WIF และพิสูจน์ข้อมูลอยู่ครบข้ามการดีพลอย | Part D หัวข้อ 5 รอบ `#48925758972` และ Cloud SQL | ครบถ้วน |
+| 6. เอกสารวิศวกรรม | ครบ SRS, ทะเบียนฟีเจอร์, SDS, สัญญาทั้งหมด, สอบกลับ และ `README.md` | Part C, ภาคผนวก 1–4 และ 6 | ครบถ้วน |
+| 7. ความปลอดภัยและค่าคอนฟิก | ไม่มีรหัสลับใน Git หรือ PDF และมีคู่มือ `.env.example` ครบ | ภาคผนวก 6 และผลตรวจไม่พบค่าลับรั่วไหล | ครบถ้วน |
+
+### 6.2 ข้อจำกัดที่ทราบและทะเบียนหนี้ทางเทคนิค
+
+หนี้ทางเทคนิคด้านล่างคือการประนีประนอมเชิงออกแบบที่ทีมบันทึกรับทราบไว้สำหรับการขยายระบบในอนาคต ไม่ใช่ฟีเจอร์บังคับที่ยังทำไม่เสร็จ โดยปัจจุบันไม่มีข้อบกพร่องร้ายแรงค้างอยู่
+
+| รหัส | ประเภท | รายละเอียด | ผลกระทบ | แนวทางพัฒนาต่อที่เหมาะสม |
+| :---: | :--- | :--- | :--- | :--- |
+| **G-07** | ข้อจำกัดที่ทราบ | ไม่มีงานอัตโนมัติยกเลิกตั๋วที่ค้างข้ามคืน โดยคิวจะเรียงวันที่เก่าขึ้นก่อนเสมอ | หากพนักงานลืมเคลียร์คิวก่อนปิดร้าน ตั๋ววันก่อนจะค้างอยู่ในคิววันถัดไป | พนักงานเคลียร์คิวให้จบก่อนปิดร้าน หรือเพิ่ม Cloud Scheduler ปิดคิวค้างตอนเที่ยงคืน |
+| **TD-01** | หนี้ทางเทคนิค | Endpoint `/api/tickets/my-ticket` ยังส่งฟิลด์ `data.ticket` คู่กับ `data.tickets` | เพิ่มขนาดข้อมูลเล็กน้อยและต้องดูแล 2 ฟิลด์คู่กัน | ถอดฟิลด์ `data.ticket` ออกเมื่อปรับชุดทดสอบเก่าทั้งหมดมาอ่าน `data.tickets` อย่างเดียว |
+| **TD-02** | หนี้ทางเทคนิค | หน้า `MyTicketPage.tsx` คงเงื่อนไข fallback อ่าน `data.ticket` เผื่อกรณีข้อมูลเก่า | โค้ดอ่านผลลัพธ์มีเงื่อนไขซ้อนเพิ่มขึ้นเล็กน้อย | ปรับ mock ของเทสต์รุ่นแรกแล้วลบเงื่อนไข fallback ออก |
+| **TD-03** | หนี้ทางเทคนิค | หน้า `/series` ยังไม่ติดป้ายเตือนบนการ์ดซีรีส์ว่าลูกค้ามีคิวอยู่แล้ว โดยรอให้ Backend ตอบ 409 | ผู้ใช้ทราบหลังกดปุ่มแทนที่จะเห็นล่วงหน้า แต่ไม่กระทบความถูกต้องของข้อมูล | เรียก `/api/tickets/my-ticket` มาไฮไลต์สถานะบนการ์ดซีรีส์ในรุ่นถัดไป |
+| **TD-04** | ปิดแล้วใน #80 | ป้ายเวอร์ชันท้ายหน้าเว็บเคยเขียนแบบตายตัวใน `Layout.tsx` | ป้ายไม่เปลี่ยนตามรุ่นที่ปล่อย | ปิดเรียบร้อยใน PR `#91` โดยดึงค่าผ่าน `VITE_APP_VERSION` |
+| **TD-05** | หนี้ทางเทคนิคและข้อจำกัด | ตัวนับ Rate Limit เก็บในหน่วยความจำจึงต้องจำกัด Cloud Run ไว้ 1 อินสแตนซ์ และผู้ใช้หลัง NAT เดียวกันแชร์โควตา IP | จำกัดการขยายหลายอินสแตนซ์พร้อมกันและอาจกระทบผู้ใช้หลัง Wi-Fi สาธารณะเดียวกัน | ย้ายตัวเก็บสถานะไปใช้ Redis หรือ GCP Memorystore และพิจารณาคีย์ร่วมกับชื่อบัญชีเมื่อขยายขนาดจริง |
 
 ---
 
-## 4.10 Contract: `S3-HARDEN` — Login Rate Limiting & Multi-Hop Proxy Trust (Sprint 3 — Issue `D3-I3` `#86`)
-* **Purpose & Scope:** Protect `POST /api/auth/login` against brute-force attempts (`NFR-07`) while keeping `/api/health`, `/api/v1/health`, `/api/ready`, and `/api/public/queue-board` 100% exempt. | **DB Impact:** `None` (in-memory store; Cloud Run set to `--max-instances 1` per `DEC-07`).
-* **Technical Specification:**
-  * Express Proxy Trust: `app.set('trust proxy', options.trustProxyHops ?? config.TRUST_PROXY_HOPS);` (default `1` hop for Cloud Run).
-  * Zod Env (`server/src/config/env.ts` + `.env.example` + `server/.env.example`): `RATE_LIMIT_WINDOW_MS` (`default(900000)`), `RATE_LIMIT_MAX` (`default(10)`), `TRUST_PROXY_HOPS` (`default(1)`).
-  * Exact HTTP `429` Envelope + Header `Retry-After: <seconds>`:
-    ```json
-    {
-      "error": {
-        "code": "RATE_LIMIT_EXCEEDED",
-        "message": "Too many login attempts from this IP, please try again after 15 minutes",
-        "statusCode": 429
-      }
-    }
-    ```
-  * Test Isolation: `server/tests/setup.ts` and `e2e/playwright.config.ts` set `RATE_LIMIT_MAX='1000'` so existing Vitest (`auth.test.ts` 14 logins) and Playwright E2E suites do not trip `429`, while `rate-limit.test.ts` instantiates `createApp({ rateLimit: { max: 10, ... }, trustProxyHops: 1 })` explicitly and `env.test.ts` validates default `10`.
-  * Lockfile Sync Rule (npm 10+/11+): sync `server/package-lock.json` via `cd server && npm install --package-lock-only --workspaces=false && npm ci --dry-run --workspaces=false`.
-* **AC & STS (`AC-47.1..47.3` / `TEST-47A..47D`):**
-  | Test ID | AC | Level | Test File | Inputs | Expected Output |
-  | :---: | :---: | :---: | :--- | :--- | :--- |
-  | **`TEST-47A`** | `AC-47.1` | Security | `server/tests/security/rate-limit.test.ts` | 11 calls to `POST /api/auth/login` from same IP (`max: 10, windowMs: 900_000`) | 1–10: `200`/`401`; 11th: `429 RATE_LIMIT_EXCEEDED` with exact contract message + `Retry-After > 0` |
-  | **`TEST-47B`** | `AC-47.1` | Boundary | `server/tests/security/rate-limit.test.ts` | Deterministic window reset (`windowMs: 1500` with `{}` `400` payload bypassing bcrypt, or `windowMs: 3000` with login) → wait `windowMs + 200ms` → retry | 11th hits `429`; after window reset request succeeds (`400`/`401`/`200`, NOT `429`) |
-  | **`TEST-47C`** | `AC-47.3` | Exemption | `server/tests/security/rate-limit.test.ts` | 20 rapid calls each to `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` | `200` on every call (`0` responses with `429`) |
-  | **`TEST-47D`** | `AC-47.2` | Security / Multi-Hop | `server/tests/security/rate-limit.test.ts` | `trustProxyHops: 1`: 10x `X-Forwarded-For: 198.51.100.1, 203.0.113.10` → 11th changes spoofed left IP to `198.51.100.99, 203.0.113.10` → then `198.51.100.1, 203.0.113.20` (Client B) | 11th on `203.0.113.10` STILL returns `429` (anti-spoofing proven); Client B `203.0.113.20` gets `200`/`401`/`400` unaffected |
-  | **`TEST-ENV`** | Config | Unit | `server/tests/unit/env.test.ts` | `loadConfig({ DATABASE_URL, JWT_SECRET })` | Defaults `RATE_LIMIT_WINDOW_MS: 900000`, `RATE_LIMIT_MAX: 10`, `TRUST_PROXY_HOPS: 1` |
+# Part E: วิดีโอสาธิตการทำงานของระบบ — 10 คะแนน
+
+## 1. ข้อมูลวิดีโอสาธิต
+
+* **ชื่อวิดีโอ:** `PopQueue — Final Product Demonstration (v1.0.0-final) | CPE 334 Team BFteam`
+* **ลิงก์ YouTube แบบ Unlisted ที่เปิดดูได้ทุกคนที่มีลิงก์:** `[FILL AFTER VIDEO UPLOAD — ตรวจสอบเปิดดูในโหมดไม่ระบุตัวตนแล้ว]`
+* **รุ่นที่สาธิต:** แท็ก `v1.0.0-final` ที่ commit `84016cc82efcb4652ef0e941bdaf25a0948a3d8e` บน Cloud Run revision `popqueue-00011-962` ที่ลิงก์ https://popqueue-5now4hkvsa-as.a.run.app
+* **ความยาววิดีโอ:** `[FILL ACTUAL DURATION — ไม่เกิน 4:00 นาที เป้าหมายประมาณ 3:45 นาที]`
+* **ผู้นำเสนอ:** นายธีรวัฒญ์ รุ่งสว่าง `@Theerawat82` และนายอภิวัชร์ ปัณฐธนาพัฒน์ `@apfirst13` นำเสนอร่วมกันบนระบบจริง โดยไม่แสดงรหัสนักศึกษาภายในวิดีโอ
+
+## 2. ดัชนีช่วงเวลาของวิดีโอ
+
+| ช่วงเวลา | หัวข้อ | เนื้อหาที่สาธิตบนระบบจริง v1.0.0-final |
+| :---: | :--- | :--- |
+| `0:00 – 0:20` | แนะนำทีมและระบบ | แนะนำทีม BFteam, โจทย์ PopQueue, ลิงก์ Cloud Run จริง, ป้ายเวอร์ชันท้ายหน้าเว็บ และ `/api/health` |
+| `0:20 – 1:25` | วงจรหลัก 3 สปรินต์และความคงอยู่ | ลูกค้า `collector1` รับคิว `CRY` และ `LAB` คู่กัน → ดูบอร์ด `/board` ปลอด PII → พนักงาน `staff_crybaby` เรียกและจบคิว → ดึงประวัติตั๋วจาก Cloud SQL |
+| `1:25 – 2:30` | กติกาธุรกิจ F-05, F-06 และ F-09 | ยกเลิกคิว `CRY` แล้วรับใหม่เลขไม่ย้อนกลับ → ปิดรับคิว `CRY` พร้อมโชว์ป้ายบน `/board` และจบตั๋วเดิม → ตัดสิทธิ์ No-Show บน `LAB` ที่รอเกิน 120 วินาที |
+| `2:30 – 3:25` | สถิติ F-08 และการปฏิเสธคำขอ 409/403 | เปิดแท็บสถิติจาก `staff_labubu` แสดงยอดและอัตรา No-Show → ทดลองรับคิวซีรีส์ปิดได้ 409 `SERIES_CLOSED` → ทดลองใช้บัญชีลูกค้าเข้า `/api/staff/analytics` ได้ 403 `FORBIDDEN_ROLE` |
+| `3:25 – 3:45` | สรุปปิดท้าย | สรุปความสมบูรณ์ 3 สปรินต์ ผลทดสอบ 291/291, UAT 15/15 และข้อจำกัดที่ทราบ G-07 และ TD-05 |
 
 ---
 
-# Appendix 5: Sprint 3 Backlog, Cross-Feature Checks & Verbatim Evidence Archive
 
-## 5.1 Milestone `#6` Execution Backlog (`Sprint 3 – Final Delivery (v1.0.0-final)`)
-| Key | GitHub Issue | Branch | Author | Reviewer | Scope Summary |
+# ภาคผนวก 1: เอกสารข้อกำหนดความต้องการซอฟต์แวร์ฉบับสมบูรณ์ SRS
+
+## 1.1 บริบทการใช้งานและบทบาทผู้ใช้งาน
+
+PopQueue เป็นระบบบริหารจัดการคิวเสมือนหน้าร้านแบบวันเดียวกันสำหรับสถานีแกะกล่องสุ่ม Art Toy ภายใต้หัวข้อที่ 9 โดยแบ่งผู้ใช้งานออกเป็น 3 กลุ่มดังนี้
+
+1. **ลูกค้าหรือนักสะสม บทบาท COLLECTOR:** ดูรายการซีรีส์ที่เปิดอยู่ รับบัตรคิวได้สูงสุด 1 ใบต่อซีรีส์ ดูคิวที่กำลังถืออยู่ กดยกเลิกคิวสถานะ `WAITING` ของตนเองได้ และดูรายละเอียดหรือประวัติตั๋วของตนเอง
+2. **พนักงานประจำสถานี บทบาท BOX_MASTER:** ดูคิวเฉพาะซีรีส์ที่ได้รับมอบหมาย กดเรียกคิวถัดไปตามลำดับมาก่อนได้ก่อน ยืนยันตัวตนลูกค้าและเริ่มแกะกล่อง ปิดจบการให้บริการ ตัดสิทธิ์ไม่มาแสดงตัวเมื่อครบ 120 วินาที สลับสถานะเปิดหรือปิดรับคิว และดูสถิติบริการประจำวัน
+3. **ผู้ชมทั่วไป Public Viewer:** เปิดดูจอบอร์ดแสดงคิวสาธารณะหน้าร้านที่หน้า `/board` โดยไม่ต้องเข้าสู่ระบบ
+
+## 1.2 สมมติฐานเชิงโดเมน A-01 ถึง A-07
+
+* **A-01 เขตเวลาและการรีเซ็ตเลขคิวรายวัน:** วันที่ของคิว `queueDate` คำนวณตามเวลาไทย `Asia/Bangkok` เลขคิวเริ่มที่ 1 ใหม่ทุกเที่ยงคืนเวลาไทย โดยควบคุมผ่านการฉีดนาฬิกาในชั้นแอปพลิเคชัน
+* **A-02 ขั้นตอนการชำระเงินก่อนรับคิว:** ลูกค้าชำระเงินซื้อกล่องสุ่มที่แคชเชียร์หลักเรียบร้อยแล้วจึงมารับบัตรคิวแกะกล่อง กรณีถูกตัดสิทธิ์ `NO_SHOW` หมายถึงเสียสิทธิ์คิวบริการรอบนั้นเท่านั้น โดยยังรับคิวใหม่ต่อท้ายแถวได้ตามการตัดสินใจ DEC-02
+* **A-03 การยืนยันตัวตนหน้าเคาน์เตอร์และนโยบายต่อตั๋ว:** การกด `Verify & Start Unboxing` คือการตรวจดูเลขคิวและชื่อผู้ใช้บนจอมือถือลูกค้าหน้าร้าน โดยมีนโยบาย 1 ตั๋วต่อ 1 รอบบริการต่อซีรีส์
+* **A-04 บัญชีและซีรีส์เริ่มต้น:** ระบบใช้บัญชี Seed 9 บัญชี ได้แก่ `collector1` ถึง `collector6`, `staff_crybaby`, `staff_crybaby2`, `staff_labubu` และซีรีส์ 3 รายการคือ `CRY`, `LAB`, `SKP` ไม่มีระบบสมัครสมาชิกเองหรือหน้าจัดการหลังบ้าน
+* **A-05 การอัปเดตสถานะแบบ Short Polling:** หน้าจอทั้งหมดอัปเดตข้อมูลอัตโนมัติทุก 3 วินาที ไม่ใช้ WebSocket หรือ Server-Sent Events
+* **A-06 การยืนยันตัวตนด้วย Stateless JWT:** ออกโทเคน HS256 อายุ 8 ชั่วโมงเก็บใน `localStorage` และรองรับการเพิกถอนข้ามอุปกรณ์ทันทีเมื่อออกจากระบบด้วยการเพิ่มค่า `User.tokenVersion`
+* **A-07 การเปิดปิดบริการรายวัน:** ร้านเปิดเป็นรอบวันต่อวัน ไม่มีสคริปต์ยกเลิกคิวค้างข้ามคืนอัตโนมัติ ซึ่งบันทึกรับทราบไว้เป็นข้อจำกัด `G-07`
+
+## 1.3 ขอบเขตที่ไม่อยู่ในระบบ
+
+* ไม่มีระบบจองคิวล่วงหน้าข้ามวัน
+* ไม่มีระบบชำระเงินออนไลน์หรือการตรวจใบเสร็จดิจิทัล
+* ไม่มีการส่งข้อความแจ้งเตือนผ่าน SMS, LINE หรือ Push Notification
+* ไม่มีงานตัดสิทธิ์ No-Show หรือยกเลิกคิวอัตโนมัติตามเวลา และไม่มีหน้าสมัครสมาชิกหรือรีเซ็ตรหัสผ่าน
+
+## 1.4 ข้อกำหนดเชิงฟังก์ชัน FR-01 ถึง FR-15
+
+* **FR-01:** ยืนยันตัวตนด้วยชื่อผู้ใช้และรหัสผ่านที่เข้ารหัส Bcrypt cost อย่างน้อย 10 แล้วออก JWT พร้อม `tokenVersion`
+* **FR-02:** เพิกถอนโทเคนทันทีเมื่อออกจากระบบด้วยการเพิ่มค่า `tokenVersion` และคืนข้อมูลผู้ใช้พร้อมซีรีส์ที่ดูแลผ่าน `/api/auth/me`
+* **FR-03:** แสดงรายการซีรีส์ สถานะเปิดปิด และจำนวนคิวรอปัจจุบันแบบสาธารณะ
+* **FR-04:** ให้ลูกค้ารับบัตรคิวในซีรีส์ที่เปิดอยู่พร้อมออกเลขคิวต่อเนื่องรายวันเริ่มต้นที่ 1
+* **FR-05:** ให้ลูกค้าดูบัตรคิวที่กำลังถืออยู่ได้พร้อมกันหลายซีรีส์ พร้อมจำนวนคิวก่อนหน้าแยกตามซีรีส์
+* **FR-06:** ให้ดูรายละเอียดและประวัติเวลาของตั๋วตามรหัส ID โดยบังคับสิทธิ์เจ้าของหรือซีรีส์ที่ดูแล
+* **FR-07:** ให้พนักงานดูรายการคิวที่กำลังให้บริการและคิวรอเฉพาะซีรีส์ที่ตนได้รับมอบหมาย
+* **FR-08:** ให้พนักงานกดเรียกคิวถัดไปตามลำดับมาก่อนได้ก่อนด้วย Row Lock `LIMIT 1 FOR UPDATE SKIP LOCKED`
+* **FR-09:** ให้พนักงานยืนยันตัวตนลูกค้าหน้าเคาน์เตอร์และเปลี่ยนสถานะจาก `CALLED` เป็น `UNBOXING`
+* **FR-10:** ให้พนักงานปิดจบการให้บริการจาก `UNBOXING` เป็น `COMPLETED`
+* **FR-11 ฟีเจอร์ F-05:** ให้ลูกค้ายกเลิกตั๋วสถานะ `WAITING` ของตนเองได้ทันทีและคืนสิทธิ์ให้จองใหม่ได้
+* **FR-12 ฟีเจอร์ F-06:** ให้พนักงานตัดสิทธิ์ลูกค้าที่ไม่มาแสดงตัวเมื่อครบ 120 วินาทีโดยตรวจเวลาฝั่งเซิร์ฟเวอร์และปลดพนักงานจากสถานะ `STAFF_BUSY`
+* **FR-13 ฟีเจอร์ F-07:** ให้บอร์ดสาธารณะที่หน้า `/board` แสดงคิวที่กำลังเรียก คิวถัดไปไม่เกิน 5 คิว และจำนวนคิวรอโดยปลอดข้อมูลส่วนบุคคล
+* **FR-14 ฟีเจอร์ F-08:** ให้พนักงานดูสถิติบริการประจำวัน ได้แก่ จำนวนคิวแยกสถานะ เวลารอเฉลี่ย เวลาบริการเฉลี่ย และอัตรา No-Show แยกตาม `queueDate` เฉพาะซีรีส์ที่ดูแล
+* **FR-15 ฟีเจอร์ F-09:** ให้พนักงานสลับเปิดหรือปิดรับคิวรายซีรีส์ที่ดูแลได้โดยคิวเดิมที่ค้างอยู่ยังให้บริการต่อจนจบ
+
+## 1.5 กติกาธุรกิจ BR-01 ถึง BR-09
+
+* **BR-01:** ออกเลขคิวต่อเนื่องรายวันแยกตามซีรีส์และวันที่เวลาไทย ไม่ลดตัวนับและไม่นำเลขเดิมกลับมาใช้ซ้ำ
+* **BR-02 v2:** ลูกค้า 1 คนถือตั๋ว Active ได้แก่ `WAITING`, `CALLED`, `UNBOXING` ได้สูงสุด 1 ใบต่อซีรีส์ แต่ถือข้ามซีรีส์พร้อมกันได้ บังคับด้วย Partial Unique Index `unique_active_ticket_user_series`
+* **BR-03:** วงจรสถานะตั๋วเดินไปข้างหน้าทางเดียวไม่ย้อนกลับ ได้แก่ `WAITING → CALLED → UNBOXING → COMPLETED`, `WAITING → CANCELLED` และ `CALLED → NO_SHOW`
+* **BR-04:** บังคับสิทธิ์ตามบทบาทฝั่ง Backend และปฏิเสธคำขอที่ผิดบทบาทด้วยรหัส 403 `FORBIDDEN_ROLE`
+* **BR-05:** พนักงานดำเนินการได้เฉพาะซีรีส์ที่ตนได้รับมอบหมายเท่านั้น หากข้ามซีรีส์คืนรหัส 403 `FORBIDDEN_SERIES`
+* **BR-06:** พนักงาน 1 คนถือตั๋ว `CALLED` หรือ `UNBOXING` ได้สูงสุด 1 ใบพร้อมกัน บังคับด้วย `unique_active_staff_ticket` คืนรหัส 409 `STAFF_BUSY`
+* **BR-07:** การเปลี่ยนสถานะ `UNBOXING`, `COMPLETED` และ `NO_SHOW` ทำได้เฉพาะพนักงานผู้กดเรียกตั๋วใบนั้นเท่านั้น หากเป็นพนักงานคนอื่นคืนรหัส 403 `FORBIDDEN_NOT_HANDLER`
+* **BR-08:** การตัดสิทธิ์ No-Show ต้องมีระยะเวลาจาก `calledAt` ครบอย่างน้อย 120 วินาทีตามเวลาเซิร์ฟเวอร์ มิฉะนั้นคืนรหัส 400 `NO_SHOW_WINDOW_NOT_EXPIRED`
+* **BR-09:** ซีรีส์ที่ปิดรับคิวต้องปฏิเสธคำขอรับคิวใหม่ทั้งหมดด้วยรหัส 409 `SERIES_CLOSED`
+
+## 1.6 ข้อกำหนดด้านคุณภาพ NFR-01 ถึง NFR-07
+
+* **NFR-01:** รหัสผ่านทุกบัญชีต้องแฮชด้วย Bcrypt cost อย่างน้อย 10
+* **NFR-02:** เส้นทางหวงห้ามทั้งหมดต้องปฏิเสธคำขอไม่ยืนยันตัวตนด้วย 401 และคำขอผิดสิทธิ์ด้วย 403 โดยไม่รั่วไหลข้อมูล และบอร์ดสาธารณะต้องปลอดข้อมูลส่วนบุคคลทั้งหมด
+* **NFR-03:** รองรับคำขอรับคิวพร้อมกัน 50 บัญชีโดยออกเลข 1 ถึง 50 ต่อเนื่องไม่ซ้ำไม่ข้าม
+* **NFR-04:** รองรับคำขอรับคิวซ้ำพร้อมกัน 10 ครั้งในซีรีส์เดิมโดยสำเร็จเพียง 1 ครั้งและปฏิเสธ 9 ครั้งด้วยรหัส 409
+* **NFR-05:** ข้อมูลตั๋วและตัวนับต้องไม่สูญหายหลังการรีสตาร์ตคอนเทนเนอร์ฐานข้อมูลหรือการดีพลอยรุ่นใหม่บน Cloud Run
+* **NFR-06:** หน้าเว็บและบอร์ดสาธารณะต้องแสดงผลได้ตั้งแต่ความกว้าง 375x667 ถึง 1920x1080 โดยไม่มีแถบเลื่อนแนวนอน
+* **NFR-07:** จำกัดคำขอ `POST /api/auth/login` ไม่เกิน 10 ครั้งต่อ 15 นาทีต่อ IP โดยครั้งที่ 11 คืนรหัส 429 พร้อมส่วนหัว `Retry-After` และต้องไม่จำกัด `/api/health`, `/api/v1/health`, `/api/ready` และ `/api/public/queue-board`
+
+## 1.7 บันทึกการตัดสินใจทางวิศวกรรม DEC-01 ถึง DEC-07
+
+* **DEC-01 กรณี Race ระหว่าง Cancel กับ Call-Next:** หาก Cancel ชนะ พนักงานจะได้ 404 `EMPTY_QUEUE` หาก Call-Next ชนะ ลูกค้าจะได้ 400 `INVALID_STATE_TRANSITION`
+* **DEC-02 การรับคิวใหม่หลังโดน No-Show:** อนุญาตให้ลูกค้ารับคิวใหม่ต่อท้ายแถวในซีรีส์เดิมได้ทันที
+* **DEC-03 การเริ่มแกะกล่องหลังเลย 120 วินาที:** หากพนักงานยังไม่ได้กด No-Show และลูกค้ามาถึง พนักงานยังกด `start-unboxing` ได้ตามปกติ
+* **DEC-04 การแสดงซีรีส์ปิดบนบอร์ดสาธารณะ:** แสดงพร้อมป้าย `ปิดรับคิวใหม่` เมื่อยังมีตั๋วค้าง และซ่อนซีรีส์ออกจากบอร์ดเมื่อไม่มีตั๋วค้างแล้ว
+* **DEC-05 การเรียงลำดับ Now Serving บนบอร์ด:** รวมตั๋วสถานะ `CALLED` และ `UNBOXING` เรียงตามเวลา `calledAt` จากเก่าไปใหม่
+* **DEC-06 การสลับลำดับงานในสปรินต์ 3:** พัฒนาฟีเจอร์ F-09 ขึ้นมาก่อนใน Deliverable 2 แล้วปิดฟีเจอร์ F-08 และ S3-HARDEN ใน Deliverable 3
+* **DEC-07 การจำกัดอินสแตนซ์ Cloud Run:** ตั้งค่า `--max-instances 1` บนระบบจริงเพื่อให้ตัวนับ Login Rate Limit แบบในหน่วยความจำทำงานได้แน่นอนครบทุกคำขอ
+
+---
+
+# ภาคผนวก 2: ทะเบียนฟีเจอร์และเกณฑ์การยอมรับฉบับเต็ม 84 ข้อ
+
+## 2.1 ทะเบียนฟีเจอร์ทั้งหมด
+
+สอดคล้องตรงกันกับตารางสรุปใน Part A หัวข้อ 1 ครบทั้ง 10 หน่วยส่งมอบ ได้แก่ `F-01` ถึง `F-09` และ `S3-HARDEN` โดยทุกฟีเจอร์ผ่านการยอมรับบนรุ่น `v1.0.0-final` ที่ commit `84016cc`
+
+## 2.2 ตารางเกณฑ์การยอมรับแยกข้อครบทั้ง 84 แถว ตั้งแต่ AC-01 ถึง AC-47.3
+
+ประกอบด้วยเกณฑ์ที่ใช้งานจริง 83 ข้อ และรหัสสำรอง `AC-40` อีก 1 ข้อ รวมทั้งสิ้น 84 แถว
+
+| รหัส AC | ฟีเจอร์ | ผลลัพธ์ที่สังเกตได้ตามเกณฑ์ | รหัสการทดสอบที่ยืนยัน | สถานะสุดท้าย |
+| :---: | :---: | :--- | :--- | :---: |
+| **AC-01** | F-01 | ล็อกอินด้วยบัญชี `collector1` และ `staff_crybaby` ที่ถูกต้องได้ 200 พร้อม Token และบทบาทตรงตาม Seed | TEST-01, UAT-01 | ผ่านการยอมรับ |
+| **AC-02** | F-01 | รหัสผ่านผิดหรือไม่มีชื่อผู้ใช้คืน 401 `INVALID_CREDENTIALS` รูปแบบเดียวกันและไม่คืน Token | TEST-02, UAT-06 | ผ่านการยอมรับ |
+| **AC-03** | F-01 | ไม่ส่งชื่อผู้ใช้หรือรหัสผ่าน ส่งค่าว่าง หรือส่ง JSON ผิดรูปแบบคืน 400 `VALIDATION_ERROR` | TEST-03, TEST-03U, UAT-06 | ผ่านการยอมรับ |
+| **AC-04** | F-01 | เส้นทางหวงห้ามทั้ง 13 เส้นทางปฏิเสธคำขอไร้ Token, Token ปลอม, หมดอายุ, `alg:none`, `HS512` ด้วย 401 | TEST-04, UAT-06 | ผ่านการยอมรับ |
+| **AC-05** | F-01 | Logout เพิ่ม `tokenVersion` ทำให้ Token เดิมเรียก `/api/auth/me` ได้ 401 และล็อกอินใหม่ได้ 200 | TEST-05, UAT-06 | ผ่านการยอมรับ |
+| **AC-06** | F-01 | `GET /api/auth/me` คืนข้อมูลตัวตนและ `assignedSeries` ตรงตามบทบาทของแต่ละบัญชี | TEST-06, UAT-01 | ผ่านการยอมรับ |
+| **AC-07** | F-01 | ค่า `passwordHash` ทุกบัญชีในฐานข้อมูลตรงตามรูปแบบ Bcrypt cost ≥ 10 และไม่ตรงกับรหัสต้นฉบับ | TEST-07 | ผ่านการยอมรับ |
+| **AC-08** | F-01 | Middleware `requireRole` อนุญาตเฉพาะบทบาทที่กำหนด ปฏิเสธบทบาทอื่นด้วย 403 และไร้ผู้ใช้ด้วย 401 | TEST-08U | ผ่านการยอมรับ |
+| **AC-09** | F-02 | `GET /api/series` แบบสาธารณะคืนรายการ `CRY`, `LAB`, `SKP` พร้อม `isActive` และ `waitingCount` ตรงจริง | TEST-09, UAT-01 | ผ่านการยอมรับ |
+| **AC-10** | F-02 | ลูกค้ารับคิวซีรีส์เปิดได้ 201 `CRY-001` สถานะ `WAITING` และบันทึก `userId` จาก Token | TEST-10, UAT-02 | ผ่านการยอมรับ |
+| **AC-11** | F-02 | รับคิวซ้ำซีรีส์เดิมได้ 409 `DUPLICATE_ACTIVE_QUEUE` ส่วนรับคิวข้ามซีรีส์เปิดอื่นได้ 201 ตาม BR-02 v2 | TEST-11, UAT-04-v2 | ผ่านการยอมรับ |
+| **AC-12** | F-02 | รับคิวซีรีส์ `SKP` ที่ปิดอยู่ถูกปฏิเสธด้วย 409 `SERIES_CLOSED` และไม่สร้างข้อมูลใหม่ | TEST-12, UAT-04-v2 | ผ่านการยอมรับ |
+| **AC-13** | F-02 | ส่ง `seriesId` ที่ไม่มีอยู่จริงได้ 404 และส่งขาดหรือผิดรูปแบบ UUID ได้ 400 `VALIDATION_ERROR` | TEST-13 | ผ่านการยอมรับ |
+| **AC-14** | F-02 | พนักงานเรียก `/api/tickets/join` ได้ 403 `FORBIDDEN_ROLE` และไม่ล็อกอินได้ 401 | TEST-14, UAT-06 | ผ่านการยอมรับ |
+| **AC-15** | F-02 | ลูกค้า 50 บัญชีรับคิวพร้อมกันได้ 201 ทั้ง 50 ครั้ง เลขคิว 1 ถึง 50 ครบไม่ซ้ำไม่ข้าม | TEST-15 | ผ่านการยอมรับ |
+| **AC-16** | F-02 | ยิงรับคิวซ้ำพร้อมกัน 10 ครั้งในซีรีส์เดิมสำเร็จ 1 ปฏิเสธ 9 และยิงข้าม 2 ซีรีส์พร้อมกันสำเร็จทั้ง 2 | TEST-16 | ผ่านการยอมรับ |
+| **AC-17** | F-02 | การข้ามเที่ยงคืนเวลาไทยรีเซ็ต `queueNumber` เป็น 1 ใน `queueDate` วันใหม่อย่างถูกต้อง | TEST-17, TEST-17U | ผ่านการยอมรับ |
+| **AC-18** | F-02 | หลัง `CRY-001` จบการให้บริการ ลูกค้ารายถัดไปได้เลข `CRY-002` ไม่นำเลขเดิมมาใช้ซ้ำ | TEST-18, UAT-10 | ผ่านการยอมรับ |
+| **AC-19** | F-02 | ทดสอบ E2E รับคิว `CRY` และ `LAB` แสดงครบ 2 การ์ดบน `/my-ticket` และกดซ้ำแจ้ง `DUPLICATE_ACTIVE_QUEUE` | TEST-19, UAT-04-v2 | ผ่านการยอมรับ |
+| **AC-20** | F-02 | ที่หน้าจอมือถือ 375x667 หน้าหลักทั้งหมดไม่มีแถบเลื่อนแนวนอน | TEST-20, UAT-09 | ผ่านการยอมรับ |
+| **AC-21** | F-03 | `GET /api/staff/tickets` แสดงเฉพาะคิวในซีรีส์ที่พนักงานได้รับมอบหมายโดยไม่รั่วข้ามซีรีส์ | TEST-21, UAT-02 | ผ่านการยอมรับ |
+| **AC-22** | F-03 | `POST /api/staff/call-next` เรียกคิวรอเลขน้อยสุดเป็น `CALLED` พร้อมบันทึกผู้เรียกและเวลาเรียก | TEST-22, UAT-03 | ผ่านการยอมรับ |
+| **AC-23** | F-03 | กด `call-next` เมื่อไม่มีคิวรอคืนรหัส 404 `EMPTY_QUEUE` | TEST-23, UAT-05 | ผ่านการยอมรับ |
+| **AC-24** | F-03 | พนักงานที่ติดตั๋ว `CALLED` หรือ `UNBOXING` เรียกซ้ำถูกปฏิเสธด้วย 409 `STAFF_BUSY` | TEST-24, UAT-05 | ผ่านการยอมรับ |
+| **AC-25** | F-03 | พนักงานกด `call-next` ในซีรีส์ที่ไม่ได้ดูแลถูกปฏิเสธด้วย 403 `FORBIDDEN_SERIES` | TEST-25, UAT-07 | ผ่านการยอมรับ |
+| **AC-26** | F-03 | พนักงานผู้เรียกตั๋วกด `start-unboxing` เปลี่ยนเป็น 200 `UNBOXING` พร้อมบันทึก `startedAt` | TEST-26, UAT-02 | ผ่านการยอมรับ |
+| **AC-27** | F-03 | พนักงานผู้เรียกตั๋วกด `complete` เปลี่ยนเป็น 200 `COMPLETED` พร้อม `completedAt` และเรียกคิวใหม่ต่อได้ | TEST-27, UAT-02 | ผ่านการยอมรับ |
+| **AC-28** | F-03 | การเปลี่ยนสถานะข้ามขั้นหรือย้อนกลับทุกแบบถูกปฏิเสธด้วย 400 `INVALID_STATE_TRANSITION` | TEST-28, TEST-28U, UAT-05 | ผ่านการยอมรับ |
+| **AC-29** | F-03 | พนักงานต่างซีรีส์กด `start-unboxing` หรือ `complete` ถูกปฏิเสธด้วย 403 `FORBIDDEN_SERIES` | TEST-29, UAT-07 | ผ่านการยอมรับ |
+| **AC-30** | F-03 | พนักงานซีรีส์เดียวกันแต่ไม่ใช่ผู้เรียกตั๋วกด `start` หรือ `complete` ได้ 403 `FORBIDDEN_NOT_HANDLER` | TEST-30, UAT-07 | ผ่านการยอมรับ |
+| **AC-31** | F-03 | ลูกค้าเรียกทุกเส้นทางของพนักงานในสปรินต์ 1 ถูกปฏิเสธด้วย 403 `FORBIDDEN_ROLE` | TEST-31, UAT-06 | ผ่านการยอมรับ |
+| **AC-32** | F-03 | พนักงาน 2 คนกด `call-next` พร้อมกันได้คนละตั๋ว และ 1 คนกดซ้อน 5 ครั้งสำเร็จ 1 ติด `STAFF_BUSY` 4 | TEST-32a, TEST-32b | ผ่านการยอมรับ |
+| **AC-33** | F-03 | ทดสอบ E2E สองเบราว์เซอร์ครบวงจร ลูกค้าอัปเดตสถานะเองทุก 3 วินาทีจนจบและดึงประวัติได้ | TEST-33, UAT-02 | ผ่านการยอมรับ |
+| **AC-34** | F-04 | `GET /api/tickets/my-ticket` คืน `data.tickets` เรียงตามเวลาพร้อม `waitingAhead` แยกซีรีส์และ `data.ticket` | TEST-34, UAT-03, UAT-04-v2 | ผ่านการยอมรับ |
+| **AC-35** | F-04 | ลูกค้าที่ไม่มีตั๋ว Active ได้ 404 `NO_ACTIVE_TICKET` และพนักงานเรียกเส้นทางนี้ได้ 403 | TEST-35, UAT-10 | ผ่านการยอมรับ |
+| **AC-36** | F-04 | เจ้าของเรียก `GET /api/tickets/:id` ของตั๋วที่เสร็จแล้วได้ 200 พร้อมเวลาทั้ง 4 ช่วงครบถ้วน | TEST-36, UAT-08 | ผ่านการยอมรับ |
+| **AC-37** | F-04 | ลูกค้าคนอื่นเรียกดูตั๋วของผู้อื่นถูกปฏิเสธด้วย 403 `FORBIDDEN_OWNERSHIP` โดยไม่รั่วไหลข้อมูล | TEST-37, UAT-07 | ผ่านการยอมรับ |
+| **AC-38** | F-04 | พนักงานในซีรีส์ดูได้ 200 พนักงานต่างซีรีส์ได้ 403 ไม่มีตั๋วได้ 404 และ UUID ผิดได้ 400 | TEST-38, UAT-07 | ผ่านการยอมรับ |
+| **AC-39** | F-04 | ข้อมูลตั๋วและตัวนับอยู่ครบหลังรีสตาร์ตฐานข้อมูลหรือดีพลอยใหม่ และรับคิวต่อเลขเดิมได้ทันที | TEST-39, Cloud SQL Proof | ผ่านการยอมรับ |
+| **AC-40** | สำรอง | รหัสที่สงวนไว้โดยเจตนาตามข้อตกลง EV-A08 | ไม่มี | ไม่ใช้งาน |
+| **AC-41.1** | F-05 | ลูกค้ายกเลิกตั๋ว `WAITING` ของตนเองได้ 200 สถานะ `CANCELLED` พร้อมบันทึก `forfeitedAt` | TEST-41A, UAT-10 | ผ่านการยอมรับ |
+| **AC-41.2** | F-05 | หลังยกเลิกสำเร็จ ลูกค้ารับคิวใหม่ในซีรีส์เดิมได้ทันที 201 โดยไม่ติด 409 | TEST-41B, UAT-10 | ผ่านการยอมรับ |
+| **AC-41.3** | F-05 | เลขคิวที่ถูกยกเลิกไม่ถูกนำมาใช้ซ้ำและจำนวน `waitingAhead` ของคิวด้านหลังลดลง 1 | TEST-41B, UAT-10 | ผ่านการยอมรับ |
+| **AC-41.4** | F-05 | ลูกค้าคนอื่นส่งคำขอยกเลิกตั๋วผู้อื่นถูกปฏิเสธด้วย 403 `FORBIDDEN_OWNERSHIP` ก่อนตรวจสถานะ | TEST-41C, UAT-07 | ผ่านการยอมรับ |
+| **AC-41.5** | F-05 | ยกเลิกตั๋วที่ไม่อยู่ในสถานะ `WAITING` คืนรหัส 400 `INVALID_STATE_TRANSITION` | TEST-41D, TEST-41E | ผ่านการยอมรับ |
+| **AC-41.6** | F-05 | คำสั่ง `call-next` ข้ามตั๋ว `CANCELLED` เสมอและเรียกเฉพาะตั๋ว `WAITING` | TEST-41F | ผ่านการยอมรับ |
+| **AC-41.7** | F-05 | การยกเลิกตั๋วในซีรีส์หนึ่งไม่กระทบตั๋วที่ถืออยู่ในซีรีส์อื่น | TEST-41G | ผ่านการยอมรับ |
+| **AC-41.8** | F-05 | คำขอยกเลิกและเรียกคิวที่ชนกันสำเร็จเพียงฝั่งเดียว อีกฝั่งได้ 404 หรือ 400 อย่างแน่นอน | TEST-41H | ผ่านการยอมรับ |
+| **AC-41.9** | F-05 | พนักงานเรียก `/cancel` ได้ 403 `FORBIDDEN_ROLE` และไม่มี Token ได้ 401 | TEST-41I, TEST-41J, TEST-04 | ผ่านการยอมรับ |
+| **AC-41.10** | F-05 | หน้า `/my-ticket` มีหน้าต่างยืนยัน Toast สำเร็จ และแสดงหน้าว่างสะอาดตาเมื่อได้ 404 | TEST-41K, cancel-rejoin, UAT-10 | ผ่านการยอมรับ |
+| **AC-41.11** | F-05 | รหัสตั๋วไม่พบคืน 404 ผิดรูปแบบคืน 400 และปุ่มยืนยันปิดการใช้งานชั่วคราวขณะส่งคำขอ | TEST-41K, TEST-41L | ผ่านการยอมรับ |
+| **AC-42.1** | F-06 | กดตัดสิทธิ์ No-Show ก่อนครบ 120 วินาทีคืน 400 `NO_SHOW_WINDOW_NOT_EXPIRED` พร้อมวินาทีคงเหลือ | TEST-42A, UAT-11 | ผ่านการยอมรับ |
+| **AC-42.2** | F-06 | ตรวจขอบเขตเวลา: 119 วินาทีคืน 400 คงเหลือ 1 วินาที ส่วน 120 และ 121 วินาทีสำเร็จ 200 | TEST-42A, 42B, 42C | ผ่านการยอมรับ |
+| **AC-42.3** | F-06 | เส้นทาง `/call-next`, `/my-ticket`, `/staff/tickets` ส่งฟิลด์ `serverNow` รูปแบบ ISO 8601 จากนาฬิกาเซิร์ฟเวอร์ | TEST-42D, UAT-11 | ผ่านการยอมรับ |
+| **AC-43.1** | F-06 | เมื่อครบ 120 วินาที กด No-Show สำเร็จ 200 เปลี่ยนสถานะเป็น `NO_SHOW` และบันทึก `forfeitedAt` | TEST-42B, 43A, UAT-11 | ผ่านการยอมรับ |
+| **AC-43.2** | F-06 | หลังเปลี่ยนเป็น `NO_SHOW` พนักงานหลุดจาก `STAFF_BUSY` และเรียกคิวถัดไปได้ทันที | TEST-43A, 43B, UAT-11 | ผ่านการยอมรับ |
+| **AC-43.3** | F-06 | พนักงานคนอื่นที่ไม่ใช่ผู้เรียกตั๋วกด No-Show ได้ 403 `FORBIDDEN_NOT_HANDLER` แม้เลย 120 วินาที | TEST-43C, UAT-07 | ผ่านการยอมรับ |
+| **AC-43.4** | F-06 | กด No-Show บนตั๋วสถานะ `WAITING` หรือสถานะอื่นที่ไม่ใช่ `CALLED` คืน 400 `INVALID_STATE_TRANSITION` | TEST-43D | ผ่านการยอมรับ |
+| **AC-43.5** | F-06 | คำขอ No-Show ชนกับ Start-Unboxing สำเร็จเพียงฝั่งเดียว อีกฝั่งได้ 400 `INVALID_STATE_TRANSITION` | TEST-43F | ผ่านการยอมรับ |
+| **AC-43.6** | F-06 | ลูกค้าที่ถูกตัดสิทธิ์ No-Show รับคิวใหม่ในซีรีส์เดิมได้ทันทีตาม DEC-02 | TEST-43E | ผ่านการยอมรับ |
+| **AC-43.7** | F-06 | ลูกค้าเรียก `/no-show` ได้ 403 `FORBIDDEN_ROLE` และไม่แนบ Token ได้ 401 | TEST-43G, 43H, TEST-04 | ผ่านการยอมรับ |
+| **AC-43.8** | F-06 | ปุ่ม No-Show หน้าพนักงานแสดงตัวนับถอยหลัง ปิดใช้งานก่อนครบ 120 วินาที และเปิดให้กดเมื่อครบ | TEST-43I | ผ่านการยอมรับ |
+| **AC-43.9** | F-06 | ตัวนับถอยหลังหน้า `/my-ticket` ซิงก์ด้วย `serverNow` ไม่รีเซ็ตกลับเป็น 02:00 เมื่อรีเฟรช ปิด LIM-01 | TEST-43J, UAT-11 | ผ่านการยอมรับ |
+| **AC-43.10** | F-06 | ข้ามซีรีส์ได้ 403, ไม่พบได้ 404, เลย 120 วินาทียังกด `start-unboxing` ได้ตาม DEC-03 และ Unit ผ่าน | TEST-43K, TEST-43U | ผ่านการยอมรับ |
+| **AC-44.1** | F-07 | เรียก `GET /api/public/queue-board` โดยไม่ต้องล็อกอินได้ 200 OK | TEST-44A, UAT-12 | ผ่านการยอมรับ |
+| **AC-44.2** | F-07 | ข้อมูล JSON ของบอร์ดสาธารณะไม่มีคีย์หรือค่าข้อมูลส่วนบุคคลใดๆ ปรากฏอยู่เลย | TEST-44A, UAT-12 | ผ่านการยอมรับ |
+| **AC-44.3** | F-07 | รายการ `upNext` จำกัดไม่เกิน 5 คิวทั้งกรณี 5, 6 และ 8 ใบ ขณะที่ `waitingCount` ตรงตามจำนวนจริง | TEST-44B | ผ่านการยอมรับ |
+| **AC-44.4** | F-07 | รายการ `upNext` เรียงตามตัวเลขจำนวนเต็มของ `queueNumber` เช่น คิว 9 อยู่ก่อนคิว 10 และเรียงตามวันที่ | TEST-44E | ผ่านการยอมรับ |
+| **AC-44.5** | F-07 | ซีรีส์ที่ปิดรับคิวแต่ยังมีคิวค้างแสดงบนบอร์ดพร้อมป้าย `ปิดรับคิวใหม่` | TEST-44D, board.test.tsx, UAT-13 | ผ่านการยอมรับ |
+| **AC-44.6** | F-07 | ตั๋วสถานะ `COMPLETED`, `NO_SHOW` และ `CANCELLED` ไม่แสดงบนบอร์ดสาธารณะ | TEST-44A | ผ่านการยอมรับ |
+| **AC-44.7** | F-07 | หน้า `/board` แสดงผลไร้แถบเลื่อนแนวนอนทั้งขนาด 1920x1080, 768x1024 และ 375x667 | TEST-44F, UAT-09 | ผ่านการยอมรับ |
+| **AC-44.8** | F-07 | อัปเดตเองทุก 3 วินาที แสดงแถบแจ้งเตือนเมื่อเชื่อมต่อไม่ได้ เรียง `calledAt` และซ่อนซีรีส์ปิดที่ว่าง | TEST-44C, TEST-44G, UAT-12 | ผ่านการยอมรับ |
+| **AC-45.1** | F-08 | สรุปยอดตั๋วรายวันแยกกลุ่มตามฟิลด์ `queueDate` เวลาไทยอย่างเคร่งครัด ไม่ใช้ `createdAt` | TEST-45A, 45D, UAT-14 | ผ่านการยอมรับ |
+| **AC-45.2** | F-08 | ไม่มี Token คืน 401, ลูกค้าคืน 403 `FORBIDDEN_ROLE` และพนักงานระบุซีรีส์นอกสิทธิ์คืน 403 `FORBIDDEN_SERIES` | TEST-45B, TEST-04, UAT-14 | ผ่านการยอมรับ |
+| **AC-45.3** | F-08 | คำนวณเวลารอเฉลี่ย เวลาบริการเฉลี่ย และ `noShowRate` ตรงสูตร หากตัวหารเป็น 0 คืนค่า 0 | TEST-45A, 45C, 45D, UAT-14 | ผ่านการยอมรับ |
+| **AC-45.4** | F-08 | ส่งพารามิเตอร์ `date` ที่ผิดปฏิทินเช่น `2026-02-31` หรือ `seriesId` ผิด UUID คืน 400 `VALIDATION_ERROR` | TEST-45E, UAT-14 | ผ่านการยอมรับ |
+| **AC-46.1** | F-09 | พนักงานประจำซีรีส์สลับสถานะ `PATCH /api/staff/series/:id/status` สำเร็จ 200 | TEST-46A, UAT-13 | ผ่านการยอมรับ |
+| **AC-46.2** | F-09 | ทันทีที่ปิดซีรีส์เป็น `isActive: false` คำขอรับคิวใหม่ถูกปฏิเสธด้วย 409 `SERIES_CLOSED` | TEST-46B, UAT-13 | ผ่านการยอมรับ |
+| **AC-46.3** | F-09 | ตรวจสิทธิ์ครบ: 401, ลูกค้า 403, Body ไม่ใช่ boolean 400, ไม่พบ 404, ข้ามซีรีส์ 403 | TEST-46C, 46F, TEST-04 | ผ่านการยอมรับ |
+| **AC-46.4** | F-09 | ขณะซีรีส์ปิด ตั๋ว `WAITING`, `CALLED`, `UNBOXING` เดิมยังคงเรียก เริ่ม และจบงานได้ตามปกติ | TEST-46D, UAT-13 | ผ่านการยอมรับ |
+| **AC-46.5** | F-09 | ส่งสถานะเดิมซ้ำคืน 200 แบบ Idempotent และเปิดซีรีส์กลับคืนให้ลูกค้ารับคิวใหม่ได้ 201 | TEST-46E, UAT-13 | ผ่านการยอมรับ |
+| **AC-47.1** | S3-HARDEN | ล็อกอินครั้งที่ 11 จาก IP เดิมคืน 429 `RATE_LIMIT_EXCEEDED` พร้อม `Retry-After` และรีเซ็ตหลังหมดรอบเวลา | TEST-47A, 47B, TEST-ENV, UAT-15 | ผ่านการยอมรับ |
+| **AC-47.2** | S3-HARDEN | ป้องกันการปลอม IP ผ่าน `X-Forwarded-For` หลาย hop ภายใต้ `trust proxy = 1` และแยกโควตาระหว่างลูกค้า | TEST-47D | ผ่านการยอมรับ |
+| **AC-47.3** | S3-HARDEN | เส้นทาง `/api/health`, `/api/v1/health`, `/api/ready`, `/api/public/queue-board` ตอบ 200 เสมอไม่ติด 429 | TEST-47C, UAT-15 | ผ่านการยอมรับ |
+
+---
+
+# ภาคผนวก 3: เอกสารออกแบบระดับระบบฉบับสมบูรณ์ SDS
+
+## 3.1 เทคโนโลยีและสถาปัตยกรรมแบบแยกชั้น
+
+* **ส่วนติดต่อผู้ใช้ Frontend:** React 18, Vite, TypeScript และ CSS Variables รองรับขนาดหน้าจอ 375px ถึง 1920x1080 ใช้ Short Polling ทุก 3 วินาที ซิงก์เวลาด้วย `serverNow` และแสดงรุ่น `v1.0.0-final` ผ่านตัวแปร `VITE_APP_VERSION`
+* **ส่วนประมวลผล Backend:** Node.js 24, Express และ TypeScript แบ่งชั้นชัดเจนเป็น Route → Controller → Service → Prisma ใช้ Zod ตรวจข้อมูลขาเข้า ฉีดนาฬิกาด้วย `Clock` และติดตั้ง `express-rate-limit` เฉพาะเส้นทางเข้าสู่ระบบ
+* **ฐานข้อมูล Database:** PostgreSQL 16 ผ่าน Prisma ORM ใช้ Partial Unique Indexes, คำสั่ง SQL ออกเลขคิวแบบ Atomic และ `FOR UPDATE SKIP LOCKED`
+* **โครงสร้างคลาวด์ Cloud Infrastructure:** Google Cloud Run บริการ `popqueue` พอร์ต 3000 จำกัด 1 อินสแตนซ์ เชื่อมต่อ Cloud SQL PostgreSQL 16 `popqueue-pg` รันการย้ายฐานข้อมูลผ่านงาน `popqueue-migrate` และจัดการรหัสลับผ่าน GCP Secret Manager
+
+| ชั้นของสถาปัตยกรรม | ส่วนประกอบหลัก | หน้าที่และการควบคุม |
+| :--- | :--- | :--- |
+| **1. ชั้นผู้ใช้ Client** | React 18 SPA หน้า `/login`, `/series`, `/my-ticket`, `/staff/counter`, `/board` | ส่งคำขอ HTTPS REST JSON, รีเฟรชทุก 3 วินาที, คำนวณเวลานับถอยหลังจาก `serverNow` |
+| **2. ชั้นพร็อกซี Edge** | Google Cloud Run Reverse Proxy 1 Hop | ถอดรหัส TLS และแนบ IP จริงของลูกค้าผ่าน `X-Forwarded-For` ให้ Express ที่ `trust proxy = 1` |
+| **3. ชั้น Middleware** | CORS, JSON Parser, Login Rate Limiter, `authenticateToken`, `requireRole`, Zod | ยกเว้นเส้นทางสาธารณะ จำกัดล็อกอิน 10 ครั้งต่อ 15 นาทีต่อ IP ตรวจ JWT และ `tokenVersion` |
+| **4. ชั้นบริการ Domain** | `AuthService`, `TicketService`, `StaffService`, `PublicService` | แฮช Bcrypt, ออกเลข Atomic, บังคับ BR-02 v2, `SKIP LOCKED`, ตรวจ 120 วินาที, สถิติ F-08, ปิดซีรีส์ F-09 |
+| **5. ชั้นฐานข้อมูล** | Prisma ORM และ Raw SQL บน Cloud SQL PostgreSQL 16 | รักษา ACID Transaction, Partial Unique Indexes และความคงอยู่ของข้อมูลข้ามการดีพลอย |
+
+## 3.2 รูปแบบข้อมูลตอบกลับและค่าคงที่ของระบบ
+
+* **กรณีสำเร็จ HTTP 200 หรือ 201:** `{ "data": { ... } }`
+* **กรณีผิดพลาด HTTP 4xx หรือ 5xx:** `{ "error": { "code": "ERROR_CODE", "message": "...", "statusCode": 400, "details": {} } }`
+* **ค่าคงที่หลัก:** `UP_NEXT_LIMIT = 5`, `NO_SHOW_SECONDS = 120`, `RATE_LIMIT_WINDOW_MS = 900000`, `RATE_LIMIT_MAX = 10`, `TRUST_PROXY_HOPS = 1`
+
+## 3.3 แผนผังเส้นทางหน้าเว็บ
+
+| เส้นทางหน้าเว็บ | ไฟล์คอมโพเนนต์ | สิทธิ์ผู้ใช้ | หน้าที่หลัก |
+| :--- | :--- | :---: | :--- |
+| `/login` | `client/src/pages/LoginPage.tsx` | สาธารณะ | เข้าสู่ระบบและพาไปยังหน้าหลักตามบทบาท |
+| `/series` | `client/src/pages/SeriesPage.tsx` | COLLECTOR | แสดงรายการซีรีส์ จำนวนคิวรอ และปุ่มรับบัตรคิว |
+| `/my-ticket` | `client/src/pages/MyTicketPage.tsx` | COLLECTOR | แสดงบัตรคิวหลายซีรีส์ เวลานับถอยหลังซิงก์เซิร์ฟเวอร์ และปุ่มยกเลิกคิว |
+| `/staff/counter` | `client/src/pages/StaffCounterPage.tsx` | BOX_MASTER | แท็บเคาน์เตอร์เรียกคิว เริ่ม จบ ตัดสิทธิ์ เปิดปิดซีรีส์ และแท็บสถิติรายวัน F-08 |
+| `/board` | `client/src/pages/BoardPage.tsx` | สาธารณะ | จอแสดงผลคิวหน้าร้านแบบปลอดข้อมูลส่วนบุคคล อัปเดตทุก 3 วินาที |
+| `/forbidden` | `client/src/pages/ForbiddenPage.tsx` | ทุกบทบาท | หน้าแจ้งเตือนเมื่อเข้าถึงหน้าเว็บนอกสิทธิ์บทบาท |
+
+## 3.4 เมทริกซ์สิทธิ์ครบทั้ง 19 เส้นทาง API
+
+| เมธอดและเส้นทาง | ตัวกรองความปลอดภัย | บทบาทที่อนุญาต | การตรวจสอบขอบเขตและเงื่อนไข | รหัสปฏิเสธ |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET /api/health`, `/api/v1/health` | ไม่มี | สาธารณะ | ยกเว้นจาก Rate Limiter | ไม่มี |
+| `GET /api/ready` | ไม่มี | สาธารณะ | ทดสอบเชื่อมต่อฐานข้อมูล ยกเว้นจาก Rate Limiter | 503 |
+| `POST /api/auth/login` | Login Rate Limiter | สาธารณะ | ตรวจ Bcrypt และจำกัด 10 ครั้งต่อ 15 นาทีต่อ IP | 400, 401, 429 |
+| `POST /api/auth/logout` | `authenticateToken` | ทุกบทบาท | เพิ่มค่า `tokenVersion` เพื่อยกเลิก Token เดิม | 401 |
+| `GET /api/auth/me` | `authenticateToken` | ทุกบทบาท | คืนข้อมูลตนเองและซีรีส์ที่ดูแล | 401 |
+| `GET /api/series` | ไม่มี | สาธารณะ | คืนรายการซีรีส์พร้อม `waitingCount` | ไม่มี |
+| `GET /api/public/queue-board` | ไม่มี | สาธารณะ | ใช้ Prisma `select` ปลอด PII ยกเว้นจาก Rate Limiter | ไม่มี |
+| `POST /api/tickets/join` | `authenticateToken` | COLLECTOR | ซีรีส์ต้องเปิดอยู่และไม่ซ้ำซีรีส์เดิมตาม BR-02 v2 | 400, 401, 403, 404, 409 |
+| `GET /api/tickets/my-ticket` | `authenticateToken` | COLLECTOR | คืนตั๋ว Active ของตนเองพร้อม `serverNow` | 401, 403, 404 |
+| `GET /api/tickets/:id` | `authenticateToken` | ทุกบทบาท | ลูกค้าต้องเป็นเจ้าของ พนักงานต้องดูแลซีรีส์นั้น | 400, 401, 403, 404 |
+| `POST /api/tickets/:id/cancel` | `authenticateToken` | COLLECTOR | ตรวจสิทธิ์เจ้าของก่อนตรวจสถานะ `WAITING` | 400, 401, 403, 404 |
+| `GET /api/staff/tickets` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแลพร้อม `isActive` และ `serverNow` | 401, 403 |
+| `POST /api/staff/call-next` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแล ไม่ติดคิว ใช้ `SKIP LOCKED` | 400, 401, 403, 404, 409 |
+| `POST /api/staff/tickets/:id/start-unboxing` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแลและเป็นผู้เรียกตั๋วใบนั้น | 400, 401, 403, 404 |
+| `POST /api/staff/tickets/:id/complete` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแลและเป็นผู้เรียกตั๋วใบนั้น | 400, 401, 403, 404 |
+| `POST /api/staff/tickets/:id/no-show` | `authenticateToken` | BOX_MASTER | เฉพาะผู้เรียกตั๋วและผ่านเวลา ≥ 120 วินาที | 400, 401, 403, 404 |
+| `PATCH /api/staff/series/:id/status` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแล รับค่า boolean แบบ Idempotent | 400, 401, 403, 404 |
+| `GET /api/staff/analytics` | `authenticateToken` | BOX_MASTER | เฉพาะซีรีส์ที่ดูแล แยกตามวันที่ `queueDate` | 400, 401, 403 |
+
+## 3.5 ตัวแปรสภาพแวดล้อมของระบบ
+
+ระบบตั้งค่าผ่านตัวแปรสภาพแวดล้อม ได้แก่ `NODE_ENV`, `PORT`, `TZ`, `GIT_SHA`, `VITE_APP_VERSION`, `DATABASE_URL`, `DATABASE_URL_TEST`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `BCRYPT_COST`, `SEED_COLLECTOR_PASSWORD`, `SEED_STAFF_PASSWORD`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`, `TRUST_PROXY_HOPS` และ `CLIENT_DIST_DIR`
+
+## 3.6 โครงสร้างฐานข้อมูล ER และผังสถานะตั๋วคิว
+
+### 3.6.1 โครงสร้างโมเดลข้อมูลและดัชนีจาก `server/prisma/schema.prisma`
+
+| โมเดล | ฟิลด์และชนิดข้อมูลหลัก | ความสัมพันธ์และข้อจำกัดดัชนี |
+| :--- | :--- | :--- |
+| **User** | `id` UUID PK, `username` Unique, `passwordHash`, `fullName`, `role` (`COLLECTOR` หรือ `BOX_MASTER`), `tokenVersion` Int default 0, `createdAt` | 1:N กับ `QueueTicket` ทั้งฝั่งลูกค้าและพนักงาน, 1:N กับ `StaffSeriesAssignment` |
+| **Series** | `id` UUID PK, `code` Unique (`CRY`, `LAB`, `SKP`), `name`, `isActive` Boolean default true, `createdAt` | 1:N กับ `QueueTicket`, `StaffSeriesAssignment`, `QueueCounter` |
+| **StaffSeriesAssignment** | `id` UUID PK, `staffId` FK → `User.id`, `seriesId` FK → `Series.id` | Unique คู่ `(staffId, seriesId)` บังคับสิทธิ์ดูแลซีรีส์ BR-05 |
+| **QueueCounter** | `id` UUID PK, `seriesId` FK → `Series.id`, `queueDate` Date เวลาไทย, `lastNumber` Int default 0 | Unique คู่ `(seriesId, queueDate)` ออกเลขต่อเนื่องรายวัน BR-01 |
+| **QueueTicket** | `id` UUID PK, `seriesId` FK, `userId` FK, `handledByStaffId` FK nullable, `queueDate` Date, `queueNumber` Int, `displayNumber`, `status` (`WAITING`, `CALLED`, `UNBOXING`, `COMPLETED`, `CANCELLED`, `NO_SHOW`), `createdAt`, `calledAt`, `startedAt`, `completedAt`, `forfeitedAt` | Unique `(seriesId, queueDate, queueNumber)`, Index `(seriesId, status, queueDate, queueNumber)`, Partial Unique `0003` บน `(userId, seriesId)` เฉพาะสถานะ Active และ Partial Unique `0002` บน `handledByStaffId` เฉพาะ `CALLED`/`UNBOXING` |
+
+### 3.6.2 ตารางวงจรสถานะตั๋วคิวทิศทางเดียวตามกฎ BR-03
+
+| สถานะตั้งต้น | การกระทำและสิทธิ์ผู้สั่ง | สถานะปลายทางและผลกระทบ |
+| :--- | :--- | :--- |
+| สร้างใหม่ | `POST /api/tickets/join` โดยลูกค้า ในซีรีส์ที่เปิดอยู่ | `WAITING` ออกเลขคิวต่อเนื่องและเริ่มนับโควตาต่อซีรีส์ |
+| `WAITING` | `POST /api/tickets/:id/cancel` โดยลูกค้าเจ้าของตั๋ว | `CANCELLED` สถานะสิ้นสุด บันทึก `forfeitedAt` และคืนโควตาทันที |
+| `WAITING` | `POST /api/staff/call-next` โดยพนักงานประจำซีรีส์ | `CALLED` บันทึก `handledByStaffId` และ `calledAt` พนักงานเข้าสถานะ `STAFF_BUSY` |
+| `CALLED` | `POST /api/staff/tickets/:id/no-show` โดยผู้เรียกตั๋วเมื่อครบ 120 วินาที | `NO_SHOW` สถานะสิ้นสุด บันทึก `forfeitedAt` ปลด `STAFF_BUSY` และลูกค้าจองใหม่ได้ |
+| `CALLED` | `POST /api/staff/tickets/:id/start-unboxing` โดยผู้เรียกตั๋ว | `UNBOXING` บันทึก `startedAt` ยังคงอยู่ใน `STAFF_BUSY` |
+| `UNBOXING` | `POST /api/staff/tickets/:id/complete` โดยผู้เรียกตั๋ว | `COMPLETED` สถานะสิ้นสุด บันทึก `completedAt` และปลด `STAFF_BUSY` |
+| กรณีอื่นทั้งหมด | การข้ามขั้นหรือย้อนกลับนอกเหนือ 5 เส้นทางด้านบน | ถูกปฏิเสธด้วย 400 `INVALID_STATE_TRANSITION` ไม่เปลี่ยนข้อมูล |
+
+### 3.6.3 คำสั่ง SQL สำหรับ Partial Unique Indexes และตัวนับ Atomic
+
+```sql
+-- Migration 0003 กฎ BR-02 v2: ถือตั๋ว Active ได้สูงสุด 1 ใบต่อซีรีส์
+CREATE UNIQUE INDEX unique_active_ticket_user_series ON "QueueTicket"("userId", "seriesId")
+WHERE status IN ('WAITING','CALLED','UNBOXING');
+
+-- Migration 0002 กฎ BR-06: พนักงานถือตั๋วที่กำลังให้บริการได้สูงสุด 1 ใบพร้อมกัน
+CREATE UNIQUE INDEX unique_active_staff_ticket ON "QueueTicket"("handledByStaffId")
+WHERE status IN ('CALLED','UNBOXING');
+```
+
+## 3.7 สถาปัตยกรรมการดีพลอยบน Google Cloud Platform
+
+| ขั้นตอนสายพาน | ทรัพยากรบน GitHub และ GCP | รายละเอียดรุ่นสุดท้าย v1.0.0-final |
+| :--- | :--- | :--- |
+| 1. ทดสอบและสร้างอิมเมจ | GitHub Actions `.github/workflows/deploy.yml` ผ่าน Keyless OIDC WIF | รันชุดทดสอบ 232 เซิร์ฟเวอร์ + 46 ไคลเอนต์ และสร้าง Docker image พร้อม `GIT_SHA=84016cc` และ `APP_VERSION=v1.0.0-final` |
+| 2. เก็บอิมเมจถาวร | Artifact Registry `asia-southeast1-docker.pkg.dev/cpe334-bfteam/popqueue/popqueue` | ล็อกด้วยรหัส digest `@sha256:076afa0e...` |
+| 3. ปรับฐานข้อมูล | Cloud Run Job `popqueue-migrate` รอบ `popqueue-migrate-ppv42` | รัน `prisma migrate deploy` กับ Cloud SQL PostgreSQL 16 `popqueue-pg` จนเสร็จก่อนสลับทราฟฟิก |
+| 4. ให้บริการจริง | Cloud Run Service `popqueue` รุ่น `popqueue-00011-962` | Region `asia-southeast1` พอร์ต 3000, `min=0`, `max=1` และตรวจปิดท้ายด้วย `smoke_test.py` |
+
+
+# ภาคผนวก 4: สัญญาฟีเจอร์ เกณฑ์การยอมรับ และข้อกำหนดการทดสอบครบทุกฟีเจอร์
+
+ภาคผนวกนี้รวบรวมสัญญาวิศวกรรมครบทั้ง 3 สปรินต์ ตั้งแต่ `F-01` ถึง `F-09` และ `S3-HARDEN` พร้อมรายการเกณฑ์การยอมรับและตารางข้อกำหนดการทดสอบ STS โดยทุกชุดทดสอบผ่านการรันยืนยันผลจริงบนรุ่น `v1.0.0-final` ที่ commit `84016cc`
+
+---
+
+## 4.1 สัญญาฟีเจอร์ F-01 ระบบเข้าสู่ระบบและยืนยันตัวตนตามบทบาท
+
+* **ขอบเขตและความต้องการที่เกี่ยวข้อง:** FR-01, FR-02, BR-04, NFR-01, NFR-02 ยืนยันตัวตนบัญชี Seed ด้วย Bcrypt cost ≥ 10 ออก JWT HS256 อายุ 8 ชั่วโมง เพิกถอนสิทธิ์ทันทีเมื่อออกจากระบบด้วย `tokenVersion++` และคืนซีรีส์ที่ดูแลผ่าน `/api/auth/me`
+* **เส้นทาง API:**
+  * `POST /api/auth/login` สำเร็จคืน 200 พร้อม `token` และข้อมูล `user` หากขาดข้อมูลคืน 400 `VALIDATION_ERROR` หากรหัสผิดหรือไม่มีบัญชีคืน 401 `INVALID_CREDENTIALS` รูปแบบเดียวกัน และหากเกินอัตราคืน 429 `RATE_LIMIT_EXCEEDED`
+  * `POST /api/auth/logout` เพิ่มค่า `tokenVersion` และคืน 200 หรือ 401 หากไม่ยืนยันตัวตน
+  * `GET /api/auth/me` คืนข้อมูลผู้ใช้และ `assignedSeries` หรือ 401 หากไม่ยืนยันตัวตน
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-01 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | สิ่งที่ทดสอบและผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- |
+| TEST-01 | AC-01 | Integration | `server/tests/api/auth.test.ts` | ล็อกอิน `collector1` และ `staff_crybaby` ได้ 200 และค่า `sub`, `role` ใน JWT ตรงตาม Seed |
+| TEST-02 | AC-02 | Integration | `server/tests/api/auth.test.ts` | รหัสผ่านผิดและบัญชีไม่มีอยู่คืน 401 `INVALID_CREDENTIALS` โครงสร้างเหมือนกันทุกประการ |
+| TEST-03 | AC-03 | Integration | `auth.test.ts`, `login-schema.test.ts` | ขาด `username` หรือ `password` ส่งค่าว่าง หรือ JSON ผิดรูปแบบคืน 400 `VALIDATION_ERROR` |
+| TEST-04 | AC-04 | Security | `security/unauthenticated.test.ts` | ยิงครบ 13 เส้นทางด้วย 6 รูปแบบ Token ผิดปกติ ได้ 401 `UNAUTHENTICATED` ทั้งหมด 78 เคส |
+| TEST-05 | AC-05 | Integration | `server/tests/api/auth.test.ts` | หลัง Logout ค่า `tokenVersion` เพิ่มขึ้น 1 Token เดิมเรียก `/me` ได้ 401 ล็อกอินใหม่ได้ 200 |
+| TEST-06 | AC-06 | Integration | `server/tests/api/auth.test.ts` | `/api/auth/me` คืน `assignedSeries` ตรงตามบัญชี คือ `CRY`, `LAB` หรืออาเรย์ว่าง |
+| TEST-07 | AC-07 | Security | `security/password-hash.test.ts` | ตรวจ `passwordHash` ทุกบัญชีในฐานข้อมูลตรงรูปแบบ Bcrypt cost ≥ 10 |
+| TEST-08U | AC-08 | Unit | `unit/role-guard.test.ts` | `requireRole` ปล่อยเฉพาะ `BOX_MASTER` ปฏิเสธ `COLLECTOR` 403 และไร้ผู้ใช้ 401 |
+
+---
+
+## 4.2 สัญญาฟีเจอร์ F-02 การดูรายการซีรีส์และรับบัตรคิวอย่างปลอดภัย
+
+* **ขอบเขตและความต้องการที่เกี่ยวข้อง:** FR-03, FR-04, BR-01, BR-02 v2, BR-04, BR-09, NFR-03, NFR-04, NFR-06 แสดงซีรีส์สาธารณะและออกเลขคิวต่อเนื่องรายวันด้วย Raw SQL Atomic Counter พร้อมบังคับ 1 ตั๋ว Active ต่อ 1 ซีรีส์ใน Migration `0003`
+* **เส้นทาง API:**
+  * `GET /api/series` สาธารณะ คืนรายการซีรีส์พร้อม `isActive` และ `waitingCount`
+  * `POST /api/tickets/join` เฉพาะลูกค้า สำเร็จคืน 201 พร้อม `ticketId`, `displayNumber`, `queueNumber`, `queueDate`, `status: WAITING` ผิดเงื่อนไขคืน 400, 401, 403, 404, 409 `DUPLICATE_ACTIVE_QUEUE` หรือ 409 `SERIES_CLOSED`
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-02 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | สิ่งที่ทดสอบและผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- |
+| TEST-09 | AC-09 | Integration | `server/tests/api/series.test.ts` | `/api/series` คืน `CRY`, `LAB`, `SKP` พร้อม `waitingCount` ตรงตามฐานข้อมูล |
+| TEST-10 | AC-10 | Integration | `server/tests/api/join.test.ts` | รับคิวซีรีส์เปิดได้ 201 `CRY-001` สถานะ `WAITING` และบันทึก `userId` จาก Token |
+| TEST-11 | AC-11 | Integration | `server/tests/api/join.test.ts` | ซ้ำซีรีส์เดิมคืน 409 ตัวนับไม่เพิ่ม ส่วนรับคิวข้ามซีรีส์ `LAB` สำเร็จ 201 ตาม BR-02 v2 |
+| TEST-12 | AC-12 | Integration | `server/tests/api/join.test.ts` | รับคิวซีรีส์ `SKP` ที่ปิดอยู่คืน 409 `SERIES_CLOSED` ไม่มีตั๋วถูกสร้าง |
+| TEST-13 | AC-13 | Integration | `server/tests/api/join.test.ts` | UUID ไม่พบคืน 404 และขาดหรือผิดรูปแบบ `seriesId` คืน 400 `VALIDATION_ERROR` |
+| TEST-14 | AC-14 | Security | `server/tests/api/join.test.ts` | พนักงานเรียก join คืน 403 `FORBIDDEN_ROLE` และไม่ล็อกอินคืน 401 |
+| TEST-15 | AC-15 | Concurrency | `concurrency/numbering.test.ts` | ยิงพร้อมกัน 50 บัญชีได้ 201 ทั้งหมด เลข 1 ถึง 50 ต่อเนื่องไม่ซ้ำไม่ข้าม |
+| TEST-16 | AC-16 | Concurrency | `concurrency/duplicate.test.ts` | ยิงซ้ำซีรีส์เดิม 10 ครั้งสำเร็จ 1 ปฏิเสธ 9 และยิงข้าม 2 ซีรีส์พร้อมกันสำเร็จทั้ง 2 |
+| TEST-17 | AC-17 | Unit/Int | `queue-date.test.ts`, `numbering.test.ts` | ข้ามเที่ยงคืนเวลาไทยรีเซ็ตเลขคิวเป็น 1 บน `queueDate` วันใหม่ |
+| TEST-18 | AC-18 | Integration | `concurrency/numbering.test.ts` | หลัง `CRY-001` จบงาน คิวถัดไปได้ `CRY-002` ไม่นำเลขเดิมมาใช้ซ้ำ |
+| TEST-19 | AC-19 | E2E | `e2e/join-queue.spec.ts` | รับคิว `CRY` และ `LAB` แสดงครบ 2 การ์ดบน `/my-ticket` และกดซ้ำแจ้ง error ถูกต้อง |
+| TEST-20 | AC-20 | E2E | `e2e/responsive.spec.ts` | จอมือถือ 375x667 ทุกหน้าหลักไม่มีแถบเลื่อนแนวนอน |
+
+---
+
+## 4.3 สัญญาฟีเจอร์ F-03 เคาน์เตอร์บริการพนักงาน Box Master
+
+* **ขอบเขตและความต้องการที่เกี่ยวข้อง:** FR-07 ถึง FR-10, BR-03 ถึง BR-07 ดูคิวเฉพาะซีรีส์ที่ดูแล เรียกคิวแบบ FIFO ด้วย `FOR UPDATE SKIP LOCKED` เริ่มแกะกล่อง และจบการให้บริการเฉพาะผู้เรียกตั๋ว
+* **ลำดับการตรวจสอบข้อผิดพลาดอย่างแน่นอน:** 401 → 403 `FORBIDDEN_ROLE` → 400 `VALIDATION_ERROR` → 404 `RESOURCE_NOT_FOUND` → 403 `FORBIDDEN_SERIES` → 403 `FORBIDDEN_NOT_HANDLER` → 400 `INVALID_STATE_TRANSITION`
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-03 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | สิ่งที่ทดสอบและผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- |
+| TEST-21 | AC-21 | Integration | `api/staff-tickets.test.ts` | พนักงานเห็นเฉพาะคิวในซีรีส์ที่ได้รับมอบหมายพร้อม `isActive` และ `serverNow` |
+| TEST-22 ถึง 25 | AC-22 ถึง 25 | Integration | `api/call-next.test.ts` | เรียกคิว FIFO ได้ 200, คิวว่าง 404, ติดคิว 409 `STAFF_BUSY`, ข้ามซีรีส์ 403 `FORBIDDEN_SERIES` |
+| TEST-26 ถึง 30 | AC-26 ถึง 30 | Int/Unit | `staff-transition.test.ts`, `state-machine.test.ts` | เริ่มแกะกล่อง 200, จบงาน 200 แล้วเรียกใหม่ได้, ข้ามขั้น 400, ต่างซีรีส์ 403, ไม่ใช่ผู้เรียก 403 |
+| TEST-31 | AC-31 | Security | `staff-tickets.test.ts`, `call-next.test.ts` | ลูกค้าเรียกเส้นทางพนักงานทั้งหมดคืน 403 `FORBIDDEN_ROLE` |
+| TEST-32a, 32b | AC-32 | Concurrency | `concurrency/call-next-concurrency.test.ts` | พนักงาน 2 คนกดพร้อมกันได้คนละใบ และ 1 คนกดซ้อน 5 ครั้งสำเร็จ 1 ติด Busy 4 |
+| TEST-33 | AC-33 | E2E | `e2e/full-journey.spec.ts` | สองเบราว์เซอร์ทำงานครบวงจรพร้อมอัปเดตทุก 3 วินาทีและตรวจผล `COMPLETED` |
+
+---
+
+## 4.4 สัญญาฟีเจอร์ F-04 การตรวจสอบตั๋ว สิทธิ์เจ้าของ และความคงอยู่ของข้อมูล
+
+* **ขอบเขตและความต้องการที่เกี่ยวข้อง:** FR-05, FR-06, BR-04, NFR-02, NFR-05 แสดงรายการตั๋ว Active ของลูกค้าหลายซีรีส์พร้อม `waitingAhead` แยกซีรีส์ ดึงรายละเอียดประวัติตั๋วตาม ID พร้อมตรวจสิทธิ์ และคงข้อมูลหลังรีสตาร์ตฐานข้อมูล
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-04 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | สิ่งที่ทดสอบและผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- |
+| TEST-34 | AC-34 | Integration | `api/my-ticket.test.ts` | คืน `data.tickets` หลายซีรีส์พร้อม `waitingAhead` แยกซีรีส์และ `data.ticket` |
+| TEST-35 | AC-35 | Integration | `api/my-ticket.test.ts` | ไม่มีตั๋ว Active คืน 404 `NO_ACTIVE_TICKET` และพนักงานเรียกคืน 403 |
+| TEST-36 | AC-36 | Integration | `api/ticket-detail.test.ts` | เจ้าของเรียกดูตั๋ว `COMPLETED` ได้ 200 พร้อมเวลาทั้ง 4 ช่วงครบถ้วน |
+| TEST-37 | AC-37 | Security | `api/ticket-security.test.ts` | ลูกค้าคนอื่นเรียกดูตั๋วผู้อื่นคืน 403 `FORBIDDEN_OWNERSHIP` ไม่รั่วไหลข้อมูล |
+| TEST-38 | AC-38 | Security | `api/ticket-security.test.ts` | พนักงานซีรีส์เดียวกันได้ 200 ต่างซีรีส์ได้ 403 ไม่พบได้ 404 และ UUID ผิดได้ 400 |
+| TEST-39 | AC-39 | Infra | `scripts/test-persistence.mjs` | หลัง `docker compose restart db` ตั๋วทุกสถานะอยู่ครบและคิวใหม่ต่อที่ `CRY-004` |
+
+---
+
+## 4.5 สัญญาฟีเจอร์ F-05 การยกเลิกคิวด้วยตนเองโดยลูกค้า
+
+* **วัตถุประสงค์และขอบเขต:** ลูกค้ายกเลิกตั๋วสถานะ `WAITING` ของตนเองได้ผ่านคำสั่ง Atomic `updateMany` เปลี่ยนเป็น `CANCELLED` พร้อมบันทึก `forfeitedAt` และคืนโควตาซีรีส์ทันทีโดยไม่ลดตัวนับคิว ไม่มีผลกระทบต่อโครงสร้างฐานข้อมูล
+* **ความต้องการที่เกี่ยวข้อง:** FR-11, BR-01, BR-02 v2, BR-03, BR-04
+* **เส้นทาง API:** `POST /api/tickets/:id/cancel` เฉพาะลูกค้า สำเร็จคืน 200 `{ data: { id, seriesId, displayNumber, status: "CANCELLED", forfeitedAt } }`
+* **ลำดับการตรวจสอบข้อผิดพลาด:** 401 → 403 `FORBIDDEN_ROLE` → 400 `VALIDATION_ERROR` → 404 `RESOURCE_NOT_FOUND` → 403 `FORBIDDEN_OWNERSHIP` ตรวจก่อนสถานะเพื่อไม่ให้รู้สถานะตั๋วผู้อื่น → 400 `INVALID_STATE_TRANSITION`
+* **พฤติกรรมหน้าเว็บ `/my-ticket`:** ปุ่มยกเลิกแสดงเฉพาะการ์ด `WAITING` มีหน้าต่างยืนยันพร้อมปิดปุ่มชั่วคราวกันกดซ้ำ แสดง Toast สีเขียวเมื่อสำเร็จ และแสดงหน้าว่างสะอาดตาเมื่อได้ 404 `NO_ACTIVE_TICKET`
+* **เกณฑ์การยอมรับ AC-41.1 ถึง AC-41.11:** ยกเลิก `WAITING` สำเร็จ, รับคิวใหม่ได้ทันที, เลขคิวไม่ย้อนกลับและลด `waitingAhead`, ปฏิเสธต่างเจ้าของ 403, ปฏิเสธสถานะอื่น 400, ข้ามใบยกเลิกตอนเรียกคิว, ไม่กระทบตั๋วซีรีส์อื่น, ป้องกัน Race กับ `call-next`, บังคับสิทธิ์ 401/403, มี Modal และหน้าว่างสะอาดตา, และคืน 404/400 พร้อมกันกดซ้ำ
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-05 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-41A | AC-41.1 | Integration | `api/cancel.test.ts` | ลูกค้า 1 ถือ `CRY-001` กด `POST /cancel` | 200 `CANCELLED` และ `forfeitedAt` มีค่า |
+| TEST-41B | AC-41.2, 41.3 | Integration | `api/cancel.test.ts` | ยกเลิก `CRY-001` แล้วรับคิว `CRY` ใหม่ | ได้ 201 `CRY-003` และคิวหลัง `waitingAhead` ลดจาก 1 เหลือ 0 |
+| TEST-41C | AC-41.4 | Security | `api/cancel.test.ts` | ลูกค้า 2 ยิง `/cancel` ตั๋วของลูกค้า 1 | 403 `FORBIDDEN_OWNERSHIP` ก่อนตรวจสถานะไม่รั่วข้อมูล |
+| TEST-41D | AC-41.5 | Boundary | `api/cancel.test.ts` | ยิง `/cancel` บนสถานะ `CALLED`, `UNBOXING`, `COMPLETED`, `NO_SHOW`, `CANCELLED` | 400 `INVALID_STATE_TRANSITION` ทุกกรณี |
+| TEST-41E | AC-41.5 | Unit | `unit/state-machine.test.ts` | ตรวจ `canTransition` ไปยัง `CANCELLED` | คืน true เฉพาะ `WAITING` เท่านั้น |
+| TEST-41F | AC-41.6 | Integration | `api/cancel.test.ts` | มีใบ `CANCELLED` กับ `WAITING` แล้วเรียก `call-next` | 200 ข้ามใบยกเลิกและเรียกเฉพาะ `WAITING` |
+| TEST-41G | AC-41.7 | Integration | `api/cancel.test.ts` | ถือ `CRY` และ `LAB` แล้วยกเลิก `CRY` | 200 และตั๋ว `LAB` ยังคงอยู่ครบ |
+| TEST-41H | AC-41.8 | Concurrency | `concurrency/cancel-race.test.ts` | ยิง `cancel` ชน `call-next` พร้อมกันบนใบเดียว | สำเร็จ 1 ฝั่ง อีกฝั่งได้ 404 หรือ 400 |
+| TEST-41I, 41J | AC-41.9 | Security | `api/cancel.test.ts`, `unauthenticated.test.ts` | พนักงานเรียก และไม่ส่ง Token | พนักงานได้ 403 `FORBIDDEN_ROLE` ไร้ Token ได้ 401 |
+| TEST-41K | AC-41.10, 41.11 | Comp/E2E | `ticket.test.tsx`, `cancel-rejoin.spec.ts` | กดปุ่มยกเลิกและยืนยันผ่าน Modal บนใบสุดท้าย | ปิดปุ่มระหว่างส่ง แสดง Toast หน้าว่างสะอาดตา และจองใหม่ได้ `CRY-002` |
+| TEST-41L | AC-41.11 | Boundary | `api/cancel.test.ts` | ส่ง UUID ที่ไม่มีอยู่จริงและ UUID ผิดรูปแบบ | 404 `RESOURCE_NOT_FOUND` และ 400 `VALIDATION_ERROR` |
+
+---
+
+## 4.6 สัญญาฟีเจอร์ F-06 การตัดสิทธิ์ไม่มาแสดงตัวครบ 120 วินาทีและซิงก์เวลาเซิร์ฟเวอร์
+
+* **วัตถุประสงค์และขอบเขต:** ให้พนักงานกดตัดสิทธิ์ `NO_SHOW` ด้วยตนเองเมื่อลูกค้าไม่มาแสดงตัวครบ 120 วินาทีตามเวลาเซิร์ฟเวอร์ เพื่อปลดพนักงานจากสถานะ `STAFF_BUSY` พร้อมส่งฟิลด์ `serverNow` เพื่อซิงก์ตัวนับถอยหลังข้ามการรีเฟรช ปิดข้อจำกัด LIM-01 ไม่มีผลกระทบต่อโครงสร้างฐานข้อมูล
+* **ความต้องการที่เกี่ยวข้อง:** FR-12, BR-03, BR-05, BR-06, BR-07, BR-08
+* **เส้นทาง API:** `POST /api/staff/tickets/:id/no-show` เฉพาะพนักงาน
+  * สำเร็จเมื่อผ่าน ≥ 120 วินาที: 200 `{ data: { id, displayNumber, status: "NO_SHOW", forfeitedAt } }`
+  * ก่อนครบ 120 วินาที: 400 `NO_SHOW_WINDOW_NOT_EXPIRED` พร้อม `details.remainingSeconds` ปัดขึ้นด้วย `Math.ceil`
+* **ลำดับการตรวจสอบข้อผิดพลาด:** 401 → 403 `FORBIDDEN_ROLE` → 400 UUID ผิด → 404 → 403 `FORBIDDEN_SERIES` → 403 `FORBIDDEN_NOT_HANDLER` → 400 `INVALID_STATE_TRANSITION` → 400 `NO_SHOW_WINDOW_NOT_EXPIRED`
+* **เกณฑ์การยอมรับ AC-42.1 ถึง 42.3 และ AC-43.1 ถึง 43.10:** ปฏิเสธก่อนครบ 120 วิ, ทดสอบขอบ 119/120/121 วิ, ส่ง `serverNow` ใน 3 เส้นทาง, เปลี่ยนสถานะเป็น `NO_SHOW` และหลุด `STAFF_BUSY`, ปฏิเสธพนักงานอื่น 403, ปฏิเสธตั๋ว `WAITING` 400, ป้องกัน Race กับ `start-unboxing`, ลูกค้าจองใหม่ได้ตาม DEC-02, บังคับสิทธิ์ 401/403, UI พนักงานปิด/เปิดปุ่มตามเวลา, `/my-ticket` ซิงก์เวลาหลังรีเฟรช, และรองรับ DEC-03
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-06 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-42A | AC-42.1, 42.2 | Boundary | `api/no-show.test.ts` | FakeClock +45.4 วิ และ +119 วิ กด `/no-show` และ `/call-next` | ได้ 400 พร้อม `remainingSeconds` 75 และ 1 และยังติด `STAFF_BUSY` |
+| TEST-42B, 42C | AC-42.2, 43.1 | Boundary | `api/no-show.test.ts` | FakeClock +120 วิ เป๊ะ และ +121 วิ | 200 `NO_SHOW` พร้อม `forfeitedAt` ตรงกับ FakeClock |
+| TEST-42D | AC-42.3 | Integration | `api/no-show.test.ts` | เรียก `/call-next`, `/my-ticket`, `/staff/tickets` | ทั้ง 3 เส้นทางคืน `serverNow` รูปแบบ ISO ตรงกับนาฬิกาเซิร์ฟเวอร์ |
+| TEST-43A, 43B | AC-43.1, 43.2 | Integration | `api/no-show.test.ts` | กด `call-next` ก่อนและหลัง `NO_SHOW` | ก่อนได้ 409 `STAFF_BUSY` หลังได้ 200 ตั๋วถัดไปทันที |
+| TEST-43C | AC-43.3 | Security | `api/no-show.test.ts` | `staff_crybaby2` กด `/no-show` ตั๋วของ `staff_crybaby` ที่ +150 วิ | 403 `FORBIDDEN_NOT_HANDLER` ตั๋วยังเป็น `CALLED` |
+| TEST-43D | AC-43.4 | Validation | `api/no-show.test.ts` | ยิง `/no-show` บนสถานะ `WAITING`, `UNBOXING`, `COMPLETED`, `CANCELLED`, `NO_SHOW` | 400 `INVALID_STATE_TRANSITION` ทั้ง 5 สถานะ |
+| TEST-43E | AC-43.6 | Integration | `api/no-show.test.ts` | ลูกค้าที่โดน `NO_SHOW` กดรับคิวซีรีส์เดิมใหม่ | 201 ได้เลขคิวถัดไปตาม DEC-02 |
+| TEST-43F | AC-43.5 | Concurrency | `concurrency/no-show-race.test.ts` | ยิง `no-show` ชน `start-unboxing` ที่ +130 วิ | สำเร็จ 1 ฝั่ง อีกฝั่งได้ 400 `INVALID_STATE_TRANSITION` |
+| TEST-43G, 43H | AC-43.7 | Security | `api/no-show.test.ts`, `unauthenticated.test.ts` | ลูกค้ายิง และไม่ส่ง Token | ลูกค้าได้ 403 `FORBIDDEN_ROLE` ไร้ Token ได้ 401 |
+| TEST-43I | AC-43.8 | Component | `client/src/tests/staff.test.tsx` | ตรวจปุ่ม No-Show ช่วงก่อนและหลังครบ 120 วิ | ปุ่มปิดใช้งานพร้อมเวลานับถอยหลังและเปิดกดได้เมื่อครบพร้อม Modal |
+| TEST-43J | AC-43.9 | Component | `client/src/tests/ticket.test.tsx` | Remount `/my-ticket` เมื่อผ่านไป 45 วิ พร้อม `serverNow` | แสดง `01:15` ไม่รีเซ็ตกลับเป็น `02:00` |
+| TEST-43K, 43U | AC-43.10 | Sec/Unit | `no-show.test.ts`, `state-machine.test.ts` | พนักงานข้ามซีรีส์, UUID ไม่พบ, กด `start` ที่ +150 วิ, และ Unit | ได้ 403, 404, 200 `UNBOXING` ตาม DEC-03 และ Unit ผ่าน |
+
+---
+
+## 4.7 สัญญาฟีเจอร์ F-07 บอร์ดแสดงคิวสาธารณะหน้าร้าน
+
+* **วัตถุประสงค์และขอบเขต:** หน้าจอบอร์ดสาธารณะ `/board` แบบไม่ต้องเข้าสู่ระบบ แสดงคิวกำลังเรียก คิวถัดไปไม่เกิน 5 คิว และจำนวนคิวรอ ใช้ Prisma `select` ปลอดข้อมูลส่วนบุคคล ตั้งค่า `Cache-Control: no-store` ยกเว้นจาก Rate Limiter และอัปเดตอัตโนมัติทุก 3 วินาที
+* **ความต้องการที่เกี่ยวข้อง:** FR-13, NFR-02, NFR-06
+* **เส้นทาง API:** `GET /api/public/queue-board` สาธารณะ คืน `timestamp` และอาเรย์ `boards` ที่มีเฉพาะ `seriesCode`, `seriesName`, `isActive`, `nowServing`, `upNext`, `waitingCount`
+* **เกณฑ์การยอมรับ AC-44.1 ถึง AC-44.8:** เข้าถึงได้โดยไม่ล็อกอิน, ปลอดข้อมูลส่วนบุคคลทุกคีย์และค่า, จำกัด `upNext` ไม่เกิน 5 คิว, เรียงตามตัวเลขจำนวนเต็มและวันที่, แสดงซีรีส์ปิดที่มีคิวค้างพร้อมป้าย `ปิดรับคิวใหม่`, ไม่แสดงสถานะที่จบแล้ว, รองรับ 3 ขนาดหน้าจอไร้แถบเลื่อน, อัปเดตทุก 3 วินาทีพร้อมแถบแจ้งเตือนเมื่อเชื่อมต่อขัดข้อง และซ่อนซีรีส์ปิดที่ว่างตาม DEC-04
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-07 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-44A | AC-44.1, 44.2, 44.6 | Security | `api/public-board.test.ts` | มีตั๋วครบทุกสถานะ ยิงโดยไม่ส่ง Token | 200 ไม่พบข้อมูลตัวตนใน JSON และไม่แสดงตั๋วที่จบแล้ว |
+| TEST-44B | AC-44.3 | Integration | `api/public-board.test.ts` | ทดสอบขอบเขตคิวรอ 5, 6 และ 8 ใบ | `upNext` ไม่เกิน 5 เสมอ ส่วน `waitingCount` เท่ากับ 5, 6 และ 8 |
+| TEST-44C | AC-44.8 | E2E/Comp | `public-board.spec.ts`, `board.test.tsx` | เปิด `/board` เปลี่ยนสถานะคิวและจำลอง API ล่ม | อัปเดตเองทุก 3 วิ แสดงแถบแจ้งเตือนเมื่อล่มและฟื้นคืนเมื่อ API กลับมา |
+| TEST-44D | AC-44.5 | Integration | `api/public-board.test.ts` | ซีรีส์ `CRY` ปิดแต่ยังมีคิวรอ 1 ใบ | แสดงการ์ด `CRY` พร้อม `isActive: false` และป้าย `ปิดรับคิวใหม่` |
+| TEST-44E | AC-44.4 | Boundary | `api/public-board.test.ts` | มีคิวหมายเลข 9 และ 10 รวมถึงตั๋วข้ามวัน | เรียงเลข 9 ก่อน 10 และวันที่เก่าก่อนวันใหม่ |
+| TEST-44F | AC-44.7 | E2E | `e2e/responsive.spec.ts` | เปิด `/board` ที่ 1920x1080, 768x1024, 375x667 | ไม่มีแถบเลื่อนแนวนอนทั้ง 3 ขนาด |
+| TEST-44G | AC-44.8 | Integration | `api/public-board.test.ts` | มี 2 ตั๋ว `nowServing`, ซีรีส์ปิดว่าง `SKP`, ซีรีส์เปิดว่าง `LAB` | เรียง `calledAt ASC`, ซ่อน `SKP` ตาม DEC-04, และยังคงแสดง `LAB` |
+
+---
+
+## 4.8 สัญญาฟีเจอร์ F-08 รายงานสถิติบริการประจำวัน
+
+* **วัตถุประสงค์และขอบเขต:** สรุปตัวชี้วัดบริการประจำวันเฉพาะซีรีส์ที่พนักงานได้รับมอบหมาย แบ่งข้อมูลตามฟิลด์ `queueDate` เวลาไทยอย่างเคร่งครัด ไม่ใช้ `createdAt` ไม่มีผลกระทบต่อฐานข้อมูล
+* **ความต้องการที่เกี่ยวข้อง:** FR-14, BR-04, BR-05, NFR-02, NFR-06
+* **เส้นทาง API:** `GET /api/staff/analytics?date=YYYY-MM-DD&seriesId=<optional-uuid>` เฉพาะพนักงาน
+* **สูตรคำนวณที่กำหนด:**
+  1. `totalTickets` นับตั๋วทุกสถานะในซีรีส์และ `queueDate` นั้น
+  2. `noShowRate` เท่ากับ `noShowCount / (completedCount + noShowCount)` ปัดทศนิยม 2 ตำแหน่ง ไม่นับ `CANCELLED` และคืน 0 เมื่อตัวหารเป็น 0
+  3. `avgWaitTimeSeconds` ค่าเฉลี่ยปัดเศษของ `calledAt - createdAt` หน่วยวินาทีเฉพาะตั๋วที่ถูกเรียกแล้ว
+  4. `avgServiceTimeSeconds` ค่าเฉลี่ยปัดเศษของ `completedAt - startedAt` หน่วยวินาทีเฉพาะตั๋วที่เสร็จสิ้นแล้ว
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-08 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-45A | AC-45.1, 45.3 | Integration | `api/analytics.test.ts` | สร้างตั๋ว Completed 18, No-Show 2, Cancelled 3, Waiting 2 | ได้ยอดรวม 25, `noShowRate: 0.1`, เวลารอเฉลี่ย 342 วิ, บริการเฉลี่ย 185 วิ |
+| TEST-45B | AC-45.2 | Security | `analytics.test.ts`, `unauthenticated.test.ts` | ไม่มี Token, ลูกค้า, พนักงานขอซีรีส์นอกสิทธิ์ | ได้ 401, 403 `FORBIDDEN_ROLE`, 403 `FORBIDDEN_SERIES` ครบ |
+| TEST-45C | AC-45.3 | Boundary | `api/analytics.test.ts` | ขอวันที่ไม่มีข้อมูลคือ `2026-01-01` | 200 ทุกค่าเป็น 0 ไม่เกิดหารด้วยศูนย์ |
+| TEST-45D | AC-45.1, 45.3 | Integration | `api/analytics.test.ts` | ข้อมูลข้าม 2 ค่า `queueDate` ด้วยเวลาคงที่ | แยกตาม `queueDate` แม่นยำและค่าเฉลี่ยตรงคำนวณมือ |
+| TEST-45E | AC-45.4 | Validation | `api/analytics.test.ts` | ส่ง `date=invalid`, `2026-99-99`, `2026-02-31`, `seriesId=not-uuid` | 400 `VALIDATION_ERROR` ทุกกรณี |
+| Client และ E2E | AC-45.1 ถึง 45.4 | Comp/E2E | `staff.test.tsx`, `analytics.spec.ts` | พนักงานสลับแท็บสถิติ เปลี่ยนวันที่ และตรวจหลังจบคิว | แสดงการ์ด KPI ตรงตามจริง รองรับสถานะว่าง/ผิดพลาด และจอมือถือ |
+
+---
+
+## 4.9 สัญญาฟีเจอร์ F-09 การเปิดและปิดรับคิวรายซีรีส์
+
+* **วัตถุประสงค์และขอบเขต:** ให้พนักงานประจำซีรีส์สลับค่า `Series.isActive` ได้ เมื่อปิดซีรีส์จะปฏิเสธคิวใหม่ด้วย 409 `SERIES_CLOSED` ขณะที่ตั๋วค้างเดิมยังให้บริการต่อได้จนจบ และ `GET /api/staff/tickets` ยังคงส่งซีรีส์ที่ปิดพร้อม `isActive: false`
+* **ความต้องการที่เกี่ยวข้อง:** FR-15, BR-04, BR-05, BR-09
+* **เส้นทาง API:** `PATCH /api/staff/series/:id/status` เฉพาะพนักงาน รับ `{ isActive: boolean }` คืน 200 พร้อมข้อมูลซีรีส์ที่อัปเดต
+* **ลำดับการตรวจสอบข้อผิดพลาด:** 401 → 403 `FORBIDDEN_ROLE` → 400 `VALIDATION_ERROR` → 404 `RESOURCE_NOT_FOUND` → 403 `FORBIDDEN_SERIES`
+* **เกณฑ์การยอมรับ AC-46.1 ถึง AC-46.5:** สลับสถานะสำเร็จ 200, ปิดแล้วคิวใหม่ได้ 409, บังคับสิทธิ์ 401/403/400/404, ตั๋วค้างเดิมทำต่อจนจบได้ครบ 3 ขั้น, และส่งซ้ำเป็น Idempotent พร้อมเปิดรับใหม่ได้ 201
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ F-09 ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-46A | AC-46.1 | Integration | `api/series-toggle.test.ts` | `staff_crybaby` ส่ง `PATCH { isActive: false }` ให้ `CRY` | 200 และ `isActive: false` |
+| TEST-46B | AC-46.2 | Integration | `api/series-toggle.test.ts` | ปิด `CRY` แล้วลูกค้ายิง `/api/tickets/join` | 409 `SERIES_CLOSED` และอัปเดตบน `/board` |
+| TEST-46C | AC-46.3 | Security | `api/series-toggle.test.ts` | `staff_labubu` พยายามปิดซีรีส์ `CRY` | 403 `FORBIDDEN_SERIES` |
+| TEST-46D | AC-46.4 | Continuity | `api/series-toggle.test.ts` | ปิด `CRY` ขณะมีตั๋ว `WAITING`, `CALLED`, `UNBOXING` | เรียก เริ่ม และจบงานสำเร็จทั้ง 3 ขั้นตอน |
+| TEST-46E | AC-46.5 | Idempotency | `api/series-toggle.test.ts` | ส่งปิดซ้ำ 2 รอบ แล้วส่งเปิดกลับคืนพร้อมลูกค้า join | รอบซ้ำได้ 200 เปิดกลับได้ 200 และ join ได้ 201 |
+| TEST-46F | AC-46.3 | Sec/Val/UI | `series-toggle.test.ts`, `staff.test.tsx` | ไร้ Token, ลูกค้า, Body ผิดชนิด, UUID ไม่พบ, และสวิตช์ UI | ได้ 401, 403, 400, 404 และ UI ย้อนสวิตช์เมื่อผิดพลาด |
+
+---
+
+## 4.10 สัญญางาน S3-HARDEN การจำกัดอัตราการเข้าสู่ระบบและการอ่าน IP ผ่านพร็อกซี
+
+* **วัตถุประสงค์และขอบเขต:** ป้องกันการเดารหัสผ่านบน `POST /api/auth/login` ตามข้อกำหนด NFR-07 โดยไม่กระทบเส้นทางตรวจสุขภาพและบอร์ดสาธารณะ ตั้งค่า `trust proxy` เท่ากับ 1 สำหรับ Cloud Run และจำกัด `--max-instances 1` ตาม DEC-07
+* **รูปแบบการตอบกลับเมื่อเกินอัตรา HTTP 429 พร้อมส่วนหัว `Retry-After`:**
+```json
+{
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Too many login attempts from this IP, please try again after 15 minutes",
+    "statusCode": 429
+  }
+}
+```
+* **ตารางข้อกำหนดการทดสอบ STS สำหรับ S3-HARDEN ผ่านทั้งหมดบน 84016cc:**
+
+| รหัสเทสต์ | AC | ระดับ | ไฟล์ทดสอบ | เงื่อนไขและข้อมูลนำเข้า | ผลที่คาดหวัง |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| TEST-47A | AC-47.1 | Security | `security/rate-limit.test.ts` | ยิงล็อกอิน 11 ครั้งจาก IP เดิมภายใต้เกณฑ์ 10 ครั้งต่อ 15 นาที | ครั้ง 1–10 ผ่านถึงตัวตรวจรหัส ครั้ง 11 ได้ 429 ตรงสัญญาพร้อม `Retry-After > 0` |
+| TEST-47B | AC-47.1 | Boundary | `security/rate-limit.test.ts` | ตั้ง `windowMs: 1500` ยิงครบ 11 ครั้งแล้วรอหมดรอบเวลา | ครั้ง 11 ได้ 429 หลังหมดรอบเวลายิงซ้ำได้ 400 ไม่ติด 429 |
+| TEST-47C | AC-47.3 | Exemption | `security/rate-limit.test.ts` | ยิง `/health`, `/v1/health`, `/ready`, `/public/queue-board` อย่างละ 20 ครั้งจาก IP ที่ติดลิมิต | ได้ 200 ครบทุกครั้ง ไม่ติด 429 เลย |
+| TEST-47D | AC-47.2 | Security | `security/rate-limit.test.ts` | ภายใต้ `trustProxyHops: 1` ยิง 10 ครั้งแล้วเปลี่ยน IP ปลอมซ้ายสุดใน `X-Forwarded-For` และเทียบกับ IP ลูกค้า B | ลูกค้าเดิมยังติด 429 ป้องกันปลอม IP สำเร็จ ส่วนลูกค้า B ยิงผ่านปกติ |
+| TEST-ENV | Config | Unit | `unit/env.test.ts` | โหลดค่าตั้งต้นโดยไม่กำหนด env เสริม | ได้ `RATE_LIMIT_WINDOW_MS = 900000`, `RATE_LIMIT_MAX = 10`, `TRUST_PROXY_HOPS = 1` |
+
+---
+
+# ภาคผนวก 5: แบ็กล็อกสปรินต์ 3 การตรวจข้ามฟีเจอร์ และบันทึกผลรันจริง
+
+## 5.1 รายการงาน Milestone #6 รอบส่งมอบสุดท้าย
+
+| รหัสงาน | Issue | สาขาและ Pull Request | ผู้พัฒนา | ผู้ตรวจทาน | สถานะสุดท้าย |
 | :---: | :---: | :--- | :---: | :---: | :--- |
-| **`D3-I1`** | **`#82`** | `docs/sprint3-i01-governance-contract` | `@Theerawat82` | `@apfirst13` | `AGENTS.md` sync + Deliverable 3 Master Contract & Source Spec Baseline (`v1.0`) |
-| **`D3-I2`** | **`#83`** | `feature/sprint3-d3-i02-f08-analytics` | `@Theerawat82` | `@apfirst13` | `F-08` Daily Service Analytics Backend, Staff Console Tab, TDD & E2E |
-| **`D3-I3`** | **`#86`** | `feature/sprint3-i03-s3-harden` | `@apfirst13` | `@Theerawat82` | `S3-HARDEN` Login Rate Limit, Multi-Hop Proxy Trust, Lockfile Sync & `--max-instances 1` |
-| **`D3-I4`** | **`#80`** | `fix/sprint3-i04-version-readme-docs` | `@apfirst13` | `@Theerawat82` | Footer Version Badge (`v1.0.0-final`), `README.md` Overhaul & Final Source Docs Freeze |
-| **`D3-I5`** | **`#84`** | Release PR `sprint3-staging → main` | `@Theerawat82` | `@apfirst13` | Single-SHA Release (`v1.0.0-rc1 → v1.0.0-final`), Cloud SQL Persistence & Independent UAT (`UAT-01..15`) |
-| **`D3-I6`** | **`#85`** | `docs/sprint3-i06-final-delivery-report` *(not merged to `main`)* | Co-Authors | Co-Review | Joint Demo Video (≤ 4 min), Final Evidence Archive & Self-Contained 100-pt PDF |
+| D3-I1 | #82 | `docs/sprint3-i01-governance-contract` PR #87 | `@Theerawat82` | `@apfirst13` | ปิดแล้ว รวมที่ `afdd2ff` |
+| D3-I2 | #83 | `feature/sprint3-d3-i02-f08-analytics` PR #89 | `@Theerawat82` | `@apfirst13` | ปิดแล้ว รวมที่ `d5df683` |
+| D3-I3 | #86 | `feature/sprint3-i03-s3-harden` PR #90 | `@apfirst13` | `@Theerawat82` | ปิดแล้ว รวมที่ `4b61f7f` |
+| D3-I4 | #80 | `fix/sprint3-i04-version-readme-docs` PR #91 | `@apfirst13` | `@Theerawat82` | ปิดแล้ว แก้ `6ef38f2` รวมที่ `5e93897` |
+| D3-I5 | #84 | Release PR #92 และชุดคู่มือ UAT PR #93 | `@Theerawat82` | `@apfirst13` และ `@PhraewaS` | เสร็จสมบูรณ์ แท็ก `v1.0.0-final` ที่ `84016cc` |
+| D3-I6 | #85 | วิดีโอสาธิต รายงาน PDF 100 คะแนน และสาขาเอกสารหลัง Freeze | ร่วมกัน | ร่วมตรวจ | เสร็จสมบูรณ์พร้อมส่งมอบ โดยไม่แก้ `main` |
 
-## 5.2 Cross-Feature Checks (`CF-01` – `CF-08`)
-| Check ID | Interaction | Verified Invariant | Status (`v1.3` Baseline → Final) |
+## 5.2 ตารางตรวจสอบการทำงานร่วมกันข้ามฟีเจอร์ CF-01 ถึง CF-08
+
+| รหัส | คู่ฟีเจอร์ที่ทำงานร่วมกัน | เงื่อนไขที่ไม่เปลี่ยนแปลงที่ตรวจสอบ | ผลลัพธ์บน 84016cc |
 | :---: | :--- | :--- | :---: |
-| **`CF-01`** | `cancel` × `call-next` | Cancelled ticket excluded; concurrent race yields deterministic loser (`404`/`400`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-02`** | `no-show` × `call-next` | After `NO_SHOW`, staff exits `STAFF_BUSY` and calls next immediately | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-03`** | `cancel` × Multi-Ticket (`BR-02 v2`) | Cancelling 1 series keeps other series active; last ticket yields clean empty state | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-04`** | `series-toggle` × `join` | Closed series rejects new joins with `409 SERIES_CLOSED` | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-05`** | `series-toggle` × `/board` | Closed series with active tickets displays `"ปิดรับคิวใหม่"`; empty closed hidden (`DEC-04`) | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-06`** | `cancel`/`no-show` × `/board` | Cancelled/No-Show tickets vanish on next 3s poll | `accepted (088dea7)` → `[TBD on v1.0.0-final]` |
-| **`CF-07`** | Role Guard Consistency | All post-S1 endpoints (`F-05`, `F-06`, `F-08`, `F-09`) enforce `401`/`403 FORBIDDEN_ROLE` | `tested (96e7a91)` → `[TBD on v1.0.0-final]` |
-| **`CF-08`** | Full 3-Sprint Regression | Zero regression across Sprint 1/2/3 E2E & unit/integration suites | `tested (0a64210 — 291/291)` → `[TBD on v1.0.0-final]` |
+| CF-01 | ยกเลิกคิว กับ เรียกคิวถัดไป | ใบที่ยกเลิกถูกข้ามเสมอ และหากชนกันได้ผลลัพธ์แน่นอนคือ 404 หรือ 400 | ผ่าน |
+| CF-02 | No-Show กับ เรียกคิวถัดไป | หลังตัดสิทธิ์ No-Show พนักงานหลุดจาก `STAFF_BUSY` และเรียกคิวใหม่ได้ทันที | ผ่าน |
+| CF-03 | ยกเลิกคิว กับ ถือหลายซีรีส์ | ยกเลิกซีรีส์หนึ่งไม่กระทบซีรีส์อื่น และยกเลิกใบสุดท้ายขึ้นหน้าว่างสะอาด | ผ่าน |
+| CF-04 | ปิดซีรีส์ กับ รับคิวใหม่ | ซีรีส์ที่ปิดปฏิเสธคำขอรับคิวใหม่ทันทีด้วย 409 `SERIES_CLOSED` | ผ่าน |
+| CF-05 | ปิดซีรีส์ กับ บอร์ดสาธารณะ | ซีรีส์ปิดที่มีคิวค้างแสดงป้าย `ปิดรับคิวใหม่` หากไม่มีคิวค้างถูกซ่อน | ผ่าน |
+| CF-06 | ยกเลิกหรือ No-Show กับ บอร์ด | ตั๋วที่ถูกยกเลิกหรือตัดสิทธิ์หายจากบอร์ดในรอบอัปเดต 3 วินาทีถัดไป | ผ่าน |
+| CF-07 | ความสม่ำเสมอของตัวกรองสิทธิ์ | ทุกเส้นทางหลังสปรินต์ 1 บังคับ 401 และ 403 `FORBIDDEN_ROLE` ครบถ้วน | ผ่าน |
+| CF-08 | ชุดทดสอบถดถอยครบ 3 สปรินต์ | ไม่มีฟังก์ชันเดิมเสียหาย ผ่าน 291/291 อัตโนมัติ และ 15/15 UAT อิสระ | ผ่าน |
 
-## 5.3 Verbatim Final Execution Logs Archive (`v1.0.0-final`)
-*(Populated on `docs/sprint3-i06-final-delivery-report` directly from the frozen `v1.0.0-final` commit `S_final_main`: verbatim `typecheck`, `lint`, `build`, Server/Client Vitest counts, Playwright E2E, `test:persistence`, R4 positive-control + zero-skip check, Cloud Run deploy/smoke output, Cloud SQL Pre/Post-deploy `ticketId` JSON, and Demos 1–7 captures.)*
+## 5.3 บันทึกผลรันคำสั่งจริงจาก commit สุดท้าย 84016cc
+
+### ก. ผลการสร้าง Production Build และชุดทดสอบ Vitest ฝั่งเซิร์ฟเวอร์และไคลเอนต์
+
+```text
+=== Production Build (npm run build — exit 0) ===
+vite v5.4.21 building for production...
+63 modules transformed.
+dist/index.html                  0.83 kB | gzip:  0.44 kB
+dist/assets/index-JBO8yBVF.css  24.63 kB | gzip:  5.21 kB
+dist/assets/index-JfQJDPwf.js  241.50 kB | gzip: 73.88 kB
+built in 1.10s
+
+=== Server Vitest (vitest run --reporter=verbose) ===
+Test Files  33 passed (33)
+     Tests  232 passed (232)
+  Start at  11:06:04 | Duration 31.26s
+
+=== Client Vitest (vitest run --reporter=verbose) ===
+Test Files  7 passed (7)
+     Tests  46 passed (46)
+  Start at  11:06:36 | Duration 7.84s
+```
+
+### ข. ผลการทดสอบ Playwright E2E ครบ 13 รายการ
+
+```text
+Running 13 tests using 1 worker
+  ok  1 [chromium] e2e/analytics.spec.ts      — Daily Service Analytics E2E (6.2s)
+  ok  2 [chromium] e2e/cancel-rejoin.spec.ts  — Collector Cancel -> Re-join E2E (1.8s)
+  ok  3 [chromium] e2e/full-journey.spec.ts   — Demo 1 Normal Domain Journey with 3s polling (10.4s)
+  ok  4 [chromium] e2e/full-journey.spec.ts   — Demo 2 Business-Rule Rejections (1.3s)
+  ok  5 [chromium] e2e/full-journey.spec.ts   — Demo 3 Access Control & Logout Revocation (1.3s)
+  ok  6 [chromium] e2e/join-queue.spec.ts     — Join CRY & Duplicate Rejection (1.6s)
+  ok  7 [chromium] e2e/join-queue.spec.ts     — BR-02 v2 Multi-Series CRY + LAB (1.7s)
+  ok  8 [chromium] e2e/public-board.spec.ts   — Public Board Polling & Degraded Banner (12.9s)
+  ok  9 [chromium] e2e/responsive.spec.ts     — Mobile 375x667 Sprint 1 Screens (1.7s)
+  ok 10 [chromium] e2e/responsive.spec.ts     — /board TV 1920x1080 (442ms)
+  ok 11 [chromium] e2e/responsive.spec.ts     — /board Tablet 768x1024 (435ms)
+  ok 12 [chromium] e2e/responsive.spec.ts     — /board Mobile 375x667 (436ms)
+  ok 13 [chromium] e2e/smoke.spec.ts          — Home Page Smoke Test Placeholder (431ms)
+  13 passed (46.8s)
+```
+
+### ค. ผลความคงอยู่ของฐานข้อมูล Local Docker การตรวจกฎ R4 และ Lockfile
+
+```text
+=== TEST-39 Database Container Restart Persistence (npm run test:persistence) ===
+  Created: CRY-001 (WAITING), CRY-002 (CALLED), CRY-003 (COMPLETED)
+  Executed: docker compose restart db -> Container popqueue-db Started
+  Verified: All 3 tickets exact match with timestamps preserved
+  New Ticket Joined: CRY-004 (Queue Number: 4) — resumed 3 -> 4 with zero gaps
+  RESULT: PASS (TEST-39 / AC-39)
+
+=== R4 Zero-Skip Audit ===
+  Positive Control (git grep --no-index): exit 0 (matched r4_pos_control.ts)
+  Real Scan (server/tests/, client/src/tests/, client/src/App.test.tsx, e2e/): exit 1 => 0 matches (PASS)
+
+=== Server Lockfile Integrity (cd server && npm ci --dry-run --workspaces=false) ===
+  added 192 packages in 891ms (Exit 0 — PASS)
+```
 
 ---
 
-# Appendix 6: Reproducible Setup, Cloud Run Operations & Safe Test Accounts
+# ภาคผนวก 6: คู่มือติดตั้งซ้ำ การปฏิบัติการ Cloud Run และบัญชีทดสอบ
 
-## 6.1 Reproducible Local Setup & Verification Commands (Windows PowerShell)
+## 6.1 ขั้นตอนการติดตั้งและทดสอบซ้ำจากคลังโค้ดใหม่บน Windows PowerShell
+
+ขั้นตอนต่อไปนี้ตรงกับไฟล์ `README.md` ฉบับล่าสุดบนรุ่น `v1.0.0-final` ทุกประการ
+
 ```powershell
-# 1. Clone and checkout the assessed immutable release tag on main
+# 1. โคลนคลังโค้ดและสลับไปยังแท็กสุดท้ายที่ส่งประเมิน
 git clone https://github.com/apfirst13/PopQueue_BFteam.git PopQueue
 cd PopQueue
 git checkout tags/v1.0.0-final
 
-# 2. Copy sanitized local-dev environment templates (NEVER commit .env or use dev passwords in Prod)
+# 2. คัดลอกไฟล์ตั้งค่าตัวอย่างสำหรับรันในเครื่อง (ห้ามนำรหัสทดสอบไปใช้บนระบบจริง)
 Copy-Item .env.example .env
 Copy-Item server/.env.example server/.env
 Copy-Item client/.env.example client/.env
 
-# 3. Install monorepo dependencies
+# 3. ติดตั้งแพ็กเกจทั้งหมดใน Monorepo
 npm install
 
-# 4. Start local PostgreSQL 16 container & create isolated test database
+# 4. เปิดฐานข้อมูล PostgreSQL 16 และสร้างฐานข้อมูลทดสอบแยกต่างหาก
 docker compose up -d db
 docker compose exec db psql -U popqueue -c "CREATE DATABASE popqueue_test;"
 
-# 5. Apply Prisma migrations & seed synthetic accounts/series (replace <LOCAL_DB_PASSWORD> from local .env)
+# 5. รัน Migration และ Seed ทั้งฐานข้อมูลหลักและฐานข้อมูลทดสอบ
 npm run db:migrate
 npm run db:seed
 $env:DATABASE_URL="postgresql://popqueue:<LOCAL_DB_PASSWORD>@localhost:5432/popqueue_test?schema=public"
@@ -783,7 +1386,7 @@ npx prisma migrate deploy --schema server/prisma/schema.prisma
 npm run db:seed
 Remove-Item Env:DATABASE_URL
 
-# 6. Run full quality & regression suites
+# 6. รันชุดตรวจสอบคุณภาพและการทดสอบทั้งหมด
 npm run typecheck
 npm run lint
 npm run build
@@ -791,28 +1394,28 @@ npm test
 npm run test:e2e
 npm run test:persistence
 
-# 7. Run application locally (Option A: 2 Terminals | Option B: Docker Compose)
-# Option A — Terminal 1 (API :4000): npm run dev
-# Option A — Terminal 2 (UI  :3000): npm run dev --workspace=client
-# Option B — Unified Docker Compose: docker compose up -d --build  (Frontend :5173, API Health :3000/api/health)
+# 7. เปิดใช้งานแอปพลิเคชันในเครื่อง
+# วิธีที่ 1 รันแยก 2 เทอร์มินัล: npm run dev (API พอร์ต 4000) และ npm run dev --workspace=client (UI พอร์ต 3000)
+# วิธีที่ 2 รันรวมผ่าน Docker Compose: docker compose up -d --build (Frontend พอร์ต 5173, Health พอร์ต 3000)
 ```
 
-## 6.2 Cloud Run Deployment & Rollback Reference (`.github/workflows/deploy.yml`)
-* **GCP Resources:** Project `cpe334-bfteam` (`asia-southeast1`), Cloud Run Service `popqueue` (`--min-instances 0`, `--max-instances 1`), Cloud SQL `popqueue-pg`, Cloud Run Job `popqueue-migrate`.
-* **Secrets & Auth:** Keyless OIDC WIF (`github-actions` / `github-main`, zero static JSON keys); GCP Secret Manager secrets provisioned by `deploy/deploy.sh` (`popqueue-database-url`, `popqueue-jwt-secret`, `popqueue-admin-password`, `popqueue-demo-password`), plus GitHub Actions `secrets.SMOKE_PASSWORD` in `.github/workflows/deploy.yml`.
-* **Automated Deploy:** Triggered on Release PR merge into `main` → runs `ci-docker.yml` (`test-and-docker`) → builds multi-stage image (`GIT_SHA` + `APP_VERSION`) → `deploy/release.sh` (immutable `@sha256` digest → `popqueue-migrate --wait` → update service) → `deploy/smoke_test.py`.
-* **Rollback:** Trigger `deploy.yml` via `workflow_dispatch` with `image_tag=<previous-40-char-sha>` (skips rebuild/migration, restores exact `@sha256` digest) or shift traffic via `gcloud run services update-traffic popqueue --region=asia-southeast1 --project=cpe334-bfteam --to-revisions=<PREVIOUS_REVISION>=100`.
+## 6.2 การดีพลอยและการย้อนกลับบน Google Cloud Run
 
-## 6.3 Sanitized Synthetic Test Accounts (Zero Real Secrets)
-> **Credential Handling:** Local dev passwords live only in local `.env` (from `.env.example`). Live Cloud Run (`https://popqueue-5now4hkvsa-as.a.run.app`) passwords are supplied exclusively via the **Private Course Handoff on LEB2** — never committed to Git or printed in this PDF.
+* **ทรัพยากรบน GCP:** โปรเจกต์ `cpe334-bfteam` โซน `asia-southeast1` บริการ Cloud Run ชื่อ `popqueue` ตั้งค่า `min-instances 0`, `max-instances 1` รุ่น `popqueue-00011-962` ฐานข้อมูล Cloud SQL ชื่อ `popqueue-pg` และงานย้ายฐานข้อมูล `popqueue-migrate` รอบ `popqueue-migrate-ppv42`
+* **การจัดการรหัสลับแบบไม่เก็บในโค้ด:** ใช้ Keyless OIDC Workload Identity Federation ร่วมกับ GCP Secret Manager ชื่อ secret ในโปรเจกต์ได้แก่ `popqueue-database-url`, `popqueue-jwt-secret`, `popqueue-admin-password`, `popqueue-demo-password`, `popqueue-seed-collector-pw` และ `popqueue-seed-staff-pw` พร้อม `secrets.SMOKE_PASSWORD` ใน GitHub Actions
+* **ขั้นตอนการย้อนกลับรุ่น Rollback:** สั่งรัน workflow `deploy.yml` ผ่าน `workflow_dispatch` โดยระบุ `image_tag` เป็น commit SHA รุ่นก่อนหน้า หรือสลับทราฟฟิกกลับ revision เดิมด้วยคำสั่ง `gcloud run services update-traffic popqueue --region=asia-southeast1 --project=cpe334-bfteam --to-revisions=<PREVIOUS_REVISION>=100`
 
-| Role | Username | Assigned Series | Primary Test / UAT Scenarios |
+## 6.3 รายชื่อบัญชีทดสอบแบบปลอดรหัสลับ
+
+รหัสผ่านสำหรับรันในเครื่องดูได้จากไฟล์ `.env.example` ส่วนรหัสผ่านของระบบจริงบน Cloud Run ซึ่งเก็บอยู่ใน GCP Secret Manager ชื่อ `popqueue-seed-collector-pw` และ `popqueue-seed-staff-pw` จัดส่งให้ผู้ตรวจผ่านช่องทางส่วนตัวบน LEB2 แยกต่างหาก
+
+| บทบาท | ชื่อผู้ใช้ | ซีรีส์ที่ดูแล | บทบาทในการทดสอบหลัก |
 | :---: | :--- | :---: | :--- |
-| `COLLECTOR` | `collector1` | `[]` | Primary join (`CRY`), multi-series (`LAB`), cancel (`F-05`), re-join |
-| `COLLECTOR` | `collector2` | `[]` | FIFO order (`UAT-03`), `BR-02 v2` duplicate/closed (`UAT-04-v2`), No-Show (`F-06`) |
-| `COLLECTOR` | `collector3` | `[]` | Logout token revocation (`UAT-06`), ownership owner (`UAT-07`) |
-| `COLLECTOR` | `collector4` | `[]` | Cross-user unauthorized access (`403 FORBIDDEN_OWNERSHIP`, `UAT-07`) |
-| `COLLECTOR` | `collector5` .. `collector6` | `[]` | Persistence & completed history (`UAT-08`), concurrency & pre/post-deploy check |
-| `BOX_MASTER` | `staff_crybaby` | `CRY` | Primary `CRY` counter: Call, Start, Complete, No-Show, Toggle (`F-09`), Analytics (`F-08`) |
-| `BOX_MASTER` | `staff_crybaby2` | `CRY` | Handler-exclusive check (`403 FORBIDDEN_NOT_HANDLER`, `UAT-07`) & 2-staff concurrency |
-| `BOX_MASTER` | `staff_labubu` | `LAB` | `LAB` counter: Empty queue (`404`), cross-series `403`, No-Show (`F-06`), Analytics (`F-08`) |
+| COLLECTOR | `collector1` | ไม่มี | รับคิว `CRY`, ถือหลายซีรีส์ `LAB`, ยกเลิกคิว F-05 และรับใหม่ |
+| COLLECTOR | `collector2` | ไม่มี | ทดสอบลำดับ FIFO, ซ้ำซีรีส์เดิม 409, ซีรีส์ปิด และ No-Show F-06 |
+| COLLECTOR | `collector3` | ไม่มี | ทดสอบเพิกถอน Token หลัง Logout และเป็นเจ้าของตั๋ว |
+| COLLECTOR | `collector4` | ไม่มี | ทดสอบการเข้าถึงตั๋วผู้อื่น 403 `FORBIDDEN_OWNERSHIP` |
+| COLLECTOR | `collector5`, `collector6` | ไม่มี | ทดสอบประวัติตั๋วเสร็จ, Concurrency และความคงอยู่ Cloud SQL |
+| BOX_MASTER | `staff_crybaby` | `CRY` | เคาน์เตอร์หลัก `CRY` เรียก เริ่ม จบ No-Show เปิดปิดซีรีส์ และสถิติ |
+| BOX_MASTER | `staff_crybaby2` | `CRY` | ทดสอบสิทธิ์เฉพาะผู้เรียก 403 `FORBIDDEN_NOT_HANDLER` และเรียกคิวพร้อมกัน |
+| BOX_MASTER | `staff_labubu` | `LAB` | เคาน์เตอร์ `LAB` คิวว่าง 404, ข้ามซีรีส์ 403, No-Show และสถิติ |
